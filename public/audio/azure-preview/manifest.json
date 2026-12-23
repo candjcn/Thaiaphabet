@@ -1,0 +1,290 @@
+{
+  "source": "ReelSpeak Azure Speech REST provider; independent text synthesis",
+  "voices": {
+    "a": "th-TH-PremwadeeNeural",
+    "b": "th-TH-AcharaNeural"
+  },
+  "format": "MP3 24 kHz mono 64 kbps; default rate",
+  "samples": [
+    {
+      "voice": "a",
+      "id": "no",
+      "text": "นอ",
+      "seconds": 1.82,
+      "peak": 17820,
+      "filename": "a-no.mp3",
+      "sha256": "ade9d9ac078226e6ebde2c5bda68bfe9166797bf901b5dac1733a90b3e005985",
+      "bytes": 15213
+    },
+    {
+      "voice": "a",
+      "id": "rat",
+      "text": "หนู",
+      "seconds": 1.82,
+      "peak": 15084,
+      "filename": "a-rat.mp3",
+      "sha256": "73555b66f65434c5289ce328ada7ae584f989ea8f7585321396e9c6ac37c32e1",
+      "bytes": 15213
+    },
+    {
+      "voice": "a",
+      "id": "mo",
+      "text": "มอ",
+      "seconds": 1.82,
+      "peak": 19827,
+      "filename": "a-mo.mp3",
+      "sha256": "d06b57a08fba2ed3616d1b88fbc182108684a19d82fba9e30eeb5c31c3398a54",
+      "bytes": 15213
+    },
+    {
+      "voice": "a",
+      "id": "horse",
+      "text": "ม้า",
+      "seconds": 1.82,
+      "peak": 18952,
+      "filename": "a-horse.mp3",
+      "sha256": "742988e8cbbe9caf42d720a0a9929fc8ca43e35258db15e6a6602ebdfd7ba5be",
+      "bytes": 15213
+    },
+    {
+      "voice": "a",
+      "id": "to",
+      "text": "ตอ",
+      "seconds": 1.82,
+      "peak": 25978,
+      "filename": "a-to.mp3",
+      "sha256": "94de8ff60b0a3036ef32d2f5233d03d5e00b6588971207e0a3d0b5d2a320b571",
+      "bytes": 15213
+    },
+    {
+      "voice": "a",
+      "id": "do",
+      "text": "ดอ",
+      "seconds": 1.82,
+      "peak": 25042,
+      "filename": "a-do.mp3",
+      "sha256": "cc3507cc42e5026522e0edcfeb85ccc2fb18ed7c53876b29f4a77fadfe01ff52",
+      "bytes": 15213
+    },
+    {
+      "voice": "a",
+      "id": "tone1",
+      "text": "กา",
+      "seconds": 1.82,
+      "peak": 19018,
+      "filename": "a-tone1.mp3",
+      "sha256": "2972650aebfc79f80f4c63eb823f20c4abfb3b21f42a2c61581b6335b7eff497",
+      "bytes": 15213
+    },
+    {
+      "voice": "a",
+      "id": "tone2",
+      "text": "ก่า",
+      "seconds": 1.82,
+      "peak": 19809,
+      "filename": "a-tone2.mp3",
+      "sha256": "0849fcf076d20058bf571e628a9ccfbd8081d0d3a2acc43d8d7535dbfdbf26ea",
+      "bytes": 15213
+    },
+    {
+      "voice": "a",
+      "id": "tone3",
+      "text": "ก้า",
+      "seconds": 1.82,
+      "peak": 20579,
+      "filename": "a-tone3.mp3",
+      "sha256": "0fc6d6c95da60ccde1611745b460c4fe9ae82ff2397de815dc036ee199ef313c",
+      "bytes": 15213
+    },
+    {
+      "voice": "a",
+      "id": "tone4",
+      "text": "ก๊า",
+      "seconds": 1.82,
+      "peak": 18909,
+      "filename": "a-tone4.mp3",
+      "sha256": "a585b8392880668764b87332aea1fb980edb57fd4968093fe565337cdcdd0528",
+      "bytes": 15213
+    },
+    {
+      "voice": "a",
+      "id": "tone5",
+      "text": "ก๋า",
+      "seconds": 1.82,
+      "peak": 19850,
+      "filename": "a-tone5.mp3",
+      "sha256": "2fa1afdb66bcf3bc90008c97957f12f0e3724193c614b99ea988a9f70ab811ce",
+      "bytes": 15213
+    },
+    {
+      "voice": "a",
+      "id": "shortdead",
+      "text": "รัก",
+      "seconds": 1.82,
+      "peak": 18847,
+      "filename": "a-shortdead.mp3",
+      "sha256": "f1d785f09fb3536efc6de4bfab45f39162d7a13f26b28121de8a677ebc205c70",
+      "bytes": 15213
+    },
+    {
+      "voice": "a",
+      "id": "longdead",
+      "text": "มาก",
+      "seconds": 1.82,
+      "peak": 18123,
+      "filename": "a-longdead.mp3",
+      "sha256": "6793d26991efa8cba7a02149ab884fcac96f69ef8a37fc6c7a3226e67c5c4ddf",
+      "bytes": 15213
+    },
+    {
+      "voice": "a",
+      "id": "sentence",
+      "text": "วันนี้กินข้าวหรือยัง",
+      "seconds": 2.388,
+      "peak": 18286,
+      "filename": "a-sentence.mp3",
+      "sha256": "b3c5a4916a72c9425cd2caf15a164608ee743e8ff301a87e6572d691c79cd501",
+      "bytes": 19821
+    },
+    {
+      "voice": "b",
+      "id": "no",
+      "text": "นอ",
+      "seconds": 1.82,
+      "peak": 10818,
+      "filename": "b-no.mp3",
+      "sha256": "2c51fe9f6af0a493023be964c96229c1a96e6a81fd923e9b771fdf2c7fea82a9",
+      "bytes": 15213
+    },
+    {
+      "voice": "b",
+      "id": "rat",
+      "text": "หนู",
+      "seconds": 1.82,
+      "peak": 8748,
+      "filename": "b-rat.mp3",
+      "sha256": "593c79647eb924de64fc8c44d3c651431fd230f9c981acfa3af9ac1cda2b6015",
+      "bytes": 15213
+    },
+    {
+      "voice": "b",
+      "id": "mo",
+      "text": "มอ",
+      "seconds": 1.82,
+      "peak": 10449,
+      "filename": "b-mo.mp3",
+      "sha256": "0831e3275eda6c2ea817749a712b660c70d2033b4ba03855e36784291b99c36f",
+      "bytes": 15213
+    },
+    {
+      "voice": "b",
+      "id": "horse",
+      "text": "ม้า",
+      "seconds": 1.82,
+      "peak": 11810,
+      "filename": "b-horse.mp3",
+      "sha256": "2e0c685bcf42e87a5c0d86f5f629c8e4aa87d50a9fc31ed5009bd46f86ae83f6",
+      "bytes": 15213
+    },
+    {
+      "voice": "b",
+      "id": "to",
+      "text": "ตอ",
+      "seconds": 1.82,
+      "peak": 14510,
+      "filename": "b-to.mp3",
+      "sha256": "6273da703ae96a0a1ca747fe47092ea4d25de7c35c0b7d87b6eb8f1745abd3e2",
+      "bytes": 15213
+    },
+    {
+      "voice": "b",
+      "id": "do",
+      "text": "ดอ",
+      "seconds": 1.82,
+      "peak": 13735,
+      "filename": "b-do.mp3",
+      "sha256": "fc421adf0271af3440dd19e04f34785abb9328e7fdd5c25e18b48a77ff63c1a6",
+      "bytes": 15213
+    },
+    {
+      "voice": "b",
+      "id": "tone1",
+      "text": "กา",
+      "seconds": 1.82,
+      "peak": 14474,
+      "filename": "b-tone1.mp3",
+      "sha256": "629cc26e9b785253f2b27d813710f3f3384a1c827b8f1deecf5ba429786ffc66",
+      "bytes": 15213
+    },
+    {
+      "voice": "b",
+      "id": "tone2",
+      "text": "ก่า",
+      "seconds": 1.82,
+      "peak": 15083,
+      "filename": "b-tone2.mp3",
+      "sha256": "2e17de2e7dd42ba847c4bcb03499ea24c19bf5d5133de7536b1a429a4818ccb4",
+      "bytes": 15213
+    },
+    {
+      "voice": "b",
+      "id": "tone3",
+      "text": "ก้า",
+      "seconds": 1.82,
+      "peak": 17656,
+      "filename": "b-tone3.mp3",
+      "sha256": "5b41e8f785e49e592d05a6cc967ec0c9efa5e56ba1d7c32ad0456ddbb7aa4b0a",
+      "bytes": 15213
+    },
+    {
+      "voice": "b",
+      "id": "tone4",
+      "text": "ก๊า",
+      "seconds": 1.82,
+      "peak": 16052,
+      "filename": "b-tone4.mp3",
+      "sha256": "f2906b5fcd176c552bcdfbf3ffe5d7f713b5116751c55ff9737202f7527306c1",
+      "bytes": 15213
+    },
+    {
+      "voice": "b",
+      "id": "tone5",
+      "text": "ก๋า",
+      "seconds": 1.82,
+      "peak": 14824,
+      "filename": "b-tone5.mp3",
+      "sha256": "0abd5d5ac87f40d2f107376c431f9d1c53d9addcb777478b140a124b936dc2fc",
+      "bytes": 15213
+    },
+    {
+      "voice": "b",
+      "id": "shortdead",
+      "text": "รัก",
+      "seconds": 1.82,
+      "peak": 21358,
+      "filename": "b-shortdead.mp3",
+      "sha256": "2f9c229c1536dd9e6f4c749f59339b17b586d77e8d35fbe08e646f34178bcdab",
+      "bytes": 15213
+    },
+    {
+      "voice": "b",
+      "id": "longdead",
+      "text": "มาก",
+      "seconds": 1.82,
+      "peak": 17168,
+      "filename": "b-longdead.mp3",
+      "sha256": "82f7eca340ef7cf6e5f7948488a8417bf9dc6aab77d6b0bd6832972bfd65f4ac",
+      "bytes": 15213
+    },
+    {
+      "voice": "b",
+      "id": "sentence",
+      "text": "วันนี้กินข้าวหรือยัง",
+      "seconds": 2.263,
+      "peak": 16814,
+      "filename": "b-sentence.mp3",
+      "sha256": "287048acb229f7fb8c93f83fc65f2314eccb312eb3f8b816787c835e72676ca6",
+      "bytes": 18861
+    }
+  ]
+}

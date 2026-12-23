@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>泰语教学发音试听 · Azure 对比</title>
+<style>
+@font-face{font-family:Thai;src:url("./fonts/noto-serif-thai-regular.woff") format("woff");font-display:swap;unicode-range:U+0E00-0E7F}
+@font-face{font-family:Thai;src:url("./fonts/noto-serif-thai-bold.woff") format("woff");font-weight:700;font-display:swap;unicode-range:U+0E00-0E7F}
+*{box-sizing:border-box}body{margin:0;background:#f8fafc;color:#1e293b;font:15px/1.6 system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}main{max-width:1100px;margin:auto;padding:22px 18px 48px}a{color:#5b50db;text-decoration:none}h1{font-size:26px;line-height:1.3;margin:18px 0 5px}h2{font-size:18px;margin:0 0 10px}.muted{color:#64748b;font-size:13px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.brand{color:#6c63ff;font-weight:700}.card{margin:16px 0;background:white;border:1px solid #e2e8f0;border-radius:15px;padding:16px}.thai{font-family:Thai,system-ui,sans-serif;font-size:24px;line-height:1.45;font-weight:700}.voices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:13px}.voice{padding:12px;border:1px solid #e2e8f0;border-radius:10px}.voice strong{display:block;color:#5b50db}.voice span{overflow-wrap:anywhere}.ref-list{display:flex;flex-wrap:wrap;gap:10px}.button{border:1px solid #dbe2ea;border-radius:9px;background:white;color:#5145cd;padding:8px 12px;font:inherit;font-size:14px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:40px}.button:hover,.button:focus-visible{border-color:#6c63ff;background:#f5f3ff}.button[aria-pressed=true]{background:#6c63ff;color:white;border-color:#6c63ff}.ref-list .thai{font-size:20px}.rule{margin:16px 0 8px;padding-bottom:8px;border-bottom:1px solid #e2e8f0}.headers,.sample{display:grid;grid-template-columns:minmax(165px,1.25fr) repeat(3,minmax(100px,1fr));align-items:center;gap:12px}.headers{font-weight:600;font-size:13px;color:#64748b;padding:8px 0}.sample{border-top:1px solid #edf1f5;padding:12px 0}.sample:first-of-type{border-top:0}.label .thai{display:block}.label small{display:block;color:#64748b;font-size:12px}.status{font-size:13px;color:#5b50db;margin-top:10px;min-height:20px}.empty{font-size:12px;color:#94a3b8;text-align:center}.providerA{background:#f5f3ff}.providerB{background:#f0fdf4}.source{font-size:12px;color:#64748b}.footer{font-size:13px;color:#64748b}@media(max-width:620px){main{padding:15px 12px 28px}h1{font-size:22px}.card{padding:13px}.headers{display:none}.sample{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.label{grid-column:1/-1}.button{font-size:12px;padding:8px 4px}.ref-list .button{padding:6px 10px}.voice span{font-size:11px}.thai{font-size:25px}.voices{gap:8px}.voice{padding:9px}}
+</style>
+</head>
+<body>
+<main>
+<div class="top"><a class="brand" href="./#/reference?tab=tones">🇹🇭 泰语字母学习</a><a href="./#/classroom/L1">返回课堂 →</a></div>
+<h1>Azure 泰语发音试听对比</h1>
+<p class="muted">相同文本，ReelSpeak 现有的两种泰语女声分别独立合成。试听版不更改现有教学录音。</p>
+<div class="card">
+<h2>选择适合教学的声音</h2>
+<div class="voices">
+<div class="voice providerA"><strong>A · Premwadee</strong><span class="muted">ReelSpeak 泰语女声 A</span></div>
+<div class="voice providerB"><strong>B · Achara</strong><span class="muted">ReelSpeak 泰语女声 B</span></div>
+</div>
+<p class="muted">重点听五个声调、短长元音是否准确，以及单独字母发音是否被念成其他词。两种音色均使用 Azure 神经语音的默认语速。</p>
+</div>
+<div class="card">
+<h2>真人教材录音参考</h2>
+<div class="ref-list">
+<button class="button" data-src="audio/native-letters/0e19-full.mp3" aria-pressed="false"><span class="thai">นอ หนู</span> ▶</button>
+<button class="button" data-src="audio/native-letters/0e21-full.mp3" aria-pressed="false"><span class="thai">มอ ม้า</span> ▶</button>
+<button class="button" data-src="audio/native-letters/0e15-full.mp3" aria-pressed="false"><span class="thai">ตอ เต่า</span> ▶</button>
+<button class="button" data-src="audio/native-letters/0e14-full.mp3" aria-pressed="false"><span class="thai">ดอ เด็ก</span> ▶</button>
+</div><p class="source">DLI 泰语原始教材，提供完整名称作为发音参照。</p>
+</div>
+<div class="card" id="samples">
+<h2>逐项试听</h2>
+<p class="muted">点击同一行的 A、B、现有版本可以直接对比。</p>
+<div class="headers"><span>测试内容</span><span>A · Premwadee</span><span>B · Achara</span><span>现有版本</span></div>
+<div id="rows"></div>
+<p id="status" role="status" class="status"></p>
+<audio id="player" preload="none"></audio>
+</div>
+<p class="footer">样本为独立生成的本地 MP3，不使用实时云端请求；仅试听验收，未自动替换任何正式课程的音频。</p>
+</main>
+<script>
+const groups=[
+{title:'字母音与例词',items:[
+['no','นอ','น 的字母音','letters/0e19-letter.mp3','原合成'],
+['rat','หนู','老鼠','letters/0e19-word.mp3','原合成'],
+['mo','มอ','ม 的字母音','letters/0e21-letter.mp3','原合成'],
+['horse','ม้า','马','letters/0e21-word.mp3','原合成'],
+['to','ตอ','ต 的字母音','native-letters/0e15-letter.mp3','真人'],
+['do','ดอ','ด 的字母音','letters/0e14-letter.mp3','原合成']]},
+{title:'五声对比',items:[
+['tone1','กา','1 · 平声',null],['tone2','ก่า','2 · 低声','ก่า.wav','原有录音'],
+['tone3','ก้า','3 · 降声','ก้า.wav','原有录音'],
+['tone4','ก๊า','4 · 高声','ก๊า.wav','原有录音'],
+['tone5','ก๋า','5 · 升声','ก๋า.wav','原有录音']]},
+{title:'死音节与口语',items:[
+['shortdead','รัก','爱 · 低辅音短死音节（高声）',null],
+['longdead','มาก','很多 · 低辅音长死音节（降声）','มาก.wav','原有录音'],
+['sentence','วันนี้กินข้าวหรือยัง','今天吃饭了吗？',null]]}
+];
+const rows=document.getElementById('rows');
+function makeButton(label,src,title){
+ const b=document.createElement('button');b.type='button';b.className='button';b.textContent='▶ '+label;b.dataset.src='audio/'+src;b.setAttribute('aria-pressed','false');b.setAttribute('aria-label','播放 '+title+' · '+label);return b;
+}
+for(const g of groups){
+ const h=document.createElement('h2');h.className='rule';h.textContent=g.title;rows.append(h);
+ for(const [id,thai,note,old,oldLabel] of g.items){
+  const row=document.createElement('div');row.className='sample';
+  const label=document.createElement('div');label.className='label';
+  const t=document.createElement('span');t.className='thai';t.textContent=thai;const n=document.createElement('small');n.textContent=note;label.append(t,n);
+  row.append(label,makeButton('A 女声','azure-preview/a-'+id+'.mp3',thai),makeButton('B 女声','azure-preview/b-'+id+'.mp3',thai));
+  if(old)row.append(makeButton(oldLabel,old,thai));else{const e=document.createElement('span');e.className='empty';e.textContent='无固定录音';row.append(e)}
+  rows.append(row)
+ }
+}
+const player=document.getElementById('player'),status=document.getElementById('status');let active=null;
+function clear(){if(active)active.setAttribute('aria-pressed','false');active=null}
+function stop(){player.pause();clear()}
+document.addEventListener('click',async e=>{
+ const b=e.target.closest('button[data-src]');if(!b)return;
+ if(active===b&&!player.paused){stop();status.textContent='已停止。';return}
+ stop();active=b;b.setAttribute('aria-pressed','true');status.textContent='正在播放：'+(b.getAttribute('aria-label')||b.textContent.trim());
+ player.src=b.dataset.src;
+ try{await player.play()}catch(err){if(active===b){clear();status.textContent='暂时无法播放，请重试。'}}
+})
+player.addEventListener('ended',()=>{clear();status.textContent='播放完成。'})
+player.addEventListener('error',()=>{if(active){clear();status.textContent='音频加载失败，请重试。'}})
+window.addEventListener('pagehide',stop);
+</script>
+</body>
+</html>
