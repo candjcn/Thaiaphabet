@@ -1,7 +1,11 @@
+import { recordedAudio } from '../data/recordedAudio.js'
 // 音频引擎
 // 所有泰语发音（辅音、元音、单词、句子）均使用本地 WAV 录音文件
 
 let currentAudio = null
+const normalizedRecording = new Map([...recordedAudio].map(name=>[name.replace(/\s+/g,''),name]))
+// Start discovery early; some browsers initially return an empty voice list.
+if (typeof window !== 'undefined') window.speechSynthesis?.getVoices()
 
 // 全部44个泰语辅音字符集合
 const CONSONANTS = new Set('กขฃคฅฆงจฉชซฌญฎฏฐฑฒณดตถทธนบปผฝพฟภมยรลวศษสหฬอฮ')
@@ -61,6 +65,28 @@ export const audio = {
       // 本地文件不存在时回退到浏览器 TTS
       if (currentAudio === a) this._fallbackSpeak(text)
     })
+  },
+
+  // Expanded curriculum: only use known recordings, otherwise a verified Thai device voice.
+  speakPractice(text, onUnavailable = () => {}) {
+    if (!text) return
+    this.stop()
+    const recording = recordedAudio.has(text) ? text : normalizedRecording.get(text.replace(/\s+/g,''))
+    const fallback = () => {
+      const synth = window.speechSynthesis
+      const voice = synth?.getVoices().find(v => /^th(?:[-_]|$)/i.test(v.lang))
+      if (!voice) { onUnavailable(); return }
+      const utterance = new SpeechSynthesisUtterance(text)
+      utterance.lang = 'th-TH'
+      utterance.voice = voice
+      utterance.rate = 0.85
+      utterance.onerror = event => { if (!['canceled','interrupted'].includes(event.error)) onUnavailable() }
+      synth.speak(utterance)
+    }
+    if (!recording) { fallback(); return }
+    const a = new Audio(getLocalAudioUrl(recording))
+    currentAudio = a
+    a.play().catch(() => { if (currentAudio === a) fallback() })
   },
 
   // 浏览器 TTS 回退方案

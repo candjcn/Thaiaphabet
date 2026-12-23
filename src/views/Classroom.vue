@@ -22,7 +22,6 @@
       </div>
       <div v-if="shareFallback" class="text-sm"><label for="share-url">复制此链接给学生：</label><input id="share-url" class="control w-full mt-1" readonly :value="studentLink" @focus="$event.target.select()" /></div>
     </div>
-    <p v-if="['L10','L12','L14','L16','L19'].includes(lesson.id)" class="text-xs text-slate-500">本课个别拆分词（ตก、จาก、นี้、กา）暂无独立录音，将使用设备语音；教学时可优先播放整句。</p>
     <nav aria-label="教学环节" class="grid grid-cols-2 sm:grid-cols-4 gap-2">
       <button v-for="t in tabs" :key="t.id" type="button" :aria-pressed="step===t.id" @click="switchStep(t.id)" class="rounded-xl px-3 py-3 font-semibold border transition" :class="step===t.id?'bg-(--color-primary) border-(--color-primary) text-white':'bg-white border-gray-200 hover:border-purple-400'">{{t.label}}</button>
     </nav>
@@ -62,39 +61,7 @@
       </template>
     </div>
     <StepTrace v-else-if="step==='trace'" :key="lesson.id" :lesson="traceLesson" :classroom="true" @complete="switchStep('synthesize')" />
-    <div v-else-if="step==='synthesize'" class="space-y-6">
-      <h2 class="font-bold text-lg">单词拼读</h2>
-      <div v-if="lesson.words.length" class="flex flex-wrap gap-2">
-        <button v-for="(w,i) in lesson.words" :key="w.thai" :aria-pressed="wordIndex===i" @click="wordIndex=i; revealed=false; audio.stop()" class="control thai text-xl" :class="wordIndex===i?'selected':''">{{w.thai}}</button>
-      </div>
-      <div v-if="word" class="rounded-2xl border border-gray-200 bg-white p-4 sm:p-8 text-center">
-        <div class="flex flex-wrap justify-center items-center gap-2 sm:gap-3" aria-label="拼读拆解">
-          <template v-for="(p,i) in word.parts" :key="i">
-            <span v-if="i" class="text-slate-400 text-2xl">+</span>
-            <span class="thai text-4xl sm:text-6xl text-blue-700">{{displayPart(p)}}</span>
-          </template>
-          <span class="text-slate-400 text-2xl">=</span>
-          <button v-if="revealed" class="thai text-5xl sm:text-7xl text-purple-700 font-semibold" @click="speak(word.thai)">{{word.thai}}</button>
-          <button v-else class="control text-lg" @click="revealed=true">显示拼读结果</button>
-        </div>
-        <div class="mt-4 min-h-7"><span v-if="revealed && showMeaning" class="text-lg">{{word.meaning}}</span></div>
-        <div class="flex flex-wrap justify-center gap-3 mt-4">
-          <button class="primary" @click="revealed=true; speak(word.thai)">播放完整单词</button>
-          <button class="control" @click="revealed=!revealed">{{revealed?'隐藏结果':'显示结果'}}</button>
-        </div>
-        <p class="text-xs text-slate-500 mt-4">拆解展示的是书写结构，最终读音请听完整单词。</p>
-      </div>
-      <div v-if="lesson.sentences.length" class="space-y-3">
-        <h2 class="font-bold text-lg">句子阅读</h2>
-        <div v-for="s in lesson.sentences" :key="s.thai" class="rounded-2xl bg-white border border-gray-200 p-5 text-center">
-          <div class="flex flex-wrap items-center justify-center gap-1">
-            <button v-for="(w,i) in s.words" :key="i" class="thai text-3xl sm:text-4xl hover:bg-purple-50 rounded-lg px-2 py-2" @click="speak(w)">{{w}}</button>
-          </div>
-          <p v-if="showMeaning" class="text-slate-600 mt-2">{{s.meaning}}</p>
-          <button class="control mt-3" @click="speak(s.thai)">播放整句</button>
-        </div>
-      </div>
-    </div>
+    <PracticePanel v-else-if="step==='synthesize'" :lesson="lesson" :show-meaning="showMeaning" />
     <div v-else-if="step==='quiz'">
       <div v-if="quizResult" class="rounded-2xl bg-white border border-gray-200 p-8 text-center">
         <p class="text-xl font-bold">课堂测试结果</p><p class="text-4xl my-4">{{quizResult.correctCount}} / {{quizResult.totalCount}}</p>
@@ -110,17 +77,17 @@ import { ref, computed, onUnmounted } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { lessons } from '../data/lessons.js'
 import { audio } from '../engine/audio.js'
-import { classLabel, classColor, displayVowel, displayPart } from '../data/reference.js'
+import { classLabel, classColor, displayVowel } from '../data/reference.js'
 import StepTrace from '../components/StepTrace.vue'
 import StepQuiz from '../components/StepQuiz.vue'
+import PracticePanel from '../components/PracticePanel.vue'
 const route=useRoute(), router=useRouter()
 const index=computed(()=>Math.max(0,lessons.findIndex(l=>l.id===route.params.id)))
 const lesson=computed(()=>lessons[index.value])
 const traceLesson=computed(()=>({...lesson.value,consonants:lesson.value.consonants.filter(c=>!c.obsolete)}))
 const tabs=computed(()=>[{id:'explore',label:'字母认读'},...(lesson.value.consonants.length?[{id:'trace',label:'书写演示'}]:[]),{id:'synthesize',label:'拼读与句子'},{id:'quiz',label:'课堂测试'}])
-const step=ref('explore'), showMeaning=ref(true), active=ref(''), wordIndex=ref(0), revealed=ref(false)
+const step=ref('explore'), showMeaning=ref(true), active=ref('')
 const quizResult=ref(null),quizKey=ref(0),copied=ref(false),shareFallback=ref(false)
-const word=computed(()=>lesson.value.words[wordIndex.value])
 const studentLink=computed(()=>new URL(router.resolve({name:'Lesson',params:{id:lesson.value.id}}).href,location.href).href)
 function selectLesson(i){ if(i>=0&&i<lessons.length){audio.stop();router.push({name:'Classroom',params:{id:lessons[i].id}})} }
 function switchStep(id){ audio.stop(); step.value=id; quizResult.value=null; active.value=''; }

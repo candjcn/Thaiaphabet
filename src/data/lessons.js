@@ -1,3 +1,4 @@
+import { addPractice } from './practice.js'
 // 课程数据 - L1 到 L15 完整泰语辅音+元音课程
 export const lessons = [
   // ════════════════════════════════════════
@@ -481,6 +482,8 @@ export const lessons = [
     ],
   },
 ]
+
+addPractice(lessons)
 
 // 获取所有已解锁课程中学过的字母（用于生成干扰项）
 export function getLearnedLetters(upToLessonIndex) {
