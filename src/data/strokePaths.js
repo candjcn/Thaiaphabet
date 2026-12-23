@@ -3,6 +3,7 @@
 // https://github.com/KamaruSama/thai-stroke-engine/tree/ed05dc4dd694682cbe0c770347220425dde64033/data
 // https://creativecommons.org/licenses/by/4.0/
 // Derived paths and pen lifts retained; metadata reduced for this site's animation.
+// Local fixes: ณ completed with a ถ-like body and น-like right loop; ศ empty move merged into the second stroke.
 export const strokePaths = {
   "ค": {
     "bbox": {
@@ -905,8 +906,8 @@ export const strokePaths = {
     "bbox": {
       "minX": 0.75,
       "minY": 0,
-      "maxX": 2.5,
-      "maxY": 3.9999
+      "maxX": 5,
+      "maxY": 4
     },
     "segments": [
       {
@@ -930,11 +931,35 @@ export const strokePaths = {
         "lift": false
       },
       {
-        "d": "M 2 0 A 0.5 0.5 0 0 1 2.5 0.5",
-        "lift": true
+        "d": "M 2 0 C 2.5523 0 3 0.4477 3 1",
+        "lift": false
+      },
+      {
+        "d": "M 3 1 L 3 4",
+        "lift": false
+      },
+      {
+        "d": "M 3 4 C 3 3.4477 3.6716 3 4.5 3",
+        "lift": false
+      },
+      {
+        "d": "M 4.5 3 A 0.5 0.5 0 0 1 5 3.5",
+        "lift": false
+      },
+      {
+        "d": "M 5 3.5 A 0.5 0.5 0 0 1 4.5 4",
+        "lift": false
+      },
+      {
+        "d": "M 4.5 4 A 0.5 0.5 0 0 1 4 3.5",
+        "lift": false
+      },
+      {
+        "d": "M 4 3.5 L 4 0",
+        "lift": false
       }
     ],
-    "status": "designed"
+    "status": "locally-corrected"
   },
   "ด": {
     "bbox": {
@@ -1417,15 +1442,11 @@ export const strokePaths = {
         "lift": false
       },
       {
-        "d": "M 2.5 2.125",
-        "lift": true
-      },
-      {
         "d": "M 2.5 2.125 L 3.75 1",
-        "lift": false
+        "lift": true
       }
     ],
-    "status": "designed"
+    "status": "locally-corrected"
   },
   "ล": {
     "bbox": {

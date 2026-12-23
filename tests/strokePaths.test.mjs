@@ -11,16 +11,39 @@ test('笔顺数据覆盖全部 44 个泰语辅音（含两个弃用辅音）', (
     const { bbox, segments } = strokePaths[char]
     assert.ok(bbox.maxX > bbox.minX && bbox.maxY > bbox.minY, char)
     assert.ok(segments.length > 0 && segments[0].lift, char)
+    let previousEnd = null
     for (const segment of segments) {
       assert.match(segment.d, /^M\s/)
+      assert.match(segment.d, /[LCAQ]/, `${char}: 笔画必须包含实际路径`)
+      // All stored commands use absolute coordinates. A non-lift segment must
+      // start at the previous segment's endpoint.
+      const coords = segment.d.match(/-?\d+(?:\.\d+)?/g).map(Number)
+      const start = coords.slice(0, 2)
+      if (previousEnd && !segment.lift) assert.deepEqual(start, previousEnd, `${char} 连笔断开`)
+      previousEnd = coords.slice(-2)
       assert.equal(typeof segment.lift, 'boolean')
     }
   }
 })
 
-test('多笔字母保留源数据中的提笔位置', () => {
+test('多笔字母保留正确的提笔位置', () => {
   const multi = Object.entries(strokePaths)
     .filter(([, g]) => g.segments.filter(s => s.lift).length > 1)
     .map(([char]) => char).sort()
-  assert.deepEqual(multi, ['ญ', 'ฐ', 'ณ', 'ศ', 'ษ', 'ส'].sort())
+  assert.deepEqual(multi, ['ญ', 'ฐ', 'ศ', 'ษ', 'ส'].sort())
+})
+
+
+test('ณ 包含完整的右侧闭环和向上竖画，且一笔连写', () => {
+  const g = strokePaths['ณ']
+  assert.equal(g.segments.filter(s => s.lift).length, 1)
+  assert.ok(g.bbox.maxX >= 5)
+  assert.ok(g.segments.some(s => s.d.includes('A 0.5 0.5 0 0 1 5 3.5')))
+  assert.equal(g.segments.at(-1).d, 'M 4 3.5 L 4 0')
+})
+
+test('ศ 的第二笔从实际斜线起点开始，不含零长路径', () => {
+  const g = strokePaths['ศ']
+  assert.equal(g.segments.filter(s => s.lift).length, 2)
+  assert.deepEqual(g.segments.at(-1), { d: 'M 2.5 2.125 L 3.75 1', lift: true })
 })

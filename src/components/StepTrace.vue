@@ -35,7 +35,7 @@
         <g v-if="demoVisible">
           <path v-for="(segment, i) in glyph.segments" :key="'demo-' + i"
             :d="segment.d" stroke="#6C63FF" stroke-width="0.27"
-            pathLength="1" :stroke-dasharray="1"
+            pathLength="1" :stroke-dasharray="fractions[i] >= 1 ? 'none' : 1"
             :stroke-dashoffset="1 - (fractions[i] || 0)"
             :visibility="fractions[i] > 0 ? 'visible' : 'hidden'" />
         </g>
