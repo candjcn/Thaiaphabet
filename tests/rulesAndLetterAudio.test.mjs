@@ -4,7 +4,7 @@ import { readFileSync, readdirSync } from 'node:fs'
 import { createHash } from 'node:crypto'
 import { consonants, toneRows } from '../src/data/reference.js'
 import { lessons } from '../src/data/lessons.js'
-import { exampleWord, letterAudioFile, resolveLetterAudio } from '../src/data/letterAudio.js'
+import { exampleWord, letterAudioFile, resolveLetterAudio, syntheticLetterAudioFile, hasNativeLetterAudio } from '../src/data/letterAudio.js'
 import { ruleLessons, ruleQuestions, toneFor, toneNames } from '../src/data/rules.js'
 
 const media=new URL('../public/audio/',import.meta.url)
@@ -16,7 +16,7 @@ test('all 44 consonants have full, isolated letter and isolated example word aud
   for(const c of consonants){
     const [short,word]=pronunciations[c.char]
     for(const [mode,phones] of [['full',short+' '+word],['letter',short],['word',word]]){
-      const path=letterAudioFile(c.char,mode), file=path.split('/')[1]
+      const path=syntheticLetterAudioFile(c.char,mode), file=path.split('/')[1]
       const bytes=readFileSync(new URL(path,media))
       assert.ok(bytes.length>1000)
       assert.equal(createHash('sha256').update(bytes).digest('hex'),manifest[file].sha256)
@@ -67,4 +67,28 @@ test('every lesson has relevant rule content, examples and self-checks; final le
     total+=r.examples.length
   }
   assert.equal(total,146)
+})
+
+test('DLI native audio has 42 modern full names, safe isolated clips, and explicit synthetic fallback',()=>{
+  const source=JSON.parse(readFileSync(new URL('native-letters/manifest.json',media)))
+  const files=source.files
+  assert.equal(Object.keys(files).length,76)
+  assert.equal(readdirSync(new URL('native-letters/',media)).filter(x=>x.endsWith('.mp3')).length,76)
+  for (const c of consonants) {
+    assert.equal(hasNativeLetterAudio(c.char,'full'),!c.obsolete)
+    for (const mode of ['full','letter','word']) {
+      const path=letterAudioFile(c.char,mode)
+      const filename=path.split('/')[1]
+      if (hasNativeLetterAudio(c.char,mode)) {
+        assert.match(path,/^native-letters\//)
+        assert.equal(files[filename].char,c.char)
+        assert.equal(files[filename].mode,mode)
+        assert.ok(files[filename].seconds>0.4 && files[filename].seconds<3)
+        assert.equal(createHash('sha256').update(readFileSync(new URL(path,media))).digest('hex'),files[filename].sha256)
+      } else assert.equal(path,syntheticLetterAudioFile(c.char,mode))
+    }
+  }
+  assert.equal(resolveLetterAudio('นอ หนู'),'native-letters/0e19-full.mp3')
+  assert.equal(resolveLetterAudio('มอ ม้า'),'native-letters/0e21-full.mp3')
+  assert.equal(resolveLetterAudio('เต่า'),'native-letters/0e15-word.mp3')
 })

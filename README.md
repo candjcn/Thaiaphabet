@@ -41,3 +41,7 @@ Vue 3 + Vite + Tailwind CSS。课程数据在 `src/data/lessons.js`，音频在 
 44 个辅音各有三种独立的 MP3：完整名称、单独字母名称音和单独例词。文件位于 `public/audio/letters/`，由 [PyThaiNLP MakHamTTS Paradee 泰语语音模型](https://huggingface.co/pythainlp/MakHamTTS/tree/428227e/paradee_thai)（Apache-2.0）基于明确的音素与声调序列生成，并保留音首音尾静音；不是裁剪旧音频，也不是第三方真人录音。音素来源清单为 `scripts/letter-pronunciation.json`，生成脚本为 `scripts/generate-letter-audio.py`（需匹配的 ONNX 模型、词汇配置、numpy、onnxruntime 与 ffmpeg 或 imageio-ffmpeg）。生成清单记录音素、时长和 SHA-256。已作文件完整性及映射检查，尚需泰语母语者逐一校听，尤其是同音字母和多音节例词。原有单词/句子录音仍可使用，新例词优先使用本地录音，否则调用设备泰语语音。
 
 课程中新增 19 个拼读规则环节，按已识认的字符和规则循序渐进安排 146 个实例；前 18 课每课新增 6 道规则题，最后一课提供规则总表、28 个实例、32 道综合规则题（另有原有词义与声调题）。规则以标准泰语基本拼读为主，特殊词需查词典；教学依据参考 ThaiARC。原有 452 项拼读材料、180 句口语与笔顺轨迹保留。
+
+### 真人教材录音（优先）
+
+完整名称优先使用 [DLI Thai SOLT](https://www.fsi-language-courses.org/thai/courses/dli-thai-solt-course/) Module 1 Lesson 1 Homework Activity 1 的原始教学录音（归档标记课程为公有领域），覆盖 42 个现用辅音；17 个有明确低能量边界的名称另提取字母音及例词音，其余独立音和两个弃用字母仍使用原有合成 MP3，界面逐项标明。源文件为 `Thai Hw Audio/01 Track 1.wma`，SHA-256 为 `7f28cef5874519579c898b17e799480be92ac447524dea82151e58d9afc16eb9`。原声仅按时间段提取并转换为 MP3，孤立音加静音边界，不修改音高、语速。依据教材顺序、自动语音识别及波形低能量间隔检查；尚未进行母语者逐字听审。可复现提取脚本：`scripts/extract-native-letter-audio.py`，时间段见 `scripts/native-letter-spans.json`，完整性见 `public/audio/native-letters/manifest.json`。未找到 ThaiARC 的公开转载许可，因此不复制该站音频。

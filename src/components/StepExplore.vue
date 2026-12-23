@@ -29,7 +29,7 @@
       </div>
     </div>
 
-    <!-- 字母卡片（原有逻辑） -->
+    <!-- 字母卡片 -->
     <div v-else class="grid grid-cols-1 sm:grid-cols-3 gap-4">
       <div
         v-for="(c, i) in allLetters"
@@ -62,15 +62,16 @@
         </div>
         <div class="text-sm text-(--color-text-secondary) mt-1">{{ c.meaning }}</div>
         <div v-if="c.obsolete" class="text-xs text-slate-500">历史字母 · 识认即可</div>
-        <div class="mt-2 text-xs text-(--color-primary)">{{ c.isVowel?'播放发音':'播放完整名称' }}</div>
+        <div class="mt-2 text-xs text-(--color-primary)">{{ c.isVowel?'播放发音':'播放完整名称 · '+letterAudioLabel(c.char,'full') }}</div>
         </button>
         <div v-if="!c.isVowel" class="flex flex-wrap justify-center gap-2 mt-3">
-          <button class="rounded-lg border border-gray-200 bg-white px-3 py-2 text-xs" @click="selectLetter(c,i,'letter')">字母音</button>
-          <button class="rounded-lg border border-gray-200 bg-white px-3 py-2 text-xs" @click="selectLetter(c,i,'word')">例词音</button>
+          <button class="rounded-lg border border-gray-200 bg-white px-3 py-2 text-xs" @click="selectLetter(c,i,'letter')">字母音 · {{letterAudioLabel(c.char,'letter')}}</button>
+          <button class="rounded-lg border border-gray-200 bg-white px-3 py-2 text-xs" @click="selectLetter(c,i,'word')">例词音 · {{letterAudioLabel(c.char,'word')}}</button>
         </div>
       </div>
     </div>
 
+    <p v-if="!hasToneExamples && lesson.consonants.length" class="text-xs text-slate-500 text-center">真人录音来源：<a class="underline" href="https://www.fsi-language-courses.org/thai/courses/dli-thai-solt-course/" target="_blank" rel="noopener">DLI 泰语课程</a>；暂无独立原声的项目标为合成。</p>
     <p v-if="audioNotice" role="status" class="text-amber-800 text-sm">{{audioNotice}}</p>
     <div v-if="lesson.toneMarks?.length" class="rounded-xl bg-white border border-gray-200 p-4 text-center">
       <h3 class="font-bold mb-2">本课声调符号</h3>
@@ -100,6 +101,7 @@
 <script setup>
 import { ref, computed, onMounted } from 'vue'
 import { audio } from '../engine/audio.js'
+import { letterAudioLabel } from '../data/letterAudio.js'
 import { classLabel, classColor, displayVowel } from '../data/reference.js'
 
 const props = defineProps({ lesson: Object })

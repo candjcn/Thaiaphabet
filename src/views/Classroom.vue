@@ -35,17 +35,18 @@
         <div v-if="lesson.consonants.length">
           <p v-if="audioNotice" role="status" class="text-amber-800 bg-amber-50 rounded-lg p-3 mb-3">{{audioNotice}}</p>
           <h2 class="font-bold text-lg mb-3">辅音</h2>
+          <p class="text-xs text-slate-500 mb-3">真人录音优先；暂无独立原声的项目标为合成。来源：<a class="underline" href="https://www.fsi-language-courses.org/thai/courses/dli-thai-solt-course/" target="_blank" rel="noopener">DLI 泰语课程</a>。</p>
           <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">
             <div v-for="c in lesson.consonants" :key="c.char" class="letter-card" :class="{'active':active===c.char}">
               <button class="w-full flex flex-col items-center gap-1 rounded-lg hover:bg-purple-50" @click="speakLetter(c,'full')">
               <span :class="classColor(c.class)" class="text-sm font-semibold">{{classLabel(c.class)}}</span>
               <span class="thai glyph" :class="classColor(c.class)">{{c.char}}</span>
               <template v-if="showMeaning"><span class="thai text-xl">{{c.fullName}}</span><span class="text-sm text-slate-600">{{c.meaning}}</span><span v-if="c.obsolete" class="text-xs text-slate-500">历史字母 · 识认即可</span></template>
-              <span class="text-sm text-(--color-primary)">播放完整名称</span>
+              <span class="text-sm text-(--color-primary)">播放完整名称 · {{letterAudioLabel(c.char,'full')}}</span>
               </button>
               <div class="flex flex-wrap justify-center gap-2 mt-2">
-                <button class="control !text-xs" @click="speakLetter(c,'letter')">字母音</button>
-                <button class="control !text-xs" @click="speakLetter(c,'word')">例词音</button>
+                <button class="control !text-xs" @click="speakLetter(c,'letter')">字母音 · {{letterAudioLabel(c.char,'letter')}}</button>
+                <button class="control !text-xs" @click="speakLetter(c,'word')">例词音 · {{letterAudioLabel(c.char,'word')}}</button>
               </div>
             </div>
           </div>
@@ -85,6 +86,7 @@ import { ref, computed, onUnmounted, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { lessons } from '../data/lessons.js'
 import { audio } from '../engine/audio.js'
+import { letterAudioLabel } from '../data/letterAudio.js'
 import { classLabel, classColor, displayVowel } from '../data/reference.js'
 import StepTrace from '../components/StepTrace.vue'
 import StepQuiz from '../components/StepQuiz.vue'

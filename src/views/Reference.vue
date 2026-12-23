@@ -7,7 +7,7 @@
       <button v-for="t in tabs" :key="t.id" :aria-pressed="tab===t.id" @click="tab=t.id;audio.stop()" class="rounded-xl py-3 font-bold border" :class="tab===t.id?'bg-(--color-primary) border-(--color-primary) text-white':'bg-white border-gray-200'">{{t.label}}</button>
     </nav>
     <template v-if="tab==='consonants'">
-      <p class="text-sm text-slate-600">44 个字母，包含 2 个现代泰语已废用的字母（ฃ、ฅ）。点击字母听完整名称，也可以分开听字母和例词。</p>
+      <p class="text-sm text-slate-600">44 个字母，包含 2 个现代泰语已废用的字母（ฃ、ฅ）。点击字母听完整名称，也可以分开听字母和例词。真人录音来自 <a class="underline" href="https://www.fsi-language-courses.org/thai/courses/dli-thai-solt-course/" target="_blank" rel="noopener">DLI 泰语课程</a>；暂无独立原声的项目标为合成。</p>
       <div class="flex flex-wrap gap-2">
         <button v-for="f in filters" :key="f.id" :aria-pressed="filter===f.id" @click="filter=f.id" class="border rounded-lg px-3 py-2 text-sm" :class="filter===f.id?'bg-purple-100 border-purple-400':'bg-white border-gray-200'">{{f.label}}</button>
       </div>
@@ -19,10 +19,11 @@
             <span class="thai text-base">{{c.fullName}}</span>
             <span class="text-xs text-slate-600">{{c.meaning}}</span>
             <span v-if="c.obsolete" class="text-xs text-slate-500">已废用</span>
+            <span class="text-xs text-(--color-primary)">完整名称 · {{letterAudioLabel(c.char,'full')}}</span>
           </button>
           <div class="flex flex-wrap items-center justify-center gap-1 my-2">
-            <button class="rounded border border-gray-200 px-2 py-1 text-xs" @click="playLetter(c,'letter')">字母音</button>
-            <button class="rounded border border-gray-200 px-2 py-1 text-xs" @click="playLetter(c,'word')">例词音</button>
+            <button class="rounded border border-gray-200 px-2 py-1 text-xs" @click="playLetter(c,'letter')">字母音 · {{letterAudioLabel(c.char,'letter')}}</button>
+            <button class="rounded border border-gray-200 px-2 py-1 text-xs" @click="playLetter(c,'word')">例词音 · {{letterAudioLabel(c.char,'word')}}</button>
           </div>
           <router-link :to="'/classroom/'+c.lessonId" class="text-xs text-(--color-primary)">所在课程</router-link>
         </div>
@@ -64,6 +65,7 @@ import {computed,ref,onUnmounted} from 'vue'
 import {consonants,classColor,vowelPairs,extraVowels,toneRows} from '../data/reference.js'
 import {lessons} from '../data/lessons.js'
 import {audio} from '../engine/audio.js'
+import { letterAudioLabel } from '../data/letterAudio.js'
 const tabs=[{id:'consonants',label:'44 个辅音'},{id:'vowels',label:'元音'},{id:'tones',label:'声调'}]
 const filters=[{id:'all',label:'全部 44'},{id:'mid',label:'中辅音 9'},{id:'high',label:'高辅音 11'},{id:'low',label:'低辅音 24'}]
 const audioNotice=ref('')

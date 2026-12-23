@@ -1,0 +1,616 @@
+{
+  "source": "DLI Thai SOLT, Module 1 Lesson 1 Homework Activity 1, 01 Track 1.wma",
+  "source_sha256": "7f28cef5874519579c898b17e799480be92ac447524dea82151e58d9afc16eb9",
+  "archive": "https://www.fsi-language-courses.org/thai/courses/dli-thai-solt-course/",
+  "license": "Public domain (course archive)",
+  "files": {
+    "0e01-full.mp3": {
+      "char": "ก",
+      "mode": "full",
+      "start": 6.132,
+      "end": 7.402,
+      "seconds": 1.332,
+      "sha256": "2cf9c593a0c19b5e67237d392436f850a9c3aa263feb64b25c365fda1f653655"
+    },
+    "0e01-letter.mp3": {
+      "char": "ก",
+      "mode": "letter",
+      "start": 6.132,
+      "end": 6.592,
+      "seconds": 0.81,
+      "sha256": "4cf1dbb67bff4adc70f725d98ff39dc82bbb3632e795dbda1615b742608c3ae2"
+    },
+    "0e01-word.mp3": {
+      "char": "ก",
+      "mode": "word",
+      "start": 6.592,
+      "end": 7.402,
+      "seconds": 1.149,
+      "sha256": "d53bd9a4e616cff735fd330f1c0376c6a11bcce7806308025126ab18f786d199"
+    },
+    "0e02-full.mp3": {
+      "char": "ข",
+      "mode": "full",
+      "start": 8.083,
+      "end": 9.57,
+      "seconds": 1.515,
+      "sha256": "4cad4a3c1b05e56c3af3953d8633314260cfca3c32aaf21a824783c370b38c88"
+    },
+    "0e02-letter.mp3": {
+      "char": "ข",
+      "mode": "letter",
+      "start": 8.083,
+      "end": 8.663,
+      "seconds": 0.914,
+      "sha256": "c7d7190fd4e9bd994dca4be8afcb0c53dbe30c4ebb4e955ed6294be5372fcc53"
+    },
+    "0e02-word.mp3": {
+      "char": "ข",
+      "mode": "word",
+      "start": 8.663,
+      "end": 9.57,
+      "seconds": 1.254,
+      "sha256": "63a588b36a6f85d84e2c9f4002ab295c26c8cef6e6bfe2488aadb9891ea2a521"
+    },
+    "0e04-full.mp3": {
+      "char": "ค",
+      "mode": "full",
+      "start": 10.285,
+      "end": 11.855,
+      "seconds": 1.62,
+      "sha256": "ec7ac9c7014bdc994abb436c053db490e8202b2ae76036bd9bbcaa803f3bda1c"
+    },
+    "0e04-letter.mp3": {
+      "char": "ค",
+      "mode": "letter",
+      "start": 10.285,
+      "end": 10.725,
+      "seconds": 0.784,
+      "sha256": "56e3c33db6471a5e96fd08e41006b943e0b3dc305ca3096835db3112f217785d"
+    },
+    "0e04-word.mp3": {
+      "char": "ค",
+      "mode": "word",
+      "start": 10.725,
+      "end": 11.855,
+      "seconds": 1.463,
+      "sha256": "d836c1dabe4d17d099ba3038b0967f738cf0d2271db36505eb83eba2240310e2"
+    },
+    "0e06-full.mp3": {
+      "char": "ฆ",
+      "mode": "full",
+      "start": 12.531,
+      "end": 14.059,
+      "seconds": 1.567,
+      "sha256": "57c43237f09b50b5a27f2385967583f66c6ed92c4ea5a87c15a26d45960e248d"
+    },
+    "0e06-letter.mp3": {
+      "char": "ฆ",
+      "mode": "letter",
+      "start": 12.531,
+      "end": 13.226,
+      "seconds": 1.019,
+      "sha256": "c80e72558d434f7a1acde0d7ef0087b93d4669de66b487515253c9df5c60120a"
+    },
+    "0e06-word.mp3": {
+      "char": "ฆ",
+      "mode": "word",
+      "start": 13.226,
+      "end": 14.059,
+      "seconds": 1.176,
+      "sha256": "8c370f1ae7dd96a99f883626e7d339d96287294876dc713d4b32ca36de7dfe72"
+    },
+    "0e07-full.mp3": {
+      "char": "ง",
+      "mode": "full",
+      "start": 14.875,
+      "end": 16.313,
+      "seconds": 1.489,
+      "sha256": "a6521e8d22b2e7170e7a550fbf4fbbc69337fb51019eab36fe22093a0efcf7f5"
+    },
+    "0e08-full.mp3": {
+      "char": "จ",
+      "mode": "full",
+      "start": 17.135,
+      "end": 18.603,
+      "seconds": 1.515,
+      "sha256": "e2c874f148ba7147989371cb6495768082591594a7f652b28ee0f056c667af50"
+    },
+    "0e08-letter.mp3": {
+      "char": "จ",
+      "mode": "letter",
+      "start": 17.135,
+      "end": 17.665,
+      "seconds": 0.862,
+      "sha256": "f1e24d98b4cf99ff262d6e8e14b43930283f8041b914378227f979495a16edad"
+    },
+    "0e08-word.mp3": {
+      "char": "จ",
+      "mode": "word",
+      "start": 17.665,
+      "end": 18.603,
+      "seconds": 1.28,
+      "sha256": "7d669e24af0e3a4fc3395aa7d18da07426b5b4195ed91c1d8101e3e6b4479546"
+    },
+    "0e09-full.mp3": {
+      "char": "ฉ",
+      "mode": "full",
+      "start": 19.554,
+      "end": 21.121,
+      "seconds": 1.593,
+      "sha256": "353087189cbd2adfa8b79326eb3726f202ff9b099a230c0491c1d952a6a48c7e"
+    },
+    "0e0a-full.mp3": {
+      "char": "ช",
+      "mode": "full",
+      "start": 22.064,
+      "end": 23.7,
+      "seconds": 1.672,
+      "sha256": "42502f09083d2a12ec36d327ae8d991febce9316323ff0196de5f14e26470a4c"
+    },
+    "0e0b-full.mp3": {
+      "char": "ซ",
+      "mode": "full",
+      "start": 24.412,
+      "end": 25.992,
+      "seconds": 1.62,
+      "sha256": "1776b15393fc1dfc4391a9ed7bed3ba585b29f79c7460fbd854f009f7a8ec981"
+    },
+    "0e0c-full.mp3": {
+      "char": "ฌ",
+      "mode": "full",
+      "start": 26.875,
+      "end": 28.517,
+      "seconds": 1.672,
+      "sha256": "1883f2b3fdfb55768d8a2e6edd9d984b2649aa5e888658a5c67eabedfbc93172"
+    },
+    "0e0c-letter.mp3": {
+      "char": "ฌ",
+      "mode": "letter",
+      "start": 26.875,
+      "end": 27.49,
+      "seconds": 0.94,
+      "sha256": "86f75584d17b3a901b1f374308de2c0ee65dc81ab6e4da6276bbeeec051ec891"
+    },
+    "0e0c-word.mp3": {
+      "char": "ฌ",
+      "mode": "word",
+      "start": 27.49,
+      "end": 28.517,
+      "seconds": 1.384,
+      "sha256": "7c630308d2a4c84c1ab6f1b078c87721403ef679d10b1175806e1b5e6e536c44"
+    },
+    "0e0d-full.mp3": {
+      "char": "ญ",
+      "mode": "full",
+      "start": 29.379,
+      "end": 30.951,
+      "seconds": 1.62,
+      "sha256": "c683bc51c4bb88075289fa31cce673c58e1bcdc65c6817f2f38ba7e9c32108bb"
+    },
+    "0e0e-full.mp3": {
+      "char": "ฎ",
+      "mode": "full",
+      "start": 31.72,
+      "end": 33.592,
+      "seconds": 1.907,
+      "sha256": "4f70ccca97b733861e01c434059cb9b208535b537b44ce41cc984730191138ef"
+    },
+    "0e0f-full.mp3": {
+      "char": "ฏ",
+      "mode": "full",
+      "start": 34.332,
+      "end": 35.837,
+      "seconds": 1.541,
+      "sha256": "9d79cfac4a871bf5a2676863811902d9b2633c96222b859c014648ae4deca091"
+    },
+    "0e0f-letter.mp3": {
+      "char": "ฏ",
+      "mode": "letter",
+      "start": 34.332,
+      "end": 34.827,
+      "seconds": 0.81,
+      "sha256": "2956ad3a303c5f1375bebc7610ae267d771f02a50c70e50feb2a6c28120dc584"
+    },
+    "0e0f-word.mp3": {
+      "char": "ฏ",
+      "mode": "word",
+      "start": 34.827,
+      "end": 35.837,
+      "seconds": 1.358,
+      "sha256": "ca017ef79b11bc75e01db11beed8a4b70bd951668985bc8e9ca4995aba905c1f"
+    },
+    "0e10-full.mp3": {
+      "char": "ฐ",
+      "mode": "full",
+      "start": 36.566,
+      "end": 38.386,
+      "seconds": 1.855,
+      "sha256": "68351fc0ad4f8e45d8fdb10f5211f6f33f8eebae39d19d5e6b0ac90d19c6b47a"
+    },
+    "0e11-full.mp3": {
+      "char": "ฑ",
+      "mode": "full",
+      "start": 39.358,
+      "end": 41.137,
+      "seconds": 1.829,
+      "sha256": "0e02e58e64a1cd79d93c8ee6ab2073601350dd31d44278e4d98ab15d6eb002d9"
+    },
+    "0e12-full.mp3": {
+      "char": "ฒ",
+      "mode": "full",
+      "start": 42.103,
+      "end": 43.803,
+      "seconds": 1.724,
+      "sha256": "76810aea025b85cd937b1faff161ca81e27ec4267ed10d3a91067d4c2c2d09b4"
+    },
+    "0e12-letter.mp3": {
+      "char": "ฒ",
+      "mode": "letter",
+      "start": 42.103,
+      "end": 42.653,
+      "seconds": 0.888,
+      "sha256": "251d48e368928320b0401c0251eada25c86c0879d97ff62ca84a55e9d717ac5f"
+    },
+    "0e12-word.mp3": {
+      "char": "ฒ",
+      "mode": "word",
+      "start": 42.653,
+      "end": 43.803,
+      "seconds": 1.489,
+      "sha256": "d1e2224ddbb9b4268e58100c660c86f4b3dec1b4759f54c8c58b78373b02d1da"
+    },
+    "0e13-full.mp3": {
+      "char": "ณ",
+      "mode": "full",
+      "start": 44.843,
+      "end": 46.497,
+      "seconds": 1.672,
+      "sha256": "4acff9201ab64abccee4a619b7198a72a0ccca159aac8950a374729c305063cb"
+    },
+    "0e14-full.mp3": {
+      "char": "ด",
+      "mode": "full",
+      "start": 47.226,
+      "end": 48.502,
+      "seconds": 1.306,
+      "sha256": "fff18eeeebd5d905c0b507c54aecdaf51cceaa84eb430856ad82d54e608e85ea"
+    },
+    "0e15-full.mp3": {
+      "char": "ต",
+      "mode": "full",
+      "start": 49.786,
+      "end": 51.255,
+      "seconds": 1.515,
+      "sha256": "bf97c02d96989340a4816118f0f9b835f19aac1eab22b8b051b4bc7b77d10fd4"
+    },
+    "0e15-letter.mp3": {
+      "char": "ต",
+      "mode": "letter",
+      "start": 49.786,
+      "end": 50.441,
+      "seconds": 1.019,
+      "sha256": "d713b4ebc13f4c0b74d4aff4e4635e4198e3d891a813ea417a7a40592b68b6ef"
+    },
+    "0e15-word.mp3": {
+      "char": "ต",
+      "mode": "word",
+      "start": 50.441,
+      "end": 51.255,
+      "seconds": 1.149,
+      "sha256": "7ca461118b4f7675d30c6e65ffb5d5d01c8c16bcfcd8f0850dbdfda199f11bac"
+    },
+    "0e16-full.mp3": {
+      "char": "ถ",
+      "mode": "full",
+      "start": 52.267,
+      "end": 53.814,
+      "seconds": 1.593,
+      "sha256": "ed9022e57dc1b2241efa7e913bf9f713b683215811ffb4cd42e33892ef318c36"
+    },
+    "0e16-letter.mp3": {
+      "char": "ถ",
+      "mode": "letter",
+      "start": 52.267,
+      "end": 52.982,
+      "seconds": 1.045,
+      "sha256": "6c636572b012feba2e599940215c5172060323ce70d7be27338f469665642064"
+    },
+    "0e16-word.mp3": {
+      "char": "ถ",
+      "mode": "word",
+      "start": 52.982,
+      "end": 53.814,
+      "seconds": 1.176,
+      "sha256": "84991cd8ffcf6254b7a68f765a5849ab003567d3e2e2177a6e749285c0e7bbfd"
+    },
+    "0e17-full.mp3": {
+      "char": "ท",
+      "mode": "full",
+      "start": 54.665,
+      "end": 56.331,
+      "seconds": 1.698,
+      "sha256": "18e38a4de5964760293285d9e322e7bf3cbac252a5e34db304147fd20d4454cc"
+    },
+    "0e18-full.mp3": {
+      "char": "ธ",
+      "mode": "full",
+      "start": 57.085,
+      "end": 58.629,
+      "seconds": 1.593,
+      "sha256": "c8b78010299864d4f8eb614f66a4bcfa38bf22cf513bc9ac4abbc39272763667"
+    },
+    "0e18-letter.mp3": {
+      "char": "ธ",
+      "mode": "letter",
+      "start": 57.085,
+      "end": 57.75,
+      "seconds": 0.993,
+      "sha256": "45ca403cb2ef057768cfa09cca5bbfba7b7761e5484d976044c060040cc76df7"
+    },
+    "0e18-word.mp3": {
+      "char": "ธ",
+      "mode": "word",
+      "start": 57.75,
+      "end": 58.629,
+      "seconds": 1.228,
+      "sha256": "21ec156f909dfe6277aa4b68b669fc9e9bf91a518a7731a71af7bdb4604d4c97"
+    },
+    "0e19-full.mp3": {
+      "char": "น",
+      "mode": "full",
+      "start": 59.398,
+      "end": 61.014,
+      "seconds": 1.646,
+      "sha256": "dd4d447e9d564a3db00797b61e120cc97b17ee13391a64f55e0817834fc737c7"
+    },
+    "0e1a-full.mp3": {
+      "char": "บ",
+      "mode": "full",
+      "start": 61.706,
+      "end": 63.38,
+      "seconds": 1.724,
+      "sha256": "de598d3e02192a3f3d8fc0477f95b9ddc9b32164addcfd8279083b275b2d96f8"
+    },
+    "0e1b-full.mp3": {
+      "char": "ป",
+      "mode": "full",
+      "start": 64.259,
+      "end": 65.891,
+      "seconds": 1.672,
+      "sha256": "d4ef8e67ff9630de09dd894e7685c0417cbd9934e5250879bd741151a98c7d1d"
+    },
+    "0e1b-letter.mp3": {
+      "char": "ป",
+      "mode": "letter",
+      "start": 64.259,
+      "end": 64.764,
+      "seconds": 0.836,
+      "sha256": "d122dbfac93ed67b271d39d282843d9900c84a475e113d1de998e7c78c3e1f4b"
+    },
+    "0e1b-word.mp3": {
+      "char": "ป",
+      "mode": "word",
+      "start": 64.764,
+      "end": 65.891,
+      "seconds": 1.489,
+      "sha256": "a55686ce742e792c0a67271c33d2879669bd8a92821a06ad73c9ae4445de8fe2"
+    },
+    "0e1c-full.mp3": {
+      "char": "ผ",
+      "mode": "full",
+      "start": 66.805,
+      "end": 68.292,
+      "seconds": 1.515,
+      "sha256": "c6744919f69ee8dfc73045cd99d0188c6be7bb7569ca4749759e2751d1b71c80"
+    },
+    "0e1c-letter.mp3": {
+      "char": "ผ",
+      "mode": "letter",
+      "start": 66.805,
+      "end": 67.47,
+      "seconds": 0.993,
+      "sha256": "9bdc257e34b9de14f0ada28f5dafb07585b526a5683a9292abe8fd5cd3c09d5a"
+    },
+    "0e1c-word.mp3": {
+      "char": "ผ",
+      "mode": "word",
+      "start": 67.47,
+      "end": 68.292,
+      "seconds": 1.176,
+      "sha256": "9967ab46de8dea256a5c88f8580db22d77b872882bc68d8c3dcfab14cef9ea95"
+    },
+    "0e1d-full.mp3": {
+      "char": "ฝ",
+      "mode": "full",
+      "start": 69.378,
+      "end": 71.057,
+      "seconds": 1.724,
+      "sha256": "b70917451b886a21442fb26369b95967da7f1a1b684316ff8a75a6c93ce596d0"
+    },
+    "0e1d-letter.mp3": {
+      "char": "ฝ",
+      "mode": "letter",
+      "start": 69.378,
+      "end": 70.113,
+      "seconds": 1.071,
+      "sha256": "9fddc46389f26e587f5865c2541acbfe701f3cff741a7fb57b4a9c46852420e5"
+    },
+    "0e1d-word.mp3": {
+      "char": "ฝ",
+      "mode": "word",
+      "start": 70.113,
+      "end": 71.057,
+      "seconds": 1.306,
+      "sha256": "203ea4fb93da9f7105037c7e7e78996118b04738af16fea57bf7825db71944ef"
+    },
+    "0e1e-full.mp3": {
+      "char": "พ",
+      "mode": "full",
+      "start": 71.911,
+      "end": 73.546,
+      "seconds": 1.672,
+      "sha256": "de1f3dbcdfda90c90a207e5c47ed08afafc53817c32aee73608812fcd9e8ac2b"
+    },
+    "0e1e-letter.mp3": {
+      "char": "พ",
+      "mode": "letter",
+      "start": 71.911,
+      "end": 72.521,
+      "seconds": 0.94,
+      "sha256": "1cfcedb23425669aa43305bdeaa1ca93883faf09f1b478f324c703abd27c3c45"
+    },
+    "0e1e-word.mp3": {
+      "char": "พ",
+      "mode": "word",
+      "start": 72.521,
+      "end": 73.546,
+      "seconds": 1.358,
+      "sha256": "7e8a048e11e71accdb6c45ce464f0b92b3b0abc38d88a25f8ee39c78ea6826ba"
+    },
+    "0e1f-full.mp3": {
+      "char": "ฟ",
+      "mode": "full",
+      "start": 74.313,
+      "end": 75.842,
+      "seconds": 1.593,
+      "sha256": "b06e081d0f1267830021501028add23de22032616a189bbe18b2451d5409c7e8"
+    },
+    "0e20-full.mp3": {
+      "char": "ภ",
+      "mode": "full",
+      "start": 76.712,
+      "end": 78.392,
+      "seconds": 1.724,
+      "sha256": "946ca5f77ac78bcf16fcd2735c4d016f8f9b308b6c53f0a39393abbae5850624"
+    },
+    "0e20-letter.mp3": {
+      "char": "ภ",
+      "mode": "letter",
+      "start": 76.712,
+      "end": 77.522,
+      "seconds": 1.149,
+      "sha256": "e0c8047e792e3fea791c2091c0468ba92511f5abf8894f3afe537c5aefe561d4"
+    },
+    "0e20-word.mp3": {
+      "char": "ภ",
+      "mode": "word",
+      "start": 77.522,
+      "end": 78.392,
+      "seconds": 1.228,
+      "sha256": "bb7e433e4afb0a51e0c4aa6e3af6cc0fdbae71c61dd5390bd8ec331166a8c8ea"
+    },
+    "0e21-full.mp3": {
+      "char": "ม",
+      "mode": "full",
+      "start": 79.23,
+      "end": 80.845,
+      "seconds": 1.646,
+      "sha256": "3b63136ad28dcdd77716f58ad6df900917c13cde9a5b2eeb96a73121e4adb830"
+    },
+    "0e22-full.mp3": {
+      "char": "ย",
+      "mode": "full",
+      "start": 81.636,
+      "end": 83.025,
+      "seconds": 1.437,
+      "sha256": "59b3a196b0f04e73724943bda3a7edacef721b289c84b66e8ed168d235e498a0"
+    },
+    "0e23-full.mp3": {
+      "char": "ร",
+      "mode": "full",
+      "start": 84.003,
+      "end": 85.639,
+      "seconds": 1.672,
+      "sha256": "27db03ec54b92ef22b1969533cca60a49a8e55a1ff2e634feeff3673ef8ceae2"
+    },
+    "0e25-full.mp3": {
+      "char": "ล",
+      "mode": "full",
+      "start": 86.22,
+      "end": 88.523,
+      "seconds": 2.351,
+      "sha256": "07e52ec650e0487933e4164b5e76becc01328387e1a9226c472d599624896c69"
+    },
+    "0e27-full.mp3": {
+      "char": "ว",
+      "mode": "full",
+      "start": 88.668,
+      "end": 90.434,
+      "seconds": 1.802,
+      "sha256": "39444dcbcb12077a3241c1240d7ffdc33dff8a0a17954770162197a61704342d"
+    },
+    "0e28-full.mp3": {
+      "char": "ศ",
+      "mode": "full",
+      "start": 90.783,
+      "end": 92.832,
+      "seconds": 2.064,
+      "sha256": "5e918ff4736732838f11940ea1acb7d1580539c0f4cf0e68a7ee9b9c1350e9c3"
+    },
+    "0e29-full.mp3": {
+      "char": "ษ",
+      "mode": "full",
+      "start": 93.131,
+      "end": 95.211,
+      "seconds": 2.116,
+      "sha256": "dffcd661ea91d701a8d12191242bbffb934d3ebbc0cb02ce4a6152232a514135"
+    },
+    "0e2a-full.mp3": {
+      "char": "ส",
+      "mode": "full",
+      "start": 95.955,
+      "end": 97.845,
+      "seconds": 1.907,
+      "sha256": "065aa64d8288d94c5d3259d3337c630ea829986f7d34beff4e35a441586dcc52"
+    },
+    "0e2b-full.mp3": {
+      "char": "ห",
+      "mode": "full",
+      "start": 98.359,
+      "end": 99.881,
+      "seconds": 1.541,
+      "sha256": "830b4bbc360c4b2955c3dcd89d29c82327e85cf005834f943fac5cf0c322cd35"
+    },
+    "0e2c-full.mp3": {
+      "char": "ฬ",
+      "mode": "full",
+      "start": 100.664,
+      "end": 102.43,
+      "seconds": 1.802,
+      "sha256": "5823165eb8854ac6679c62055947937099cb1519bb084c230b34bbda41c1b024"
+    },
+    "0e2d-full.mp3": {
+      "char": "อ",
+      "mode": "full",
+      "start": 103.057,
+      "end": 104.677,
+      "seconds": 1.646,
+      "sha256": "03a1a20ab5c88e4c4105e8bbb9732dfd07894ce76e3bb05adae6bf71a65faf7d"
+    },
+    "0e2d-letter.mp3": {
+      "char": "อ",
+      "mode": "letter",
+      "start": 103.057,
+      "end": 103.672,
+      "seconds": 0.94,
+      "sha256": "4bab4c134a446be09f3a0e1aece6e0aff5cdba3498148df62f00074748c4b287"
+    },
+    "0e2d-word.mp3": {
+      "char": "อ",
+      "mode": "word",
+      "start": 103.672,
+      "end": 104.677,
+      "seconds": 1.332,
+      "sha256": "f4c774fae63762b13a9ec4268069ba321dfcb29348ff7c0a5dc36fb6ccaba929"
+    },
+    "0e2e-full.mp3": {
+      "char": "ฮ",
+      "mode": "full",
+      "start": 105.18,
+      "end": 107.078,
+      "seconds": 1.933,
+      "sha256": "d0db0d4a1f5766dfd467e7e6b41df5ef2e7b6ee74b77bcf36f0b8e74d72ccf47"
+    }
+  }
+}
