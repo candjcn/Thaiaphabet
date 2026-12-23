@@ -4,7 +4,7 @@
       <h1 class="text-2xl font-bold">泰语字母与声调速查</h1><router-link to="/classroom/L1" class="text-(--color-primary)">返回课堂 →</router-link>
     </div>
     <nav class="grid grid-cols-3 gap-2" aria-label="速查分类">
-      <button v-for="t in tabs" :key="t.id" :aria-pressed="tab===t.id" @click="tab=t.id;audio.stop()" class="rounded-xl py-3 font-bold border" :class="tab===t.id?'bg-(--color-primary) border-(--color-primary) text-white':'bg-white border-gray-200'">{{t.label}}</button>
+      <button v-for="t in tabs" :key="t.id" :aria-pressed="tab===t.id" @click="selectTab(t.id)" class="rounded-xl py-3 font-bold border" :class="tab===t.id?'bg-(--color-primary) border-(--color-primary) text-white':'bg-white border-gray-200'">{{t.label}}</button>
     </nav>
     <template v-if="tab==='consonants'">
       <p class="text-sm text-slate-600">44 个字母，包含 2 个现代泰语已废用的字母（ฃ、ฅ）。点击字母听完整名称，也可以分开听字母和例词。真人录音来自 <a class="underline" href="https://www.fsi-language-courses.org/thai/courses/dli-thai-solt-course/" target="_blank" rel="noopener">DLI 泰语课程</a>；暂无独立原声的项目标为合成。</p>
@@ -50,8 +50,9 @@
         <button v-for="t in tones" :key="t.syllable" class="bg-white rounded-xl border border-gray-200 p-4 hover:bg-purple-50 flex flex-col items-center gap-1" @click="audio.speakThai(t.syllable)"><span class="thai text-4xl">{{t.syllable}}</span><b>{{t.tone}}</b><span class="thai text-sm text-slate-500">{{t.toneNameThai}}</span></button>
       </div>
       <p class="text-xs text-slate-500">กา 暂无独立录音，使用设备语音；其余示例使用现有录音。</p>
+      <ToneReference />
       <div class="bg-white border border-gray-200 rounded-2xl p-4">
-        <h2 class="font-bold text-lg mb-3">基础声调规则</h2>
+        <h2 class="font-bold text-lg mb-3">声调快速对照表</h2>
         <p class="text-sm text-slate-600 mb-3">活音节的常见声调符号规则；无符号的死音节需区分元音长短。</p>
         <div class="overflow-x-auto"><table class="w-full min-w-[600px] text-center text-sm"><thead><tr class="bg-slate-50"><th class="p-3">辅音类别</th><th>无符号<br>活</th><th class="thai text-xl">◌่</th><th class="thai text-xl">◌้</th><th class="thai text-xl">◌๊</th><th class="thai text-xl">◌๋</th><th>无符号<br>死（短）</th><th>无符号<br>死（长）</th></tr></thead><tbody><tr v-for="r in toneRows" :key="r[0]" class="border-t border-gray-100"><td v-for="(cell,i) in r" :key="i" class="p-3" :class="i===0?'font-semibold':''">{{cell}}</td></tr></tbody></table></div>
         <p class="mt-3 text-sm text-slate-600">活音节：以长元音或 /m n ŋ j w/ 结尾。死音节：以 /p t k/ 结尾，或以短元音直接结束。这里展示基本规则，不涵盖引导辅音、复合辅音或外来词的所有特殊情况。</p>
@@ -61,16 +62,25 @@
   </section>
 </template>
 <script setup>
-import {computed,ref,onUnmounted} from 'vue'
+import {computed,ref,onUnmounted,watch} from 'vue'
+import {useRoute,useRouter} from 'vue-router'
 import {consonants,classColor,vowelPairs,extraVowels,toneRows} from '../data/reference.js'
 import {lessons} from '../data/lessons.js'
 import {audio} from '../engine/audio.js'
 import { letterAudioLabel } from '../data/letterAudio.js'
-const tabs=[{id:'consonants',label:'44 个辅音'},{id:'vowels',label:'元音'},{id:'tones',label:'声调'}]
+import ToneReference from '../components/ToneReference.vue'
+const tabs=[{id:'consonants',label:'44 个辅音'},{id:'vowels',label:'元音'},{id:'tones',label:'声调与拼读规则'}]
 const filters=[{id:'all',label:'全部 44'},{id:'mid',label:'中辅音 9'},{id:'high',label:'高辅音 11'},{id:'low',label:'低辅音 24'}]
 const audioNotice=ref('')
 function playLetter(c,mode){audioNotice.value='';audio.speakLetter(c.char,mode,()=>{audioNotice.value='字母音频暂时无法播放，请重试。'})}
-const tab=ref('consonants'),filter=ref('all')
+const route=useRoute(),router=useRouter()
+const validTab=()=>tabs.some(t=>t.id===route.query.tab)?route.query.tab:'consonants'
+const tab=ref(validTab()),filter=ref('all')
+function selectTab(id){
+  audio.stop();tab.value=id
+  router.replace({query:{...route.query,tab:id}})
+}
+watch(()=>route.query.tab,()=>{tab.value=validTab();audio.stop()})
 const filtered=computed(()=>consonants.filter(c=>filter.value==='all'||c.class===filter.value))
 const tones=lessons.find(l=>l.id==='L16').toneExamples
 onUnmounted(()=>audio.stop())

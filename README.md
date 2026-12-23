@@ -45,3 +45,5 @@ Vue 3 + Vite + Tailwind CSS。课程数据在 `src/data/lessons.js`，音频在 
 ### 真人教材录音（优先）
 
 完整名称优先使用 [DLI Thai SOLT](https://www.fsi-language-courses.org/thai/courses/dli-thai-solt-course/) Module 1 Lesson 1 Homework Activity 1 的原始教学录音（归档标记课程为公有领域），覆盖 42 个现用辅音；17 个有明确低能量边界的名称另提取字母音及例词音，其余独立音和两个弃用字母仍使用原有合成 MP3，界面逐项标明。源文件为 `Thai Hw Audio/01 Track 1.wma`，SHA-256 为 `7f28cef5874519579c898b17e799480be92ac447524dea82151e58d9afc16eb9`。原声仅按时间段提取并转换为 MP3，孤立音加静音边界，不修改音高、语速。依据教材顺序、自动语音识别及波形低能量间隔检查；尚未进行母语者逐字听审。可复现提取脚本：`scripts/extract-native-letter-audio.py`，时间段见 `scripts/native-letter-spans.json`，完整性见 `public/audio/native-letters/manifest.json`。未找到 ThaiARC 的公开转载许可，因此不复制该站音频。
+
+声调速查页（`/#/reference?tab=tones`）补充按中、高、低辅音分组的 21 种无声调符号公式和 8 种常规有符号公式、29 个可试听的例词。与课程共用声调计算逻辑，另外列出五个活尾音和三个死尾音、常见引导及真复辅音。术语清尾/浊尾仅对应用户教学图的记忆法，不等同于语音学清/浊音。
