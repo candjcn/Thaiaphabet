@@ -2,12 +2,12 @@
   <div class="min-h-screen bg-(--color-bg)">
     <!-- 顶部导航 -->
     <nav class="bg-white shadow-sm sticky top-0 z-50">
-      <div class="max-w-4xl mx-auto px-4 h-14 flex items-center justify-between">
+      <div class="max-w-6xl mx-auto px-3 sm:px-4 min-h-14 py-2 flex items-center justify-between gap-2 flex-wrap">
         <router-link to="/" class="flex items-center gap-2 text-lg font-bold text-(--color-primary) no-underline">
           <span class="text-2xl">🇹🇭</span>
           <span>泰语字母学习</span>
         </router-link>
-        <div class="flex items-center gap-4">
+        <div v-if="$route.name !== 'Classroom' && $route.name !== 'Reference'" class="flex items-center gap-2 sm:gap-4">
           <div class="flex items-center gap-1 text-sm font-medium text-(--color-text-secondary)">
             <span>⭐</span>
             <span>{{ userData.xp }} XP</span>
@@ -39,7 +39,7 @@
     </nav>
 
     <!-- 页面内容 -->
-    <main class="max-w-4xl mx-auto px-4 py-6">
+    <main class="mx-auto px-3 sm:px-4 py-6" :class="$route.name === 'Classroom' || $route.name === 'Reference' ? 'max-w-6xl' : 'max-w-4xl'">
       <router-view :key="$route.fullPath" />
     </main>
 

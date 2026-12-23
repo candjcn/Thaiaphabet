@@ -28,6 +28,17 @@ export const srs = {
     }
   },
 
+  markMissed(itemId, type = 'letter') {
+    this.addItem(itemId, type)
+    const data = storage.getData()
+    const item = data.srsItems[itemId]
+    item.strength = Math.max(0, item.strength - 30)
+    item.intervalIndex = 0
+    item.nextReview = Date.now()
+    item.lastReview = Date.now()
+    storage.save(data)
+  },
+
   // 回答正确
   reviewCorrect(itemId) {
     const data = storage.getData()

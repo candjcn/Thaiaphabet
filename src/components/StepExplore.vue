@@ -45,8 +45,8 @@
         ]"
       >
         <div v-if="explored.has(i)" class="absolute top-2 right-2 text-green-500 text-xl">✓</div>
-        <div class="thai text-6xl mb-3 select-none" :class="c.isVowel ? 'text-purple-600' : 'text-(--color-text)'">
-          {{ c.char }}
+        <div class="thai text-6xl mb-3 select-none" :class="c.isVowel ? 'text-purple-600' : classColor(c.class)">
+          {{ c.isVowel ? displayVowel(c.char) : c.char }}
         </div>
         <div class="font-bold text-lg mb-1">{{ c.name }}</div>
         <span
@@ -55,15 +55,23 @@
             c.isVowel ? 'bg-purple-100 text-purple-700' : 'bg-blue-100 text-blue-700'
           ]"
         >
-          {{ c.isVowel ? '元音' : '辅音' }}
+          {{ c.isVowel ? '元音' : classLabel(c.class) }}
         </span>
         <div v-if="c.fullName" class="mt-2 text-sm text-(--color-text-secondary) thai">
           {{ c.fullName }}
         </div>
         <div class="text-sm text-(--color-text-secondary) mt-1">{{ c.meaning }}</div>
+        <div v-if="c.obsolete" class="text-xs text-slate-500">历史字母 · 识认即可</div>
       </div>
     </div>
 
+    <div v-if="lesson.toneMarks?.length" class="rounded-xl bg-white border border-gray-200 p-4 text-center">
+      <h3 class="font-bold mb-2">本课声调符号</h3>
+      <div class="flex flex-wrap justify-center gap-5">
+        <div v-for="m in lesson.toneMarks" :key="m.char"><p class="thai text-4xl">{{'◌'+m.char}}</p><p class="text-sm">{{m.name}} · {{m.meaning}}</p></div>
+      </div>
+      <p class="text-xs text-slate-500 mt-2">声调符号不固定对应同一个声调，需结合辅音类别。</p>
+    </div>
     <!-- 继续按钮 -->
     <div class="text-center">
       <button
@@ -85,6 +93,7 @@
 <script setup>
 import { ref, computed, onMounted } from 'vue'
 import { audio } from '../engine/audio.js'
+import { classLabel, classColor, displayVowel } from '../data/reference.js'
 
 const props = defineProps({ lesson: Object })
 defineEmits(['complete'])

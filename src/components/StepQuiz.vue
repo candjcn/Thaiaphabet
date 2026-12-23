@@ -131,7 +131,8 @@
 </template>
 
 <script setup>
-import { ref, onMounted } from 'vue'
+import { ref, onMounted, onUnmounted } from 'vue'
+import { displayVowel } from '../data/reference.js'
 import { audio } from '../engine/audio.js'
 
 const props = defineProps({ lesson: Object })
@@ -142,6 +143,8 @@ const currentQ = ref(0)
 const answered = ref(false)
 const selectedOption = ref(-1)
 const answers = ref([])
+let playTimer = null
+onUnmounted(() => { clearTimeout(playTimer); audio.stop() })
 
 const TONE_NAMES = ['平声', '低声', '降声', '高声', '升声']
 
@@ -151,27 +154,32 @@ onMounted(() => {
   }
   props.lesson.words.forEach(w => audio.preload(w.thai))
   generateQuestions()
-  setTimeout(playQuestionAudio, 500)
+  playTimer = setTimeout(playQuestionAudio, 500)
 })
 
 function generateQuestions() {
   const qs = []
-  const consonants = props.lesson.consonants
+  const consonants = props.lesson.consonants.filter(c => !c.obsolete)
   const words = props.lesson.words
   const hasTones = words.some(w => w.tone)
 
   // 听音选字题（每个辅音一题）
   consonants.forEach(c => {
-    const options = shuffle([...consonants]).slice(0, 3).map(x => x.char)
-    if (!options.includes(c.char)) {
-      options[Math.floor(Math.random() * 3)] = c.char
-    }
+    const options = shuffle([c.char, ...shuffle(consonants.filter(x => x.char !== c.char)).slice(0, 2).map(x=>x.char)])
     qs.push({
       type: 'listen',
       audio: c.fullName || c.char,
+      reviewId: c.char, reviewType: 'letter',
       options,
       correctIndex: options.indexOf(c.char),
     })
+  })
+
+  // 元音听辨（显示占位符，避免孤立组合符号）
+  const vowels = props.lesson.vowels || []
+  if (vowels.length > 1) vowels.forEach(v => {
+    const options = shuffle([v.char, ...shuffle(vowels.filter(x=>x.char!==v.char)).slice(0,2).map(x=>x.char)])
+    qs.push({type:'listen', audio:v.char, reviewId:v.char, reviewType:'letter', options:options.map(displayVowel), correctIndex:options.indexOf(v.char)})
   })
 
   // 听音辨调题（声调课程专用）
@@ -184,6 +192,7 @@ function generateQuestions() {
         type: 'tone',
         word: w.thai,
         audio: w.thai,
+        reviewId: w.thai, reviewType: 'word',
         options,
         correctIndex: options.indexOf(w.tone),
       })
@@ -193,7 +202,7 @@ function generateQuestions() {
   // 词义选择题（每个词一题）
   const allMeanings = words.map(w => w.meaning)
   words.forEach(w => {
-    let wrongMeanings = allMeanings.filter(m => m !== w.meaning)
+    let wrongMeanings = [...new Set(allMeanings.filter(m => m !== w.meaning))]
     const fallbackMeanings = ['来', '看', '好', '有', '大', '小', '多', '少', '走', '吃']
     while (wrongMeanings.length < 2) {
       const fb = fallbackMeanings.find(m => m !== w.meaning && !wrongMeanings.includes(m))
@@ -204,6 +213,7 @@ function generateQuestions() {
     qs.push({
       type: 'meaning',
       word: w.thai,
+      reviewId: w.thai, reviewType: 'word',
       options,
       correctIndex: options.indexOf(w.meaning),
     })
@@ -239,10 +249,11 @@ function nextQuestion() {
     currentQ.value++
     answered.value = false
     selectedOption.value = -1
-    setTimeout(playQuestionAudio, 300)
+    playTimer = setTimeout(playQuestionAudio, 300)
   } else {
     const correctCount = answers.value.filter(Boolean).length
-    emit('complete', { correctCount, totalCount: questions.value.length })
+    const missed = questions.value.filter((q,i)=>!answers.value[i] && q.reviewId).map(q=>({id:q.reviewId,type:q.reviewType}))
+    emit('complete', { correctCount, totalCount: questions.value.length, missed })
   }
 }
 

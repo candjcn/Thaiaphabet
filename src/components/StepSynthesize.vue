@@ -8,21 +8,20 @@
           v-for="(word, wi) in lesson.words"
           :key="word.thai"
           @click="playWord(word)"
-          class="bg-white rounded-2xl p-5 flex items-center justify-between cursor-pointer hover:shadow-md transition border border-gray-100"
+          class="bg-white rounded-2xl p-3 sm:p-5 flex flex-wrap gap-3 items-center justify-between cursor-pointer hover:shadow-md transition border border-gray-100"
           :class="{ 'ring-2 ring-(--color-primary) bg-purple-50': activeWord === wi }"
         >
-          <div class="flex items-center gap-4">
+          <div class="flex flex-wrap items-center gap-2 sm:gap-4">
             <!-- 拼读拆解 -->
-            <div class="flex items-center gap-1">
+            <div class="flex flex-wrap items-center gap-1">
               <span
                 v-for="(part, pi) in word.parts"
                 :key="pi"
                 class="thai text-3xl"
               >
                 <span
-                  @click.stop="playPart(part, wi)"
-                  class="px-2 py-1 rounded-lg hover:bg-purple-100 transition cursor-pointer"
-                >{{ part }}</span>
+                  class="px-1 sm:px-2 py-1 rounded-lg"
+                >{{ displayPart(part) }}</span>
                 <span v-if="pi < word.parts.length - 1" class="text-gray-300 text-xl mx-1">+</span>
               </span>
             </div>
@@ -82,6 +81,7 @@
       </div>
     </div>
 
+    <p class="text-xs text-slate-500 text-center">拆解展示书写结构，点击完整单词听实际发音。</p>
     <!-- 继续 -->
     <div class="text-center">
       <button
@@ -97,6 +97,7 @@
 <script setup>
 import { ref } from 'vue'
 import { audio } from '../engine/audio.js'
+import { displayPart } from '../data/reference.js'
 
 const props = defineProps({ lesson: Object })
 defineEmits(['complete'])
@@ -111,9 +112,6 @@ function playWord(word) {
   setTimeout(() => { activeWord.value = -1 }, 1500)
 }
 
-function playPart(part) {
-  audio.speakThai(part, 0.6)
-}
 
 function playSentenceWord(word, si, wi) {
   activeSentence.value = si

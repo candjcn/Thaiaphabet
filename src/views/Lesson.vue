@@ -35,7 +35,7 @@
     />
     <StepTrace
       v-else-if="currentStepName === 'trace'"
-      :lesson="lesson"
+      :lesson="traceLesson"
       @complete="nextStep"
     />
     <StepSynthesize
@@ -80,6 +80,7 @@
     <!-- 登录提示 -->
     <LoginPrompt v-if="showLoginPrompt" @close="showLoginPrompt = false" />
   </div>
+  <div v-else class="text-center py-12"><p>未找到该课程。</p><router-link to="/" class="text-(--color-primary)">返回课程列表</router-link></div>
 </template>
 
 <script setup>
@@ -108,7 +109,8 @@ const resultAccuracy = ref(0)
 const showLoginPrompt = ref(false)
 
 // 有辅音的课程包含书写练习步骤，否则跳过
-const hasTrace = computed(() => lesson.value && lesson.value.consonants && lesson.value.consonants.length > 0)
+const traceLesson = computed(() => lesson.value ? {...lesson.value, consonants: lesson.value.consonants.filter(c=>!c.obsolete)} : null)
+const hasTrace = computed(() => Boolean(traceLesson.value?.consonants.length))
 const steps = computed(() => {
   if (hasTrace.value) {
     return ['📖 字母探索', '✍️ 书写练习', '🔤 单词句子合成', '🎯 闯关测试']
@@ -134,6 +136,7 @@ onMounted(() => {
 
 onUnmounted(() => {
   clearInterval(timer)
+  audio.stop()
 })
 
 function formatTime(seconds) {
@@ -148,7 +151,7 @@ function nextStep() {
   }
 }
 
-function onQuizComplete({ correctCount, totalCount }) {
+function onQuizComplete({ correctCount, totalCount, missed = [] }) {
   clearInterval(timer)
   const accuracy = Math.round((correctCount / totalCount) * 100)
   const stars = accuracy >= 90 ? 3 : accuracy >= 70 ? 2 : 1
@@ -165,6 +168,8 @@ function onQuizComplete({ correctCount, totalCount }) {
   // 将字母加入 SRS 和收藏册
   const items = lesson.value.consonants.concat(lesson.value.vowels || [])
   items.forEach(item => srs.addItem(item.char, 'letter'))
+  lesson.value.words.forEach(w => srs.addItem(w.thai, 'word'))
+  missed.forEach(item => srs.markMissed(item.id, item.type))
   storage.addToCollection(items)
 
   // 播放庆祝音效

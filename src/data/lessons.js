@@ -20,6 +20,7 @@ export const lessons = [
       { thai: 'มา', meaning: '来', parts: ['ม', 'า'], phonetic: 'maa' },
       { thai: 'ตา', meaning: '眼睛/外公', parts: ['ต', 'า'], phonetic: 'taa' },
       { thai: 'มี', meaning: '有', parts: ['ม', 'ี'], phonetic: 'mii' },
+      { thai: 'นา', meaning: '稻田', parts: ['น', 'า'], phonetic: 'naa' },
     ],
     sentences: [
       { thai: 'ตา มา', meaning: '外公来了', words: ['ตา', 'มา'] },
@@ -53,7 +54,7 @@ export const lessons = [
   },
   {
     id: 'L3',
-    title: '第三课：找与心',
+    title: '第三课：找与腿',
     subtitle: '首次引入高辅音，感知声调的基础变化',
     consonants: [
       { char: 'ข', name: 'Kho', fullName: 'ขอ ไข่', meaning: '蛋', class: 'high' },
@@ -61,13 +62,11 @@ export const lessons = [
     ],
     vowels: [
       { char: 'ไ-', name: 'ai', position: 'before', meaning: '元音 ai' },
-      { char: 'ใ-', name: 'ai', position: 'before', meaning: '元音 ai（特殊）' },
     ],
     words: [
       { thai: 'ขา', meaning: '腿', parts: ['ข', 'า'], phonetic: 'khǎa' },
       { thai: 'หา', meaning: '找', parts: ['ห', 'า'], phonetic: 'hǎa' },
       { thai: 'ไข่', meaning: '蛋', parts: ['ไ', 'ข', '่'], phonetic: 'khài' },
-      { thai: 'ใจ', meaning: '心', parts: ['ใ', 'จ'], phonetic: 'jai' },
     ],
     sentences: [
       { thai: 'ตา หา ปู', meaning: '外公找螃蟹', words: ['ตา', 'หา', 'ปู'] },
@@ -136,12 +135,13 @@ export const lessons = [
     vowels: [
       { char: 'โ-', name: 'oo', position: 'before', meaning: '长元音 oo' },
       { char: '-อ', name: 'aw', position: 'after', meaning: '长元音 aw' },
+      { char: 'ใ-', name: 'ai', position: 'before', meaning: '元音 ai（另一种写法）' },
     ],
     words: [
       { thai: 'ยา', meaning: '药', parts: ['ย', 'า'], phonetic: 'yaa' },
       { thai: 'โต', meaning: '大', parts: ['โ', 'ต'], phonetic: 'too' },
       { thai: 'คอ', meaning: '脖子', parts: ['ค', 'อ'], phonetic: 'khaw' },
-      { thai: 'จา', meaning: '记得', parts: ['จ', 'า'], phonetic: 'jaa' },
+      { thai: 'ใจ', meaning: '心', parts: ['ใ', 'จ'], phonetic: 'jai' },
     ],
     sentences: [
       { thai: 'ตา โต', meaning: '眼睛大', words: ['ตา', 'โต'] },
@@ -194,7 +194,7 @@ export const lessons = [
       { thai: 'สี', meaning: '颜色', parts: ['ส', 'ี'], phonetic: 'sǐi' },
       { thai: 'ผี', meaning: '鬼', parts: ['ผ', 'ี'], phonetic: 'phǐi' },
       { thai: 'น้า', meaning: '阿姨/叔叔', parts: ['น', '้', 'า'], phonetic: 'náa' },
-      { thai: 'ซื้อ', meaning: '买', parts: ['ซ', 'ื้', 'อ'], phonetic: 'súe' },
+      { thai: 'ซื้อ', meaning: '买', parts: ['ซ', 'ื้', 'อ'], phonetic: 'sɯ́ɯ' },
     ],
     sentences: [
       { thai: 'แม่ ซื้อ ยา', meaning: '妈妈买药', words: ['แม่', 'ซื้อ', 'ยา'] },
@@ -268,7 +268,7 @@ export const lessons = [
       { char: '๋', name: 'Mai Chattawa', meaning: '第四声调符号' },
     ],
     words: [
-      { thai: 'โต๊ะ', meaning: '桌子', parts: ['โ', 'ต', '๊', 'ะ'], phonetic: 'tó' },
+      { thai: 'โต๊ะ', meaning: '桌子', parts: ['โ', 'ต', '๊', 'ะ'], phonetic: 'tóʔ' },
       { thai: 'ญาติ', meaning: '亲戚', parts: ['ญ', 'า', 'ต', 'ิ'], phonetic: 'yâat' },
       { thai: 'ฐาน', meaning: '基座', parts: ['ฐ', 'า', 'น'], phonetic: 'thǎan' },
       { thai: 'คุณ', meaning: '你/您', parts: ['ค', 'ุ', 'ณ'], phonetic: 'khun' },
@@ -320,7 +320,7 @@ export const lessons = [
     ],
     words: [
       { thai: 'ศาลา', meaning: '亭子', parts: ['ศ', 'า', 'ล', 'า'], phonetic: 'sǎa-laa' },
-      { thai: 'ฆ้อง', meaning: '锣', parts: ['ฆ', '้', 'อ', 'ง'], phonetic: 'kháwng' },
+      { thai: 'ฆ้อง', meaning: '锣', parts: ['ฆ', '้', 'อ', 'ง'], phonetic: 'khɔ́ɔng' },
       { thai: 'นิด', meaning: '一点', parts: ['น', 'ิ', 'ด'], phonetic: 'nít' },
       { thai: 'ศึก', meaning: '战争', parts: ['ศ', 'ึ', 'ก'], phonetic: 'sùek' },
     ],
@@ -356,11 +356,13 @@ export const lessons = [
   {
     id: 'L15',
     title: '第十五课：终章·全字母通关',
-    subtitle: '学完最后的辅音，44字母全掌握！',
+    subtitle: '学完最后的常用辅音，并认识两个历史字母',
     consonants: [
       { char: 'ฌ', name: 'Cho', fullName: 'ฌอ เฌอ', meaning: '树', class: 'low' },
       { char: 'ฬ', name: 'Lo', fullName: 'ฬอ จุฬา', meaning: '风筝', class: 'low' },
       { char: 'ฮ', name: 'Ho', fullName: 'ฮอ นกฮูก', meaning: '猫头鹰', class: 'low' },
+      { char: 'ฃ', name: 'Kho', fullName: 'ฃอ ขวด', meaning: '瓶子', class: 'high', obsolete: true },
+      { char: 'ฅ', name: 'Kho', fullName: 'ฅอ คน', meaning: '人', class: 'low', obsolete: true },
     ],
     vowels: [],
     words: [
@@ -387,7 +389,7 @@ export const lessons = [
       { syllable: 'กา', tone: '平声', toneNameThai: 'สามัญ', description: '中平调，声调平稳不变' },
       { syllable: 'ก่า', tone: '低声', toneNameThai: 'เอก', description: '低平调，声调低沉' },
       { syllable: 'ก้า', tone: '降声', toneNameThai: 'โท', description: '高降调，从高往低降' },
-      { syllable: 'ก๊า', tone: '高声', toneNameThai: 'ตรี', description: '高平调，声调高扬' },
+      { syllable: 'ก๊า', tone: '高声', toneNameThai: 'ตรี', description: '高调，通常由中高位置上升' },
       { syllable: 'ก๋า', tone: '升声', toneNameThai: 'จัตวา', description: '低升调，从低往高升' },
     ],
     words: [
@@ -409,7 +411,7 @@ export const lessons = [
     consonants: [],
     vowels: [],
     toneExamples: [
-      { syllable: 'ปา', tone: '平声', description: '中辅音 + 无符号 = 平声' },
+      { syllable: 'ปา', tone: '平声', description: '中辅音 + 活音节 + 无符号 = 平声' },
       { syllable: 'ป่า', tone: '低声', description: '中辅音 + ่ = 低声' },
       { syllable: 'ป้า', tone: '降声', description: '中辅音 + ้ = 降声' },
       { syllable: 'โต๊ะ', tone: '高声', description: '中辅音 + ๊ = 高声' },
@@ -418,8 +420,8 @@ export const lessons = [
     words: [
       { thai: 'ปา', meaning: '扔', parts: ['ป', 'า'], phonetic: 'paa', tone: '平声' },
       { thai: 'ป่า', meaning: '森林', parts: ['ป', '่', 'า'], phonetic: 'pàa', tone: '低声' },
-      { thai: 'ป้า', meaning: '姑姑', parts: ['ป', '้', 'า'], phonetic: 'pâa', tone: '降声' },
-      { thai: 'โต๊ะ', meaning: '桌子', parts: ['โ', 'ต', '๊', 'ะ'], phonetic: 'tó', tone: '高声' },
+      { thai: 'ป้า', meaning: '伯母／姨妈（比父母年长）', parts: ['ป', '้', 'า'], phonetic: 'pâa', tone: '降声' },
+      { thai: 'โต๊ะ', meaning: '桌子', parts: ['โ', 'ต', '๊', 'ะ'], phonetic: 'tóʔ', tone: '高声' },
       { thai: 'จ๋า', meaning: '是的(语气词)', parts: ['จ', '๋', 'า'], phonetic: 'jǎa', tone: '升声' },
     ],
     sentences: [
@@ -464,6 +466,7 @@ export const lessons = [
       { syllable: 'ผัก', tone: '低声', description: '高辅音 + 死音节 = 低声' },
       { syllable: 'นา', tone: '平声', description: '低辅音 + 活音节 = 平声' },
       { syllable: 'นก', tone: '高声', description: '低辅音 + 死音节(短) = 高声' },
+      { syllable: 'มาก', tone: '降声', description: '低辅音 + 死音节(长) = 降声' },
     ],
     words: [
       { thai: 'กบ', meaning: '青蛙', parts: ['ก', 'บ'], phonetic: 'kòp', tone: '低声' },

@@ -1,7 +1,7 @@
 <template>
   <div class="space-y-6">
     <!-- 字母选择 -->
-    <div class="flex justify-center gap-4">
+    <div class="flex flex-wrap justify-center gap-2 sm:gap-4">
       <button
         v-for="(c, i) in props.lesson.consonants"
         :key="c.char"
@@ -21,7 +21,7 @@
     </div>
 
     <!-- Canvas 临摹区域 -->
-    <div class="relative mx-auto" style="width: 300px; height: 300px;">
+    <div class="relative mx-auto" style="width: min(300px, 100%); aspect-ratio: 1;">
       <!-- 底层：半透明字母骨架 -->
       <div
         class="absolute inset-0 flex items-center justify-center pointer-events-none"
@@ -37,7 +37,7 @@
         ref="canvasRef"
         width="300"
         height="300"
-        class="absolute inset-0 rounded-2xl border-2 border-gray-200 cursor-crosshair bg-white/80"
+        class="absolute inset-0 w-full h-full rounded-2xl border-2 border-gray-200 cursor-crosshair"
         style="touch-action: none;"
         @pointerdown="startDraw"
         @pointermove="draw"
@@ -72,9 +72,9 @@
     </div>
 
     <!-- 标记已练习 + 继续 -->
-    <div class="text-center space-y-3">
+    <div v-if="!classroom" class="text-center space-y-3">
       <button
-        v-if="!traced.has(currentLetterIndex)"
+        v-if="!classroom && !traced.has(currentLetterIndex)"
         @click="markTraced"
         class="px-6 py-2 bg-green-500 text-white rounded-lg font-medium hover:bg-green-600 transition"
       >
@@ -102,7 +102,7 @@
 import { ref, computed, onMounted, watch } from 'vue'
 import { strokePaths } from '../data/strokePaths.js'
 
-const props = defineProps({ lesson: Object })
+const props = defineProps({ lesson: Object, classroom: Boolean })
 defineEmits(['complete'])
 
 const canvasRef = ref(null)

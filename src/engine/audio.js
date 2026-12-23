@@ -19,6 +19,7 @@ const VOWEL_MAP = {
   'อำ': 'อํา', 'เ-า': 'เอา', 'เ-อ': 'เออ', 'เ-ีย': 'เอีย',
   '-ัว': 'อัว', 'เ-ือ': 'เอือ',
   // 短元音
+  'อั': 'อะ', 'ั': 'อะ', 'ฤๅ': 'ฤา', 'ฦๅ': 'ฦา',
   'แ-ะ': 'แอะ', 'โ-ะ': 'โอะ', 'เ-าะ': 'เอาะ', 'เ-อะ': 'เออะ',
 }
 
@@ -45,19 +46,20 @@ function getLocalAudioName(text) {
 
 export const audio = {
   // 播放泰语文本：全部使用本地音频文件
+  stop() {
+    if (currentAudio) { currentAudio.pause(); currentAudio = null }
+    window.speechSynthesis?.cancel()
+  },
   speakThai(text) {
     if (!text) return
-    if (currentAudio) {
-      currentAudio.pause()
-      currentAudio = null
-    }
+    this.stop()
 
     const localName = getLocalAudioName(text)
     const a = new Audio(getLocalAudioUrl(localName))
     currentAudio = a
     a.play().catch(() => {
       // 本地文件不存在时回退到浏览器 TTS
-      this._fallbackSpeak(text)
+      if (currentAudio === a) this._fallbackSpeak(text)
     })
   },
 
