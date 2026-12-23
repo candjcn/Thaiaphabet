@@ -47,3 +47,14 @@ test('ศ 的第二笔从实际斜线起点开始，不含零长路径', () => {
   assert.equal(g.segments.filter(s => s.lift).length, 2)
   assert.deepEqual(g.segments.at(-1), { d: 'M 2.5 2.125 L 3.75 1', lift: true })
 })
+
+test('ฮ 使用紧凑回锋和右上挑尾，避免顶部出现额外的大闭环', () => {
+  const g = strokePaths['ฮ']
+  const body = strokePaths['อ'].segments.slice(0, 5)
+  assert.deepEqual(g.segments.slice(0, 5), body)
+  assert.equal(g.segments.filter(s => s.lift).length, 1)
+  assert.equal(g.segments.at(-3).d, 'M 2.3 0.5 C 1.65 0.5 0.95 0.68 0.95 0.85')
+  assert.equal(g.segments.at(-2).d, 'M 0.95 0.85 C 0.95 0.7 1.65 0.6 2.3 0.6')
+  assert.equal(g.segments.at(-1).d, 'M 2.3 0.6 C 2.85 0.6 3.45 0.78 3.45 0.12')
+  assert.equal(g.bbox.maxX, 3.45)
+})
