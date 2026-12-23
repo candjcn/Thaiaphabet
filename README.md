@@ -29,3 +29,7 @@ Vue 3 + Vite + Tailwind CSS。课程数据在 `src/data/lessons.js`，音频在 
 笔顺几何数据来自 [thai-stroke-engine](https://github.com/KamaruSama/thai-stroke-engine/tree/ed05dc4dd694682cbe0c770347220425dde64033/data)（Khemmanat Nontasorn (Kamaru) / LikeZara， [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)）。从源数据提取字形路径、包围盒和提笔标记，并以网站自己的动画、书写界面呈现。覆盖 44 个辅音数据；课程仍按原有规则排除弃用字符。源数据状态为 designed，非官方审定笔顺；可由授课者逐字校核。学生和课堂共用书写组件，动画不会擦除已有手写笔迹。
 
 本地修正：ณ 的源轨迹未完成，依据 [Geng Maak 书写说明](https://phaasaathai.com/en/letters/neen/) 和 [ThaiPod101](https://www.thaipod101.com/lesson/oneminute-thai-alphabet-70-lesson-70-%E0%B8%93-naaw-neen?lp=243) 的连笔说明，以同一数据集的 ถ、น 形态为基础补全右侧闭环与末尾向上竖画；ศ 将空的移动标记并入实际第二笔。已将这两个字的状态标为 locally-corrected。
+
+## 泰语教学字体
+
+全站泰文字形采用 Noto Serif Thai（传统带圈印刷体，常规及粗体），字体从本地托管的 WOFF 文件加载（由 Noto Serif Thai 原始 TTF 无损转换），覆盖泰语辅音、元音、声调及占位符。仅调整泰语字形；中文界面保留 Noto Sans SC，笔顺演示仍按独立手写轨迹显示。字体版权 Google Inc.，授权 SIL OFL 1.1，详见 `public/fonts/OFL.txt`。
