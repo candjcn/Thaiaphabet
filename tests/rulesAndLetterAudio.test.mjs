@@ -6,6 +6,7 @@ import { consonants, toneRows } from '../src/data/reference.js'
 import { lessons } from '../src/data/lessons.js'
 import { exampleWord, letterAudioFile, resolveLetterAudio, syntheticLetterAudioFile, hasNativeLetterAudio } from '../src/data/letterAudio.js'
 import { ruleLessons, ruleQuestions, toneFor, toneNames } from '../src/data/rules.js'
+import { googleAudioFile } from '../src/data/googleAudio.js'
 
 const media=new URL('../public/audio/',import.meta.url)
 const manifest=JSON.parse(readFileSync(new URL('letters/manifest.json',media)))
@@ -85,7 +86,10 @@ test('DLI native audio has 42 modern full names, safe isolated clips, and explic
         assert.equal(files[filename].mode,mode)
         assert.ok(files[filename].seconds>0.4 && files[filename].seconds<3)
         assert.equal(createHash('sha256').update(readFileSync(new URL(path,media))).digest('hex'),files[filename].sha256)
-      } else assert.equal(path,syntheticLetterAudioFile(c.char,mode))
+      } else {
+        const text=mode==='full'?c.fullName:mode==='letter'?c.fullName.split(' ')[0]:exampleWord(c)
+        assert.equal(path,googleAudioFile(text)||syntheticLetterAudioFile(c.char,mode))
+      }
     }
   }
   assert.equal(resolveLetterAudio('นอ หนู'),'native-letters/0e19-full.mp3')

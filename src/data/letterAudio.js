@@ -1,5 +1,6 @@
 import { consonants } from './reference.js'
 import { nativeLetterModes } from './nativeLetterAudio.js'
+import { googleAudioFile } from './googleAudio.js'
 
 const byChar = new Map(consonants.map(c => [c.char, c]))
 const byFull = new Map(consonants.map(c => [c.fullName, c]))
@@ -13,7 +14,11 @@ export function syntheticLetterAudioFile(char, mode='full') {
 }
 export function letterAudioFile(char, mode='full') {
   const synthetic=syntheticLetterAudioFile(char,mode)
-  return hasNativeLetterAudio(char,mode) && synthetic ? synthetic.replace('letters/','native-letters/') : synthetic
+  if (hasNativeLetterAudio(char,mode) && synthetic) return synthetic.replace('letters/','native-letters/')
+  if (!synthetic) return null
+  const c=byChar.get(char)
+  const text=mode==='full'?c.fullName:mode==='letter'?c.fullName.split(' ')[0]:exampleWord(c)
+  return googleAudioFile(text) || synthetic
 }
 export function resolveLetterAudio(text) {
   const full=byFull.get(text)

@@ -1,5 +1,6 @@
 import { letterAudioFile, resolveLetterAudio } from '../data/letterAudio.js'
 import { recordedAudio } from '../data/recordedAudio.js'
+import { googleAudioFile } from '../data/googleAudio.js'
 // 音频引擎
 // 辅音名称采用本地 MP3，其他已有录音为 WAV。
 
@@ -53,7 +54,10 @@ export const audio = {
     const letterFile = resolveLetterAudio(text)
     if (letterFile) { this._playLetterFile(letterFile); return }
     const localName = getLocalAudioName(text)
-    const a = new Audio(getLocalAudioUrl(localName))
+    const recording = recordedAudio.has(localName) ? localName : normalizedRecording.get(localName.replace(/\s+/g,''))
+    const generated = !recording && googleAudioFile(localName)
+    if (generated) { this._playLetterFile(generated); return }
+    const a = new Audio(getLocalAudioUrl(recording || localName))
     currentAudio = a
     a.play().catch(() => {
       // 本地文件不存在时回退到浏览器 TTS
@@ -79,7 +83,7 @@ export const audio = {
     if (!text) return
     this.stop()
     const file = resolveLetterAudio(text)
-    if (file?.endsWith('-word.mp3')) { this._playLetterFile(file,onUnavailable); return }
+    if (file?.endsWith('-word.mp3') || file?.startsWith('google-tts/')) { this._playLetterFile(file,onUnavailable); return }
     const recording = recordedAudio.has(text) ? text : normalizedRecording.get(text.replace(/\s+/g,''))
     const fallback = () => {
       const synth = window.speechSynthesis
@@ -92,7 +96,11 @@ export const audio = {
       utterance.onerror = event => { if (!['canceled','interrupted'].includes(event.error)) onUnavailable() }
       synth.speak(utterance)
     }
-    if (!recording) { fallback(); return }
+    if (!recording) {
+      const generated = googleAudioFile(text)
+      if (generated) { this._playLetterFile(generated,onUnavailable); return }
+      fallback(); return
+    }
     const a = new Audio(getLocalAudioUrl(recording))
     currentAudio = a
     a.play().catch(() => { if (currentAudio === a) fallback() })
@@ -114,7 +122,9 @@ export const audio = {
     const localName = getLocalAudioName(text)
     const a = new Audio()
     a.preload = 'auto'
-    a.src = resolveLetterAudio(text) ? BASE+'audio/'+resolveLetterAudio(text) : getLocalAudioUrl(localName)
+    const recording = recordedAudio.has(localName) ? localName : normalizedRecording.get(localName.replace(/\s+/g,''))
+    const file = resolveLetterAudio(text) || (!recording && googleAudioFile(localName))
+    a.src = file ? BASE+'audio/'+file : getLocalAudioUrl(recording || localName)
   },
 
   // 播放音效

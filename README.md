@@ -49,3 +49,14 @@ Vue 3 + Vite + Tailwind CSS。课程数据在 `src/data/lessons.js`，音频在 
 声调速查页（`/#/reference?tab=tones`）补充按中、高、低辅音分组的 21 种无声调符号公式和 8 种常规有符号公式、29 个可试听的例词。与课程共用声调计算逻辑，另外列出五个活尾音和三个死尾音、常见引导及真复辅音。术语清尾/浊尾仅对应用户教学图的记忆法，不等同于语音学清/浊音。
 
 Azure 语音试听：`/azure-tts-preview.html` 比较 ReelSpeak 的 Azure Premwadee 与 Achara 女声，共 28 个独立样本；与现有录音及 DLI 完整名称对照。试听不改变正式课程的音频选择；MP3 来源、时长与 SHA-256 见 `public/audio/azure-preview/manifest.json`。
+
+### Google Cloud TTS 批量替换（待完整音频验收）
+
+授课者试听选择了 ReelSpeak 的 Google Cloud Gemini 2.5 Flash TTS / Kore 女声（自然、稍慢）。使用以下流程生成独立音频，保留 DLI 真人录音和已有 WAV 文件：
+
+1. `node scripts/plan-google-audio.mjs > inventory.json` 按当前 19 课内容生成去重清单。
+2. 在具有 ReelSpeak backend、Google Cloud 凭据和 ffmpeg/ffprobe 的受授权环境中执行 `python scripts/generate-google-audio.py inventory.json output/google-audio --backend /path/to/reelspeak/backend`。可用 `--limit 3` 先试运行。脚本使用 ReelSpeak 的现有 Google Cloud provider 和固定音色；每条单独请求，不从长音频切分。
+3. 将生成的 MP3 与同名 JSON 校验回执传入站点工作目录，执行 `node scripts/finalize-google-audio.mjs output/google-audio`。缺少任何文件或 SHA-256 不匹配都会拒绝激活。
+4. 校听容易读错的声调、短长元音、独立字母和多音节单词，运行 `node --test tests/*.test.mjs` 和 `npm run build` 后才部署。
+
+未填充完整 Google 音频清单之前，不应合并此草稿分支。此实现不在网页中存放 Google 凭据，不给学生发起实时合成请求。
