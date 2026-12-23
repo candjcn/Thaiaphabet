@@ -1,0 +1,30 @@
+name: Prepare independent Thai letter audio
+on:
+  push:
+    branches: [audio-prep-full-names]
+permissions:
+  contents: read
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install CPU inference dependencies
+        run: python -m pip install numpy==1.26.4 onnxruntime==1.20.1
+      - name: Download Apache-licensed model
+        run: |
+          curl -fL --retry 2 'https://huggingface.co/pythainlp/MakHamTTS/resolve/428227e/paradee_thai/paradee_thai_int8.onnx' -o /tmp/paradee.onnx
+          curl -fL --retry 2 'https://huggingface.co/pythainlp/MakHamTTS/resolve/428227e/paradee_thai/config.json' -o /tmp/paradee-config.json
+      - name: Render 44 complete names and isolated readings
+        run: python scripts/generate-letter-audio.py /tmp/paradee.onnx /tmp/paradee-config.json /tmp/letter-audio
+      - uses: actions/upload-artifact@v4
+        with:
+          name: thai-letter-audio
+          path: /tmp/letter-audio/
+          retention-days: 3
