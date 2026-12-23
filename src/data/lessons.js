@@ -312,7 +312,7 @@ export const lessons = [
     subtitle: '认识梵文巴利文来源的辅音',
     consonants: [
       { char: 'ศ', name: 'So', fullName: 'ศอ ศาลา', meaning: '亭子', class: 'high' },
-      { char: 'ษ', name: 'So', fullName: 'ษอ ฤษี', meaning: '隐士', class: 'high' },
+      { char: 'ษ', name: 'So', fullName: 'ษอ ฤๅษี', meaning: '隐士', class: 'high' },
       { char: 'ฆ', name: 'Kho', fullName: 'ฆอ ระฆัง', meaning: '钟', class: 'low' },
     ],
     vowels: [
@@ -456,8 +456,8 @@ export const lessons = [
   },
   {
     id: 'L19',
-    title: '声调四：活死音节',
-    subtitle: '无声调符号时，音节类型决定声调',
+    title: '第十九课：拼读规则总复习',
+    subtitle: '汇总三类辅音、五声、活死音节、特殊写法及综合测验',
     consonants: [],
     vowels: [],
     toneExamples: [

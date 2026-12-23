@@ -38,6 +38,7 @@
       :lesson="traceLesson"
       @complete="nextStep"
     />
+    <RulePanel v-else-if="currentStepName === 'rules'" :lesson="lesson" @complete="nextStep" />
     <StepSynthesize
       v-else-if="currentStepName === 'synthesize'"
       :lesson="lesson"
@@ -94,6 +95,7 @@ import { userAuth } from '../engine/auth.js'
 import StepExplore from '../components/StepExplore.vue'
 import StepTrace from '../components/StepTrace.vue'
 import StepSynthesize from '../components/StepSynthesize.vue'
+import RulePanel from '../components/RulePanel.vue'
 import StepQuiz from '../components/StepQuiz.vue'
 import LoginPrompt from '../components/LoginPrompt.vue'
 
@@ -113,16 +115,16 @@ const traceLesson = computed(() => lesson.value ? {...lesson.value, consonants: 
 const hasTrace = computed(() => Boolean(traceLesson.value?.consonants.length))
 const steps = computed(() => {
   if (hasTrace.value) {
-    return ['📖 字母探索', '✍️ 书写练习', '🔤 单词句子合成', '🎯 闯关测试']
+    return ['📖 字母探索', '✍️ 书写练习', '📚 拼读规则', '🔤 单词句子合成', '🎯 闯关测试']
   }
-  return ['📖 字母探索', '🔤 单词句子合成', '🎯 闯关测试']
+  return ['📖 字母探索', '📚 拼读规则', '🔤 单词句子合成', '🎯 闯关测试']
 })
 const totalSteps = computed(() => steps.value.length)
 const stepSequence = computed(() => {
   if (hasTrace.value) {
-    return ['explore', 'trace', 'synthesize', 'quiz']
+    return ['explore', 'trace', 'rules', 'synthesize', 'quiz']
   }
-  return ['explore', 'synthesize', 'quiz']
+  return ['explore', 'rules', 'synthesize', 'quiz']
 })
 const currentStepName = computed(() => stepSequence.value[currentStep.value])
 
@@ -147,6 +149,7 @@ function formatTime(seconds) {
 
 function nextStep() {
   if (currentStep.value < totalSteps.value - 1) {
+    audio.stop()
     currentStep.value++
   }
 }

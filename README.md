@@ -35,3 +35,9 @@ Vue 3 + Vite + Tailwind CSS。课程数据在 `src/data/lessons.js`，音频在 
 全站泰文字形采用 Noto Serif Thai（传统带圈印刷体，常规及粗体），字体从本地托管的 WOFF 文件加载（由 Noto Serif Thai 原始 TTF 无损转换），覆盖泰语辅音、元音、声调及占位符。仅调整泰语字形；中文界面保留 Noto Sans SC，笔顺演示仍按独立手写轨迹显示。字体版权 Google Inc.，授权 SIL OFL 1.1，详见 `public/fonts/OFL.txt`。
 
 ฮ 保留原始笔顺数据的椭圆卷尾形式，一笔连写；它与 Noto Serif Thai 印刷字体的简化卷尾存在字形差异。临摹以传统手写法为准。参考：[泰国陶公府教育地区办事处书写手册](https://e-activity.narathiwat1.go.th/e_activity/newsfile/5422/1511237859.pdf)（第 15 页，序号 37）。
+
+## 辅音名称发音与拼读规则
+
+44 个辅音各有三种独立的 MP3：完整名称、单独字母名称音和单独例词。文件位于 `public/audio/letters/`，由 [PyThaiNLP MakHamTTS Paradee 泰语语音模型](https://huggingface.co/pythainlp/MakHamTTS/tree/428227e/paradee_thai)（Apache-2.0）基于明确的音素与声调序列生成，并保留音首音尾静音；不是裁剪旧音频，也不是第三方真人录音。音素来源清单为 `scripts/letter-pronunciation.json`，生成脚本为 `scripts/generate-letter-audio.py`（需匹配的 ONNX 模型、词汇配置、numpy、onnxruntime 与 ffmpeg 或 imageio-ffmpeg）。生成清单记录音素、时长和 SHA-256。已作文件完整性及映射检查，尚需泰语母语者逐一校听，尤其是同音字母和多音节例词。原有单词/句子录音仍可使用，新例词优先使用本地录音，否则调用设备泰语语音。
+
+课程中新增 19 个拼读规则环节，按已识认的字符和规则循序渐进安排 146 个实例；前 18 课每课新增 6 道规则题，最后一课提供规则总表、28 个实例、32 道综合规则题（另有原有词义与声调题）。规则以标准泰语基本拼读为主，特殊词需查词典；教学依据参考 ThaiARC。原有 452 项拼读材料、180 句口语与笔顺轨迹保留。

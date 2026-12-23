@@ -7,18 +7,23 @@
       <button v-for="t in tabs" :key="t.id" :aria-pressed="tab===t.id" @click="tab=t.id;audio.stop()" class="rounded-xl py-3 font-bold border" :class="tab===t.id?'bg-(--color-primary) border-(--color-primary) text-white':'bg-white border-gray-200'">{{t.label}}</button>
     </nav>
     <template v-if="tab==='consonants'">
-      <p class="text-sm text-slate-600">44 个字母，包含 2 个现代泰语已废用的字母（ฃ、ฅ）。点击字母听名称。</p>
+      <p class="text-sm text-slate-600">44 个字母，包含 2 个现代泰语已废用的字母（ฃ、ฅ）。点击字母听完整名称，也可以分开听字母和例词。</p>
       <div class="flex flex-wrap gap-2">
         <button v-for="f in filters" :key="f.id" :aria-pressed="filter===f.id" @click="filter=f.id" class="border rounded-lg px-3 py-2 text-sm" :class="filter===f.id?'bg-purple-100 border-purple-400':'bg-white border-gray-200'">{{f.label}}</button>
       </div>
-      <div class="grid grid-cols-3 sm:grid-cols-5 lg:grid-cols-6 gap-2">
+      <p v-if="audioNotice" role="status" class="text-amber-800 text-sm">{{audioNotice}}</p>
+      <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-6 gap-2">
         <div v-for="c in filtered" :key="c.char" class="bg-white border border-gray-200 rounded-xl p-2 text-center min-w-0">
-          <button class="w-full flex flex-col items-center gap-1 hover:bg-slate-50 rounded-lg py-2" @click="audio.speakThai(c.fullName)">
+          <button class="w-full flex flex-col items-center gap-1 hover:bg-slate-50 rounded-lg py-2" @click="playLetter(c,'full')">
             <span class="thai text-5xl leading-tight" :class="classColor(c.class)">{{c.char}}</span>
             <span class="thai text-base">{{c.fullName}}</span>
             <span class="text-xs text-slate-600">{{c.meaning}}</span>
             <span v-if="c.obsolete" class="text-xs text-slate-500">已废用</span>
           </button>
+          <div class="flex flex-wrap items-center justify-center gap-1 my-2">
+            <button class="rounded border border-gray-200 px-2 py-1 text-xs" @click="playLetter(c,'letter')">字母音</button>
+            <button class="rounded border border-gray-200 px-2 py-1 text-xs" @click="playLetter(c,'word')">例词音</button>
+          </div>
           <router-link :to="'/classroom/'+c.lessonId" class="text-xs text-(--color-primary)">所在课程</router-link>
         </div>
       </div>
@@ -61,6 +66,8 @@ import {lessons} from '../data/lessons.js'
 import {audio} from '../engine/audio.js'
 const tabs=[{id:'consonants',label:'44 个辅音'},{id:'vowels',label:'元音'},{id:'tones',label:'声调'}]
 const filters=[{id:'all',label:'全部 44'},{id:'mid',label:'中辅音 9'},{id:'high',label:'高辅音 11'},{id:'low',label:'低辅音 24'}]
+const audioNotice=ref('')
+function playLetter(c,mode){audioNotice.value='';audio.speakLetter(c.char,mode,()=>{audioNotice.value='字母音频暂时无法播放，请重试。'})}
 const tab=ref('consonants'),filter=ref('all')
 const filtered=computed(()=>consonants.filter(c=>filter.value==='all'||c.class===filter.value))
 const tones=lessons.find(l=>l.id==='L16').toneExamples

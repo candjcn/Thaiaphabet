@@ -1,19 +1,9 @@
 <template>
   <div class="space-y-6">
     <!-- 进度指示器 -->
-    <div class="flex justify-center gap-2">
-      <div
-        v-for="(q, i) in questions"
-        :key="i"
-        :class="[
-          'w-3 h-3 rounded-full transition-all',
-          i < currentQ
-            ? answers[i] ? 'bg-green-500' : 'bg-red-400'
-            : i === currentQ
-              ? 'bg-(--color-primary) scale-125'
-              : 'bg-gray-200'
-        ]"
-      ></div>
+    <div class="space-y-2">
+      <div class="text-center text-sm text-slate-600">第 {{Math.min(currentQ+1,questions.length)}} / {{questions.length}} 题</div>
+      <div class="h-2 rounded-full bg-slate-200 overflow-hidden"><div class="h-full bg-(--color-primary) transition-all" :style="{width:(questions.length?100*(currentQ+(answered?1:0))/questions.length:0)+'%'}"></div></div>
     </div>
 
     <!-- 题目区域 -->
@@ -84,6 +74,33 @@
           </div>
         </template>
 
+        <!-- 拼读规则题 -->
+        <template v-else-if="questions[currentQ].type === 'rule'">
+          <p class="text-(--color-text-secondary) mb-2">{{questions[currentQ].prompt}}</p>
+          <div v-if="questions[currentQ].word" class="thai text-5xl mb-6 text-(--color-primary)">{{ questions[currentQ].word }}</div>
+
+          <div class="grid grid-cols-1 gap-3 max-w-sm mx-auto">
+            <button
+              v-for="(opt, oi) in questions[currentQ].options"
+              :key="oi"
+              @click="selectAnswer(oi)"
+              :disabled="answered"
+              :class="[
+                'p-3 rounded-xl border-2 text-base transition-all',
+                !answered
+                  ? 'border-gray-200 bg-white hover:border-(--color-primary) hover:bg-purple-50'
+                  : oi === questions[currentQ].correctIndex
+                    ? 'border-green-500 bg-green-50'
+                    : selectedOption === oi
+                      ? 'border-red-400 bg-red-50'
+                      : 'border-gray-200 bg-gray-50 opacity-50'
+              ]"
+            >
+              {{ opt }}
+            </button>
+          </div>
+        </template>
+
         <!-- 词义选择题 -->
         <template v-else-if="questions[currentQ].type === 'meaning'">
           <p class="text-(--color-text-secondary) mb-2">这个词是什么意思？</p>
@@ -115,6 +132,7 @@
         <div v-if="answered" class="mt-4">
           <p v-if="answers[currentQ]" class="text-green-600 font-bold text-lg">✅ 正确！</p>
           <p v-else class="text-red-500 font-bold text-lg">❌ 再想想，正确答案已标出</p>
+          <p v-if="questions[currentQ].explanation" class="mt-3 bg-slate-50 rounded-lg p-3 text-sm thai text-slate-700">{{questions[currentQ].explanation}}</p>
         </div>
       </div>
 
@@ -134,6 +152,7 @@
 import { ref, onMounted, onUnmounted } from 'vue'
 import { displayVowel } from '../data/reference.js'
 import { audio } from '../engine/audio.js'
+import { ruleQuestions } from '../data/rules.js'
 
 const props = defineProps({ lesson: Object })
 const emit = defineEmits(['complete'])
@@ -219,6 +238,10 @@ function generateQuestions() {
     })
   })
 
+  for (const q of ruleQuestions(props.lesson.id)) {
+    const options=shuffle(q.options)
+    qs.push({...q,type:'rule',options,correctIndex:options.indexOf(q.answer)})
+  }
   questions.value = shuffle(qs)
 }
 

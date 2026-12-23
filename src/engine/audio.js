@@ -1,14 +1,12 @@
+import { letterAudioFile, resolveLetterAudio } from '../data/letterAudio.js'
 import { recordedAudio } from '../data/recordedAudio.js'
 // 音频引擎
-// 所有泰语发音（辅音、元音、单词、句子）均使用本地 WAV 录音文件
+// 辅音名称采用本地 MP3，其他已有录音为 WAV。
 
 let currentAudio = null
 const normalizedRecording = new Map([...recordedAudio].map(name=>[name.replace(/\s+/g,''),name]))
 // Start discovery early; some browsers initially return an empty voice list.
 if (typeof window !== 'undefined') window.speechSynthesis?.getVoices()
-
-// 全部44个泰语辅音字符集合
-const CONSONANTS = new Set('กขฃคฅฆงจฉชซฌญฎฏฐฑฒณดตถทธนบปผฝพฟภมยรลวศษสหฬอฮ')
 
 // 元音 char（课程中使用的格式）→ 音频文件名的映射
 const VOWEL_MAP = {
@@ -36,12 +34,6 @@ function getLocalAudioUrl(filename) {
 // 获取本地音频文件名
 function getLocalAudioName(text) {
   if (!text) return null
-  // 辅音：单个字符
-  if (text.length === 1 && CONSONANTS.has(text)) return text
-  // 辅音：fullName 格式 "มอ ม้า" → 取首字符
-  if (text.length >= 4 && CONSONANTS.has(text.charAt(0)) && text.charAt(1) === 'อ' && text.charAt(2) === ' ') {
-    return text.charAt(0)
-  }
   // 元音：查表
   if (VOWEL_MAP[text]) return VOWEL_MAP[text]
   // 单词和句子：直接用文本作为文件名
@@ -58,6 +50,8 @@ export const audio = {
     if (!text) return
     this.stop()
 
+    const letterFile = resolveLetterAudio(text)
+    if (letterFile) { this._playLetterFile(letterFile); return }
     const localName = getLocalAudioName(text)
     const a = new Audio(getLocalAudioUrl(localName))
     currentAudio = a
@@ -67,10 +61,25 @@ export const audio = {
     })
   },
 
+  // Dedicated MP3s ensure same-sounding consonants have their own complete names.
+  speakLetter(char, mode='full', onUnavailable=()=>{}) {
+    this.stop()
+    const file=letterAudioFile(char, mode)
+    if (!file) { onUnavailable(); return }
+    this._playLetterFile(file,onUnavailable)
+  },
+  _playLetterFile(file,onUnavailable=()=>{}) {
+    const a=new Audio(BASE+'audio/'+file)
+    currentAudio=a
+    a.play().catch(()=>{if(currentAudio===a)onUnavailable()})
+  },
+
   // Expanded curriculum: only use known recordings, otherwise a verified Thai device voice.
   speakPractice(text, onUnavailable = () => {}) {
     if (!text) return
     this.stop()
+    const file = resolveLetterAudio(text)
+    if (file?.endsWith('-word.mp3')) { this._playLetterFile(file,onUnavailable); return }
     const recording = recordedAudio.has(text) ? text : normalizedRecording.get(text.replace(/\s+/g,''))
     const fallback = () => {
       const synth = window.speechSynthesis
@@ -105,7 +114,7 @@ export const audio = {
     const localName = getLocalAudioName(text)
     const a = new Audio()
     a.preload = 'auto'
-    a.src = getLocalAudioUrl(localName)
+    a.src = resolveLetterAudio(text) ? BASE+'audio/'+resolveLetterAudio(text) : getLocalAudioUrl(localName)
   },
 
   // 播放音效

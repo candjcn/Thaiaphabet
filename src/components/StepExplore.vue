@@ -1,7 +1,7 @@
 <template>
   <div class="space-y-6">
     <p class="text-center text-(--color-text-secondary)">
-      {{ hasToneExamples ? '点击卡片，听听每个声调的区别 👆' : '点击字母卡片，听听它的发音 👆' }}
+      {{ hasToneExamples ? '点击卡片，听听每个声调的区别 👆' : '点击辅音卡片听完整名称，也可以分开听字母音和例词音' }}
     </p>
 
     <!-- 声调卡片 -->
@@ -34,7 +34,6 @@
       <div
         v-for="(c, i) in allLetters"
         :key="c.char"
-        @click="selectLetter(c, i)"
         :class="[
           'relative rounded-2xl p-6 text-center cursor-pointer transition-all duration-300 border-2',
           explored.has(i)
@@ -45,6 +44,7 @@
         ]"
       >
         <div v-if="explored.has(i)" class="absolute top-2 right-2 text-green-500 text-xl">✓</div>
+        <button class="w-full rounded-lg" @click="selectLetter(c,i,'full')">
         <div class="thai text-6xl mb-3 select-none" :class="c.isVowel ? 'text-purple-600' : classColor(c.class)">
           {{ c.isVowel ? displayVowel(c.char) : c.char }}
         </div>
@@ -62,9 +62,16 @@
         </div>
         <div class="text-sm text-(--color-text-secondary) mt-1">{{ c.meaning }}</div>
         <div v-if="c.obsolete" class="text-xs text-slate-500">历史字母 · 识认即可</div>
+        <div class="mt-2 text-xs text-(--color-primary)">{{ c.isVowel?'播放发音':'播放完整名称' }}</div>
+        </button>
+        <div v-if="!c.isVowel" class="flex flex-wrap justify-center gap-2 mt-3">
+          <button class="rounded-lg border border-gray-200 bg-white px-3 py-2 text-xs" @click="selectLetter(c,i,'letter')">字母音</button>
+          <button class="rounded-lg border border-gray-200 bg-white px-3 py-2 text-xs" @click="selectLetter(c,i,'word')">例词音</button>
+        </div>
       </div>
     </div>
 
+    <p v-if="audioNotice" role="status" class="text-amber-800 text-sm">{{audioNotice}}</p>
     <div v-if="lesson.toneMarks?.length" class="rounded-xl bg-white border border-gray-200 p-4 text-center">
       <h3 class="font-bold mb-2">本课声调符号</h3>
       <div class="flex flex-wrap justify-center gap-5">
@@ -98,6 +105,7 @@ import { classLabel, classColor, displayVowel } from '../data/reference.js'
 const props = defineProps({ lesson: Object })
 defineEmits(['complete'])
 
+const audioNotice = ref('')
 const selectedIndex = ref(-1)
 const explored = ref(new Set())
 const selectedTone = ref(-1)
@@ -135,11 +143,12 @@ onMounted(() => {
   }
 })
 
-function selectLetter(letter, index) {
+function selectLetter(letter, index, mode='full') {
   selectedIndex.value = index
   explored.value.add(index)
-  audio.speakThai(letter.fullName || letter.char)
-  audio.playClick()
+  audioNotice.value=''
+  if(letter.isVowel) audio.speakThai(letter.char)
+  else audio.speakLetter(letter.char,mode,()=>{audioNotice.value='字母音频暂时无法播放，请重试。'})
 }
 
 function selectTone(tone, index) {
