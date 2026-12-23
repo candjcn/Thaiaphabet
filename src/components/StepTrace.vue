@@ -20,56 +20,68 @@
       </button>
     </div>
 
-    <!-- Canvas 临摹区域 -->
-    <div class="relative mx-auto" style="width: min(300px, 100%); aspect-ratio: 1;">
-      <!-- 底层：半透明字母骨架 -->
-      <div
-        class="absolute inset-0 flex items-center justify-center pointer-events-none"
-        :style="{ opacity: showGuide && !animating ? 0.15 : 0 }"
-      >
-        <span class="thai select-none" style="font-size: 14rem; line-height: 1;">
-          {{ currentLetter.char }}
-        </span>
+    <!-- 手写字形与动画共享同一轨迹，用户手写层独立保留 -->
+    <div class="relative mx-auto bg-white rounded-2xl border-2 border-gray-200 overflow-hidden"
+      style="width: min(320px, 100%); aspect-ratio: 1;">
+      <svg v-if="glyph" :key="currentLetter.char" :viewBox="viewBox"
+        class="absolute inset-0 w-full h-full pointer-events-none"
+        fill="none" stroke-linecap="round" stroke-linejoin="round"
+        aria-hidden="true">
+        <g :opacity="showGuide || demoVisible ? 1 : 0">
+          <path v-for="(segment, i) in glyph.segments" :key="'guide-' + i"
+            :ref="el => setPathRef(i, el)" :d="segment.d"
+            stroke="#d1d5db" stroke-width="0.27" />
+        </g>
+        <g v-if="demoVisible">
+          <path v-for="(segment, i) in glyph.segments" :key="'demo-' + i"
+            :d="segment.d" stroke="#6C63FF" stroke-width="0.27"
+            pathLength="1" :stroke-dasharray="1"
+            :stroke-dashoffset="1 - (fractions[i] || 0)"
+            :visibility="fractions[i] > 0 ? 'visible' : 'hidden'" />
+        </g>
+        <circle v-if="marker && (demoVisible || showGuide)"
+          :cx="marker.x" :cy="marker.y" r="0.115"
+          :fill="demoVisible ? '#F59E0B' : '#059669'" stroke="#fff" stroke-width="0.035" />
+      </svg>
+      <div v-else-if="showGuide" class="absolute inset-0 flex items-center justify-center pointer-events-none">
+        <span class="thai select-none opacity-15" style="font-size: 14rem; line-height: 1;">{{ currentLetter.char }}</span>
       </div>
-
-      <!-- Canvas 描红层 -->
-      <canvas
-        ref="canvasRef"
-        width="300"
-        height="300"
-        class="absolute inset-0 w-full h-full rounded-2xl border-2 border-gray-200 cursor-crosshair"
-        style="touch-action: none;"
-        @pointerdown="startDraw"
-        @pointermove="draw"
-        @pointerup="endDraw"
-        @pointerleave="endDraw"
-      ></canvas>
+      <canvas ref="canvasRef" width="320" height="320"
+        class="absolute inset-0 w-full h-full cursor-crosshair"
+        :style="{ opacity: demoVisible ? 0 : 1, touchAction: 'none' }"
+        aria-label="字母手写练习区"
+        @pointerdown="startDraw" @pointermove="draw" @pointerup="endDraw"
+        @pointercancel="endDraw" @lostpointercapture="endDraw"></canvas>
     </div>
 
+    <div class="text-center text-sm text-gray-500" role="status">{{ statusText }}</div>
+
     <!-- 工具栏 -->
-    <div class="flex justify-center gap-3 flex-wrap">
+    <div class="flex justify-center gap-2 flex-wrap">
+      <button v-if="glyph" @click="toggleDemo" :disabled="!ready"
+        class="px-4 py-2 bg-purple-100 text-purple-700 rounded-lg text-sm font-medium hover:bg-purple-200 disabled:opacity-50 transition">
+        {{ demoState === 'playing' ? '⏸ 暂停' : demoState === 'paused' ? '▶ 继续播放' : demoState === 'finished' ? '↻ 重播笔顺' : '▶ 播放笔顺' }}
+      </button>
+      <button v-if="demoVisible && demoState !== 'finished'" @click="playDemo"
+        class="px-4 py-2 bg-gray-100 rounded-lg text-sm hover:bg-gray-200 transition">
+        ↻ 从头播放
+      </button>
+      <button v-if="demoVisible" @click="stopDemo"
+        class="px-4 py-2 bg-gray-100 rounded-lg text-sm hover:bg-gray-200 transition">
+        返回书写
+      </button>
       <button @click="clearCanvas" class="px-4 py-2 bg-gray-100 rounded-lg text-sm hover:bg-gray-200 transition">
         🗑️ 清除重写
       </button>
-      <button @click="showGuide = !showGuide" class="px-4 py-2 bg-gray-100 rounded-lg text-sm hover:bg-gray-200 transition">
+      <button @click="showGuide = !showGuide" :disabled="demoVisible"
+        class="px-4 py-2 bg-gray-100 rounded-lg text-sm hover:bg-gray-200 disabled:opacity-50 transition">
         {{ showGuide ? '👁️ 隐藏引导' : '👁️‍🗨️ 显示引导' }}
       </button>
-      <!-- 笔顺动画按钮暂时隐藏，部分笔画有误 -->
-      <!--
-      <button
-        @click="playStrokeAnimation"
-        :disabled="animating"
-        :class="[
-          'px-4 py-2 rounded-lg text-sm transition',
-          animating
-            ? 'bg-gray-200 text-gray-400 cursor-not-allowed'
-            : 'bg-purple-100 text-purple-700 hover:bg-purple-200'
-        ]"
-      >
-        {{ animating ? '⏳ 播放中...' : '▶️ 播放笔顺' }}
-      </button>
-      -->
     </div>
+    <p class="text-center text-xs text-gray-400">
+      笔顺数据：<a class="underline" href="https://github.com/KamaruSama/thai-stroke-engine" target="_blank" rel="noopener noreferrer">Khemmanat Nontasorn (Kamaru) / LikeZara</a>
+      · <a class="underline" href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>
+    </p>
 
     <!-- 标记已练习 + 继续 -->
     <div v-if="!classroom" class="text-center space-y-3">
@@ -99,7 +111,7 @@
 </template>
 
 <script setup>
-import { ref, computed, onMounted, watch } from 'vue'
+import { ref, computed, onMounted, onBeforeUnmount, watch, nextTick } from 'vue'
 import { strokePaths } from '../data/strokePaths.js'
 
 const props = defineProps({ lesson: Object, classroom: Boolean })
@@ -109,27 +121,178 @@ const canvasRef = ref(null)
 const currentLetterIndex = ref(0)
 const showGuide = ref(true)
 const traced = ref(new Set())
-const animating = ref(false)
-let isDrawing = false
+const currentLetter = computed(() => props.lesson.consonants[currentLetterIndex.value])
+const glyph = computed(() => strokePaths[currentLetter.value?.char])
+const viewBox = computed(() => {
+  const b = glyph.value?.bbox
+  if (!b) return '0 0 6 6'
+  const size = Math.max(b.maxX - b.minX, b.maxY - b.minY) + 1.4
+  return `${(b.minX + b.maxX - size) / 2} ${(b.minY + b.maxY - size) / 2} ${size} ${size}`
+})
+
+const SIZE = 320
 let ctx = null
-let animationId = null
+let pointerId = null
 let lastPos = null
 let lastWidth = 4
-
-// 笔画粗细范围
 const MIN_WIDTH = 2
 const MAX_WIDTH = 10
 
-const currentLetter = computed(() => props.lesson.consonants[currentLetterIndex.value])
+// 动画单独渲染，不覆盖或擦除学生已经写过的笔迹。
+const demoState = ref('idle')
+const demoVisible = computed(() => demoState.value !== 'idle')
+const ready = ref(false)
+const fractions = ref([])
+const marker = ref(null)
+const penIndex = ref(1)
+const lifting = ref(false)
+const penCount = computed(() => glyph.value?.segments.filter(s => s.lift).length || 0)
+const statusText = computed(() => {
+  if (!glyph.value) return '此字母暂时没有笔顺数据，可以自由书写。'
+  if (demoState.value === 'finished') return '笔顺演示完成 · 点击重播，或直接在方框内书写'
+  if (demoVisible.value) {
+    const phase = lifting.value ? '提笔，准备下一笔' : `第 ${penIndex.value} 笔 / 共 ${penCount.value} 笔`
+    return demoState.value === 'paused' ? `已暂停 · ${phase}` : phase
+  }
+  return showGuide.value ? '绿色圆点是起笔位置 · 跟着引导书写' : '不看引导，试着默写这个字母'
+})
+
+let pathRefs = []
+let timeline = []
+let totalDuration = 0
+let elapsed = 0
+let lastFrame = null
+let animationId = null
+let preparation = 0
+
+function setPathRef(index, el) {
+  if (el) pathRefs[index] = el
+}
+
+async function prepareGlyph() {
+  const version = ++preparation
+  ready.value = false
+  await nextTick()
+  if (version !== preparation || !glyph.value) return
+  const segments = glyph.value.segments
+  timeline = []
+  totalDuration = 0
+  let pen = 0
+  for (let i = 0; i < segments.length; i++) {
+    const path = pathRefs[i]
+    if (!path || path.getAttribute('d') !== segments[i].d) return
+    const length = path.getTotalLength()
+    if (!Number.isFinite(length) || length <= 0) return
+    if (segments[i].lift) {
+      pen++
+      // 第一次落笔前、后续提笔时留出观察时间。
+      const pause = i === 0 ? 450 : 600
+      timeline.push({ index: i, pen, lifting: i !== 0, start: totalDuration, duration: pause, length, hold: true })
+      totalDuration += pause
+    }
+    // 按轨迹的真实长度确定时长，长笔画自然更久。
+    const duration = Math.max(130, length * 215)
+    timeline.push({ index: i, pen, lifting: false, start: totalDuration, duration, length, hold: false })
+    totalDuration += duration
+  }
+  fractions.value = segments.map(() => 0)
+  setStartMarker()
+  ready.value = true
+}
+
+function point(index, length) {
+  const p = pathRefs[index]?.getPointAtLength(length)
+  return p ? { x: p.x, y: p.y } : null
+}
+
+function setStartMarker() {
+  marker.value = glyph.value && pathRefs[0] ? point(0, 0) : null
+}
+
+function renderDemo() {
+  const frame = timeline.find(item => elapsed < item.start + item.duration)
+  if (!frame) {
+    fractions.value = glyph.value.segments.map(() => 1)
+    marker.value = null
+    demoState.value = 'finished'
+    lifting.value = false
+    return
+  }
+  const progress = frame.hold ? 0 : Math.max(0, Math.min(1, (elapsed - frame.start) / frame.duration))
+  fractions.value = glyph.value.segments.map((_, i) => i < frame.index ? 1 : i === frame.index ? progress : 0)
+  penIndex.value = frame.pen
+  lifting.value = frame.lifting
+  marker.value = frame.lifting ? null : point(frame.index, frame.length * progress)
+}
+
+function tick(timestamp) {
+  if (demoState.value !== 'playing') return
+  if (lastFrame !== null) elapsed += Math.min(timestamp - lastFrame, 100)
+  lastFrame = timestamp
+  renderDemo()
+  animationId = demoState.value === 'playing' ? requestAnimationFrame(tick) : null
+}
+
+function cancelFrame() {
+  if (animationId !== null) cancelAnimationFrame(animationId)
+  animationId = null
+  lastFrame = null
+}
+
+function playDemo() {
+  if (!ready.value) return
+  endDraw()
+  cancelFrame()
+  elapsed = 0
+  demoState.value = 'playing'
+  renderDemo()
+  animationId = requestAnimationFrame(tick)
+}
+
+function toggleDemo() {
+  if (demoState.value === 'playing') {
+    cancelFrame()
+    demoState.value = 'paused'
+  } else if (demoState.value === 'paused') {
+    demoState.value = 'playing'
+    animationId = requestAnimationFrame(tick)
+  } else {
+    playDemo()
+  }
+}
+
+function stopDemo() {
+  cancelFrame()
+  elapsed = 0
+  demoState.value = 'idle'
+  fractions.value = []
+  lifting.value = false
+  penIndex.value = 1
+  setStartMarker()
+}
 
 onMounted(() => {
   ctx = canvasRef.value.getContext('2d')
   setupCanvas()
+  prepareGlyph()
 })
 
-watch(currentLetterIndex, () => {
-  cancelAnimation()
+watch(() => currentLetter.value?.char, () => {
+  stopDemo()
+  endDraw()
   clearCanvas()
+  prepareGlyph()
+})
+watch(() => props.lesson, () => {
+  currentLetterIndex.value = 0
+  traced.value = new Set()
+  clearCanvas()
+})
+
+onBeforeUnmount(() => {
+  ++preparation
+  cancelFrame()
+  endDraw()
 })
 
 function setupCanvas() {
@@ -137,76 +300,70 @@ function setupCanvas() {
   ctx.lineCap = 'round'
   ctx.lineJoin = 'round'
   ctx.strokeStyle = '#6C63FF'
+  ctx.fillStyle = '#6C63FF'
 }
 
 function getPos(e) {
   const rect = canvasRef.value.getBoundingClientRect()
   return {
-    x: (e.clientX - rect.left) * (300 / rect.width),
-    y: (e.clientY - rect.top) * (300 / rect.height),
+    x: (e.clientX - rect.left) * (SIZE / rect.width),
+    y: (e.clientY - rect.top) * (SIZE / rect.height),
   }
 }
 
-// 根据压感/接触面积计算笔画宽度
 function getWidth(e) {
-  // 触控笔/手写笔：直接用压力值
   if (e.pressure && e.pressure > 0 && e.pressure < 1) {
     return MIN_WIDTH + e.pressure * (MAX_WIDTH - MIN_WIDTH)
   }
-  // 手指触摸：用接触面积（width 通常 20~60+）
   if (e.pointerType === 'touch' && e.width > 1) {
-    const normalized = Math.min(1, (e.width - 10) / 50)
+    const normalized = Math.max(0, Math.min(1, (e.width - 10) / 50))
     return MIN_WIDTH + normalized * (MAX_WIDTH - MIN_WIDTH)
   }
-  // 鼠标：固定中等粗细
   return 4
 }
 
 function startDraw(e) {
-  if (animating.value) return
-  isDrawing = true
+  if (!ctx || pointerId !== null || e.button !== 0) return
+  if (demoVisible.value) stopDemo()
+  pointerId = e.pointerId
+  canvasRef.value.setPointerCapture?.(pointerId)
   lastPos = getPos(e)
   lastWidth = getWidth(e)
+  ctx.beginPath()
+  ctx.arc(lastPos.x, lastPos.y, lastWidth / 2, 0, Math.PI * 2)
+  ctx.fill()
   e.preventDefault()
 }
 
 function draw(e) {
-  if (!isDrawing || animating.value) return
+  if (pointerId !== e.pointerId || !lastPos) return
   const pos = getPos(e)
-  const targetWidth = getWidth(e)
-
-  // 平滑过渡，避免粗细突变
-  const width = lastWidth * 0.6 + targetWidth * 0.4
-
-  // 用两点之间的独立线段实现变宽笔画
+  const width = lastWidth * 0.6 + getWidth(e) * 0.4
   ctx.beginPath()
   ctx.lineWidth = width
   ctx.moveTo(lastPos.x, lastPos.y)
   ctx.lineTo(pos.x, pos.y)
   ctx.stroke()
-
   lastPos = pos
   lastWidth = width
   e.preventDefault()
 }
 
-function endDraw() {
-  isDrawing = false
+function endDraw(e) {
+  if (pointerId === null || (e && e.pointerId !== pointerId)) return
+  if (canvasRef.value?.hasPointerCapture?.(pointerId)) {
+    canvasRef.value.releasePointerCapture(pointerId)
+  }
+  pointerId = null
   lastPos = null
 }
 
 function clearCanvas() {
+  stopDemo()
+  endDraw()
   if (!ctx) return
-  ctx.clearRect(0, 0, 300, 300)
+  ctx.clearRect(0, 0, SIZE, SIZE)
   setupCanvas()
-}
-
-function cancelAnimation() {
-  if (animationId) {
-    cancelAnimationFrame(animationId)
-    animationId = null
-  }
-  animating.value = false
 }
 
 function markTraced() {
@@ -217,231 +374,6 @@ function markTraced() {
       currentLetterIndex.value = i
       return
     }
-  }
-}
-
-// ── 笔顺动画核心 ──
-
-// 渲染字母到离屏 Canvas，返回 { canvas, imgData, bbox }
-function renderOffscreen(char) {
-  const off = document.createElement('canvas')
-  off.width = 300
-  off.height = 300
-  const oc = off.getContext('2d')
-  oc.font = '200px "IBM Plex Sans Thai Looped"'
-  oc.textAlign = 'center'
-  oc.textBaseline = 'middle'
-  oc.fillStyle = '#6C63FF'
-  oc.fillText(char, 150, 160)
-
-  const imgData = oc.getImageData(0, 0, 300, 300)
-  const d = imgData.data
-
-  // 计算字母包围盒
-  let top = 300, bottom = 0, left = 300, right = 0
-  for (let y = 0; y < 300; y++) {
-    for (let x = 0; x < 300; x++) {
-      if (d[(y * 300 + x) * 4 + 3] > 50) {
-        if (y < top) top = y
-        if (y > bottom) bottom = y
-        if (x < left) left = x
-        if (x > right) right = x
-      }
-    }
-  }
-
-  return {
-    canvas: off,
-    imgData,
-    bbox: { top, bottom, left, right, w: right - left, h: bottom - top },
-  }
-}
-
-// 将归一化坐标 (0~1) 映射到画布坐标，并吸附到最近的字母像素
-function mapAndSnap(normalizedPath, bbox, imgData) {
-  const d = imgData.data
-  const alpha = (x, y) => {
-    const ix = Math.round(x)
-    const iy = Math.round(y)
-    if (ix < 0 || ix >= 300 || iy < 0 || iy >= 300) return 0
-    return d[(iy * 300 + ix) * 4 + 3]
-  }
-
-  return normalizedPath.map(([nx, ny]) => {
-    // 映射到画布坐标
-    const cx = bbox.left + nx * bbox.w
-    const cy = bbox.top + ny * bbox.h
-
-    // 在半径 20px 内搜索最近的字母像素
-    if (alpha(cx, cy) > 50) return { x: cx, y: cy }
-
-    let bestX = cx, bestY = cy, bestDist = Infinity
-    const r = 20
-    for (let dy = -r; dy <= r; dy += 2) {
-      for (let dx = -r; dx <= r; dx += 2) {
-        if (alpha(cx + dx, cy + dy) > 50) {
-          const dist = dx * dx + dy * dy
-          if (dist < bestDist) {
-            bestDist = dist
-            bestX = cx + dx
-            bestY = cy + dy
-          }
-        }
-      }
-    }
-    return { x: bestX, y: bestY }
-  })
-}
-
-// Catmull-Rom 样条插值，生成平滑路径
-function interpolatePath(points, totalFrames) {
-  if (points.length < 2) return points
-  const result = []
-  const segments = points.length - 1
-  const framesPerSeg = Math.max(1, Math.ceil(totalFrames / segments))
-
-  for (let i = 0; i < segments; i++) {
-    const p0 = points[Math.max(0, i - 1)]
-    const p1 = points[i]
-    const p2 = points[i + 1]
-    const p3 = points[Math.min(points.length - 1, i + 2)]
-
-    for (let j = 0; j < framesPerSeg; j++) {
-      const t = j / framesPerSeg
-      const t2 = t * t
-      const t3 = t2 * t
-      result.push({
-        x: 0.5 * ((2 * p1.x) + (-p0.x + p2.x) * t + (2 * p0.x - 5 * p1.x + 4 * p2.x - p3.x) * t2 + (-p0.x + 3 * p1.x - 3 * p2.x + p3.x) * t3),
-        y: 0.5 * ((2 * p1.y) + (-p0.y + p2.y) * t + (2 * p0.y - 5 * p1.y + 4 * p2.y - p3.y) * t2 + (-p0.y + 3 * p1.y - 3 * p2.y + p3.y) * t3),
-      })
-    }
-  }
-  result.push(points[points.length - 1])
-  return result
-}
-
-// 执行动画帧循环
-function runAnimation(path, offCanvas) {
-  let frame = 0
-
-  const animate = () => {
-    ctx.clearRect(0, 0, 300, 300)
-
-    // 底层：淡化的完整字母轮廓
-    ctx.globalAlpha = 0.08
-    ctx.drawImage(offCanvas, 0, 0)
-    ctx.globalAlpha = 1.0
-
-    // 用累积圆形剪切区域逐步显露字母
-    ctx.save()
-    ctx.beginPath()
-    for (let i = 0; i <= frame && i < path.length; i++) {
-      ctx.moveTo(path[i].x + 16, path[i].y)
-      ctx.arc(path[i].x, path[i].y, 16, 0, Math.PI * 2)
-    }
-    ctx.clip()
-    ctx.drawImage(offCanvas, 0, 0)
-    ctx.restore()
-
-    // 发光小球
-    if (frame < path.length) {
-      const p = path[frame]
-      const grad = ctx.createRadialGradient(p.x, p.y, 2, p.x, p.y, 16)
-      grad.addColorStop(0, 'rgba(255, 215, 0, 0.9)')
-      grad.addColorStop(0.5, 'rgba(255, 215, 0, 0.3)')
-      grad.addColorStop(1, 'rgba(255, 215, 0, 0)')
-      ctx.beginPath()
-      ctx.arc(p.x, p.y, 16, 0, Math.PI * 2)
-      ctx.fillStyle = grad
-      ctx.fill()
-      ctx.beginPath()
-      ctx.arc(p.x, p.y, 4, 0, Math.PI * 2)
-      ctx.fillStyle = '#FFD700'
-      ctx.fill()
-    }
-
-    frame++
-    if (frame < path.length) {
-      animationId = requestAnimationFrame(animate)
-    } else {
-      ctx.clearRect(0, 0, 300, 300)
-      ctx.drawImage(offCanvas, 0, 0)
-      setTimeout(() => {
-        if (animating.value) {
-          clearCanvas()
-          animating.value = false
-          animationId = null
-        }
-      }, 1000)
-    }
-  }
-
-  animationId = requestAnimationFrame(animate)
-}
-
-function playStrokeAnimation() {
-  if (animating.value) return
-  animating.value = true
-  clearCanvas()
-
-  const char = currentLetter.value.char
-  const { canvas: off, imgData, bbox } = renderOffscreen(char)
-  const manualPath = strokePaths[char]
-
-  if (manualPath) {
-    // 手工笔顺：归一化坐标 → 画布坐标 → 吸附到字母像素 → 样条插值
-    const snapped = mapAndSnap(manualPath, bbox, imgData)
-    const smooth = interpolatePath(snapped, 150)
-    runAnimation(smooth, off)
-  } else {
-    // 无手工数据时回退：扫描线骨架 + 最近邻排序
-    const isCharPixel = (x, y) => {
-      if (x < 0 || x >= 300 || y < 0 || y >= 300) return false
-      return imgData.data[(y * 300 + x) * 4 + 3] > 50
-    }
-    const skelPoints = []
-    for (let y = 0; y < 300; y += 2) {
-      let inRun = false, runStart = 0
-      for (let x = 0; x <= 300; x++) {
-        const ic = x < 300 && isCharPixel(x, y)
-        if (ic && !inRun) { runStart = x; inRun = true }
-        else if (!ic && inRun) {
-          skelPoints.push({ x: Math.round((runStart + x - 1) / 2), y })
-          inRun = false
-        }
-      }
-    }
-    if (skelPoints.length === 0) { animating.value = false; return }
-
-    let startIdx = 0
-    for (let i = 1; i < skelPoints.length; i++) {
-      if (skelPoints[i].y < skelPoints[startIdx].y ||
-          (skelPoints[i].y === skelPoints[startIdx].y && skelPoints[i].x > skelPoints[startIdx].x)) {
-        startIdx = i
-      }
-    }
-    const ordered = []
-    const remaining = new Array(skelPoints.length).fill(true)
-    let cur = startIdx
-    remaining[cur] = false
-    ordered.push(skelPoints[cur])
-    for (let n = 1; n < skelPoints.length; n++) {
-      let bestIdx = -1, bestDist = Infinity
-      for (let i = 0; i < skelPoints.length; i++) {
-        if (!remaining[i]) continue
-        const dx = skelPoints[i].x - skelPoints[cur].x
-        const dy = skelPoints[i].y - skelPoints[cur].y
-        const d = dx * dx + dy * dy
-        if (d < bestDist) { bestDist = d; bestIdx = i }
-      }
-      if (bestIdx === -1) break
-      ordered.push(skelPoints[bestIdx])
-      remaining[bestIdx] = false
-      cur = bestIdx
-    }
-    const step = Math.max(1, Math.floor(ordered.length / 150))
-    const path = ordered.filter((_, i) => i % step === 0)
-    runAnimation(path, off)
   }
 }
 </script>

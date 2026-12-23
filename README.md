@@ -23,3 +23,7 @@ Vue 3 + Vite + Tailwind CSS。课程数据在 `src/data/lessons.js`，音频在 
 ## 部署
 
 向 main 推送会触发 GitHub Actions 的 GitHub Pages 构建和部署；Vite base 为 `/Thaiaphabet/`。课程包含 15 个字母与拼读课、4 个声调课。教学参考：泰国法政大学 ThaiARC (https://www.thaiarc.tu.ac.th/thai/thindex.htm)。现有 WAV 的音质和逐条发音仍需人工校听。当前 4 个独立词（กา、ตก、จาก、นี้）未找到 WAV，保留设备 TTS 回退。
+
+## 字母书写引导
+
+笔顺几何数据来自 [thai-stroke-engine](https://github.com/KamaruSama/thai-stroke-engine/tree/ed05dc4dd694682cbe0c770347220425dde64033/data)（Khemmanat Nontasorn (Kamaru) / LikeZara， [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)）。从源数据提取字形路径、包围盒和提笔标记，并以网站自己的动画、书写界面呈现。覆盖 44 个辅音数据；课程仍按原有规则排除弃用字符。源数据状态为 designed，非官方审定笔顺；可由授课者逐字校核。学生和课堂共用书写组件，动画不会擦除已有手写笔迹。
