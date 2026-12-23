@@ -4,7 +4,6 @@
 // https://creativecommons.org/licenses/by/4.0/
 // Derived paths and pen lifts retained; metadata reduced for this site's animation.
 // Local fixes: ณ completed with a ถ-like body and น-like right loop; ศ empty move merged into the second stroke.
-// ฮ: compact, overlapping return stroke and upturned tail to match the traditional print model.
 export const strokePaths = {
   "ค": {
     "bbox": {
@@ -1806,9 +1805,9 @@ export const strokePaths = {
   },
   "ฮ": {
     "bbox": {
-      "minX": 0.95,
-      "minY": 0.12,
-      "maxX": 3.45,
+      "minX": 1,
+      "minY": 0,
+      "maxX": 3,
       "maxY": 4
     },
     "segments": [
@@ -1833,27 +1832,27 @@ export const strokePaths = {
         "lift": false
       },
       {
-        "d": "M 3 3.5 L 3 1.35",
+        "d": "M 3 3.5 L 3 1",
         "lift": false
       },
       {
-        "d": "M 3 1.35 C 3 0.8 2.75 0.5 2.3 0.5",
+        "d": "M 3 1 C 3 0.4477 2.5523 0 2 0",
         "lift": false
       },
       {
-        "d": "M 2.3 0.5 C 1.65 0.5 0.95 0.68 0.95 0.85",
+        "d": "M 2 0 C 1.4477 0 1 0.2238 1 0.5",
         "lift": false
       },
       {
-        "d": "M 0.95 0.85 C 0.95 0.7 1.65 0.6 2.3 0.6",
+        "d": "M 1 0.5 C 1 0.6381 1.4477 0.75 2 0.75",
         "lift": false
       },
       {
-        "d": "M 2.3 0.6 C 2.85 0.6 3.45 0.78 3.45 0.12",
+        "d": "M 2 0.75 C 2.5523 0.75 3 0.4142 3 0",
         "lift": false
       }
     ],
-    "status": "locally-corrected"
+    "status": "designed"
   },
   "ห": {
     "bbox": {

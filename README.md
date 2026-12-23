@@ -34,4 +34,4 @@ Vue 3 + Vite + Tailwind CSS。课程数据在 `src/data/lessons.js`，音频在 
 
 全站泰文字形采用 Noto Serif Thai（传统带圈印刷体，常规及粗体），字体从本地托管的 WOFF 文件加载（由 Noto Serif Thai 原始 TTF 无损转换），覆盖泰语辅音、元音、声调及占位符。仅调整泰语字形；中文界面保留 Noto Sans SC，笔顺演示仍按独立手写轨迹显示。字体版权 Google Inc.，授权 SIL OFL 1.1，详见 `public/fonts/OFL.txt`。
 
-补充校订：ฮ 原路径采用宽椭圆卷尾（手写体的一种写法）；为使课堂认读的 Noto Serif Thai 字形与书写示范更一致，参考 [泰语书写说明](https://phaasaathai.com/en/letters/nok-huuk/) 与 [泰国陶公府教育地区办事处书写手册](https://e-activity.narathiwat1.go.th/e_activity/newsfile/5422/1511237859.pdf) 中的连笔卷尾规则，将顶部返回轨迹收窄到与去程部分重合，末尾向右上挑出；仍从内部圆头开始，一笔连写，状态为 locally-corrected。
+ฮ 保留原始笔顺数据的椭圆卷尾形式，一笔连写；它与 Noto Serif Thai 印刷字体的简化卷尾存在字形差异。临摹以传统手写法为准。参考：[泰国陶公府教育地区办事处书写手册](https://e-activity.narathiwat1.go.th/e_activity/newsfile/5422/1511237859.pdf)（第 15 页，序号 37）。

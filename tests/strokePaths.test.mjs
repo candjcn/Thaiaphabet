@@ -48,13 +48,14 @@ test('ศ 的第二笔从实际斜线起点开始，不含零长路径', () => {
   assert.deepEqual(g.segments.at(-1), { d: 'M 2.5 2.125 L 3.75 1', lift: true })
 })
 
-test('ฮ 使用紧凑回锋和右上挑尾，避免顶部出现额外的大闭环', () => {
+test('ฮ 保留传统手写体的椭圆卷尾，一笔连写', () => {
   const g = strokePaths['ฮ']
-  const body = strokePaths['อ'].segments.slice(0, 5)
-  assert.deepEqual(g.segments.slice(0, 5), body)
   assert.equal(g.segments.filter(s => s.lift).length, 1)
-  assert.equal(g.segments.at(-3).d, 'M 2.3 0.5 C 1.65 0.5 0.95 0.68 0.95 0.85')
-  assert.equal(g.segments.at(-2).d, 'M 0.95 0.85 C 0.95 0.7 1.65 0.6 2.3 0.6')
-  assert.equal(g.segments.at(-1).d, 'M 2.3 0.6 C 2.85 0.6 3.45 0.78 3.45 0.12')
-  assert.equal(g.bbox.maxX, 3.45)
+  assert.deepEqual(g.segments.slice(0, 5), strokePaths['อ'].segments.slice(0, 5))
+  assert.deepEqual(g.segments.slice(-4).map(s => s.d), [
+    'M 3 1 C 3 0.4477 2.5523 0 2 0',
+    'M 2 0 C 1.4477 0 1 0.2238 1 0.5',
+    'M 1 0.5 C 1 0.6381 1.4477 0.75 2 0.75',
+    'M 2 0.75 C 2.5523 0.75 3 0.4142 3 0'
+  ])
 })
