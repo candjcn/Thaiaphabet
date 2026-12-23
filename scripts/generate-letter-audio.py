@@ -2,7 +2,7 @@
 Model: PyThaiNLP MakHamTTS Paradee (Apache-2.0), 24kHz female voice.
 The script takes a model and a matching vocabulary config; never fetches credentials.
 """
-import json, hashlib, sys, wave, subprocess
+import json, hashlib, sys, wave, subprocess, shutil
 from pathlib import Path
 import numpy as np
 import onnxruntime as ort
@@ -15,6 +15,10 @@ vocab = json.loads(config.read_text())["vocab"]
 options = ort.SessionOptions()
 options.intra_op_num_threads = 2
 session = ort.InferenceSession(str(model), options, providers=["CPUExecutionProvider"])
+ffmpeg=shutil.which("ffmpeg")
+if not ffmpeg:
+    import imageio_ffmpeg
+    ffmpeg=imageio_ffmpeg.get_ffmpeg_exe()
 report = {}
 cache = {}
 def render(phonemes):
@@ -41,7 +45,7 @@ for letter,(short,example) in pronunciations.items():
         raw=out / "temp.wav"
         with wave.open(str(raw),"wb") as f:
             f.setnchannels(1); f.setsampwidth(2); f.setframerate(24000); f.writeframes((waveform*32767).astype("<i2").tobytes())
-        subprocess.run(["ffmpeg","-v","error","-y","-i",str(raw),"-codec:a","libmp3lame","-b:a","48k",str(file)],check=True)
+        subprocess.run([ffmpeg,"-v","error","-y","-i",str(raw),"-codec:a","libmp3lame","-b:a","48k",str(file)],check=True)
         raw.unlink()
         report[file.name]={"phonemes":phonemes,"seconds":round(len(waveform)/24000,3),"sha256":hashlib.sha256(file.read_bytes()).hexdigest()}
         print(file.name,report[file.name]["seconds"],phonemes,flush=True)
