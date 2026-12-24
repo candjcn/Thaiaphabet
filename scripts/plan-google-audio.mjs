@@ -33,12 +33,12 @@ for(const l of lessons){
     for(const w of s.words)add(w,'sentence-word',l.id)
   }
   for(const ex of ruleLessons[l.id].examples)add(ex.thai,'rule',l.id)
-  for(const t of l.toneExamples||[])add(t.syllable,'tone',l.id)
+  for(const t of l.toneExamples||[])add(t.syllable,'tone',l.id,l.id==='L16')
 }
-for(const group of spellingRuleGroups)for(const x of [...group.unmarked,...group.marked])add(x.example?.thai,'reference')
-for(const ex of leadingExamples)add(ex.thai,'reference')
-for(const pair of vowelPairs)for(const v of pair.slice(0,2))add(v,'vowel')
-for(const [v] of extraVowels)add(({อำ:'อํา',ฤๅ:'ฤา',ฦๅ:'ฦา'})[v]||v,'vowel')
+for(const group of spellingRuleGroups)for(const x of [...group.unmarked,...group.marked])add(x.example?.thai,'reference',null,true)
+for(const ex of leadingExamples)add(ex.thai,'reference',null,true)
+for(const pair of vowelPairs)for(const v of pair.slice(0,2))add(v,'vowel',null,true)
+for(const [v] of extraVowels)add(({อำ:'อํา',ฤๅ:'ฤา',ฦๅ:'ฦา'})[v]||v,'vowel',null,true)
 const inventory={version:1,provider:'google-cloud-tts',model:'gemini-2.5-flash-tts',voice:'Kore',language:'th-TH',style:'natural, careful teaching diction; slightly slower than everyday speech; preserve vowel lengths and tones; exactly once; no explanation or extra syllables',items:[...items.values()]}
 if(new Set(inventory.items.map(x=>x.file)).size!==inventory.items.length)throw Error('Filename collision')
 console.log(JSON.stringify(inventory,null,2))

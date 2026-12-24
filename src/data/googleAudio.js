@@ -9,3 +9,9 @@ export function googleAudioFile(text) {
   const file = files.get(raw) || files.get(raw.replace(/\s+/g,''))
   return file ? 'google-tts/'+file : null
 }
+
+// Match display forms in the reference to the canonical synthesis inventory.
+export function referenceAudioFile(text) {
+  const spoken = ({อำ:'อํา',ฤๅ:'ฤา',ฦๅ:'ฦา'})[text] || text
+  return googleAudioFile(spoken)
+}

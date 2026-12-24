@@ -9795,6 +9795,96 @@
       "model": "gemini-2.5-flash-tts"
     },
     {
+      "text": "ก่า",
+      "file": "4fec6fb56d2ee392c6faf53c.mp3",
+      "kinds": [
+        "tone"
+      ],
+      "lessons": [
+        "L16"
+      ],
+      "sourceSeconds": 1.347,
+      "voicedStart": 0.28,
+      "voicedEnd": 1.07,
+      "peak": 32768,
+      "boundaryReview": false,
+      "seconds": 1.752,
+      "bytes": 14252,
+      "sha256": "c911d683ebbb551fc00587c6ab91282a42117f054c9069e83c32b742d457e4e1",
+      "provider": "google-cloud-tts",
+      "voice": "Kore",
+      "model": "gemini-2.5-flash-tts",
+      "providerSourceSeconds": 3.291,
+      "trimmedTrailingSilenceSeconds": 1.944
+    },
+    {
+      "text": "ก้า",
+      "file": "92cfda14aeb26b6933b1177f.mp3",
+      "kinds": [
+        "tone"
+      ],
+      "lessons": [
+        "L16"
+      ],
+      "sourceSeconds": 1.363,
+      "voicedStart": 0.35,
+      "voicedEnd": 1.08,
+      "peak": 31488,
+      "boundaryReview": false,
+      "seconds": 1.752,
+      "bytes": 14252,
+      "sha256": "ea090c06341e6a6cf78aeab66a829d7515c657f862b2232caac3cd5bf64e2ec2",
+      "provider": "google-cloud-tts",
+      "voice": "Kore",
+      "model": "gemini-2.5-flash-tts",
+      "providerSourceSeconds": 5.131,
+      "trimmedTrailingSilenceSeconds": 3.768
+    },
+    {
+      "text": "ก๊า",
+      "file": "e729d4269c79b729804a03cc.mp3",
+      "kinds": [
+        "tone"
+      ],
+      "lessons": [
+        "L16"
+      ],
+      "sourceSeconds": 2.371,
+      "voicedStart": 0.33,
+      "voicedEnd": 1.2,
+      "peak": 32768,
+      "boundaryReview": false,
+      "seconds": 2.76,
+      "bytes": 22316,
+      "sha256": "afec7a46b108ae729e160e307180f31efa0f58d84d94bd1b3991788d401f8071",
+      "provider": "google-cloud-tts",
+      "voice": "Kore",
+      "model": "gemini-2.5-flash-tts"
+    },
+    {
+      "text": "ก๋า",
+      "file": "7bab2ee959e07580e1db5e51.mp3",
+      "kinds": [
+        "tone"
+      ],
+      "lessons": [
+        "L16"
+      ],
+      "sourceSeconds": 1.451,
+      "voicedStart": 0.29,
+      "voicedEnd": 1.18,
+      "peak": 32768,
+      "boundaryReview": false,
+      "seconds": 1.848,
+      "bytes": 15020,
+      "sha256": "d404d434852ba589420844698ad63ec22662aef7fe554895e1e8de6d0d9373d2",
+      "provider": "google-cloud-tts",
+      "voice": "Kore",
+      "model": "gemini-2.5-flash-tts",
+      "providerSourceSeconds": 3.491,
+      "trimmedTrailingSilenceSeconds": 2.04
+    },
+    {
       "text": "ม่าน",
       "file": "94ae65e1095a0ceda433adb8.mp3",
       "kinds": [
@@ -11156,6 +11246,242 @@
       "model": "gemini-2.5-flash-tts"
     },
     {
+      "text": "เกาะ",
+      "file": "7f1e7df02b7de5e0355dfd92.mp3",
+      "kinds": [
+        "reference"
+      ],
+      "lessons": [],
+      "sourceSeconds": 0.859,
+      "voicedStart": 0.17,
+      "voicedEnd": 0.58,
+      "peak": 30688,
+      "boundaryReview": false,
+      "seconds": 1.248,
+      "bytes": 10220,
+      "sha256": "77367fa31dabba175600827ee9e9eb8f7695b73af56048ae15e3777ebeabb7fd",
+      "provider": "google-cloud-tts",
+      "voice": "Kore",
+      "model": "gemini-2.5-flash-tts",
+      "providerSourceSeconds": 20.251,
+      "trimmedTrailingSilenceSeconds": 19.392
+    },
+    {
+      "text": "ตา",
+      "file": "1f5fb1b8d863568de735452f.mp3",
+      "kinds": [
+        "reference"
+      ],
+      "lessons": [],
+      "sourceSeconds": 2.531,
+      "voicedStart": 0.35,
+      "voicedEnd": 1.18,
+      "peak": 32768,
+      "boundaryReview": false,
+      "seconds": 2.928,
+      "bytes": 23660,
+      "sha256": "e90337dc07ded5a737fbe416831cf654327889897bef44110ee42c30b798be4d",
+      "provider": "google-cloud-tts",
+      "voice": "Kore",
+      "model": "gemini-2.5-flash-tts"
+    },
+    {
+      "text": "ใจ",
+      "file": "c17e6180186729558eb0eb33.mp3",
+      "kinds": [
+        "reference"
+      ],
+      "lessons": [],
+      "sourceSeconds": 1.531,
+      "voicedStart": 0.36,
+      "voicedEnd": 1.23,
+      "peak": 32768,
+      "boundaryReview": false,
+      "seconds": 1.92,
+      "bytes": 15596,
+      "sha256": "3e8b8bcfceb1e528669560cf0e4a5493284b9590f3480c7bd43268e58741a4c5",
+      "provider": "google-cloud-tts",
+      "voice": "Kore",
+      "model": "gemini-2.5-flash-tts",
+      "providerSourceSeconds": 6.331,
+      "trimmedTrailingSilenceSeconds": 4.8
+    },
+    {
+      "text": "จาน",
+      "file": "5a1358862ecf6cc0a0ca43f7.mp3",
+      "kinds": [
+        "reference"
+      ],
+      "lessons": [],
+      "sourceSeconds": 1.531,
+      "voicedStart": 0.32,
+      "voicedEnd": 1.2,
+      "peak": 32767,
+      "boundaryReview": false,
+      "seconds": 1.92,
+      "bytes": 15596,
+      "sha256": "1907a669d8f1148e586dfffecc0e23877000480b2e92dc275734915df979d211",
+      "provider": "google-cloud-tts",
+      "voice": "Kore",
+      "model": "gemini-2.5-flash-tts"
+    },
+    {
+      "text": "กบ",
+      "file": "5d56476ceb6b6e2544baa158.mp3",
+      "kinds": [
+        "reference"
+      ],
+      "lessons": [],
+      "sourceSeconds": 2.251,
+      "voicedStart": 0.24,
+      "voicedEnd": 1.88,
+      "peak": 27008,
+      "boundaryReview": false,
+      "seconds": 2.64,
+      "bytes": 21356,
+      "sha256": "735904d4212427e9058de61f38f01b55d5b48ba13202e1b2824f99abd997eec5",
+      "provider": "google-cloud-tts",
+      "voice": "Kore",
+      "model": "gemini-2.5-flash-tts"
+    },
+    {
+      "text": "ไก่",
+      "file": "fd241d0bd242ef1afbd0b230.mp3",
+      "kinds": [
+        "reference"
+      ],
+      "lessons": [],
+      "sourceSeconds": 1.355,
+      "voicedStart": 0.34,
+      "voicedEnd": 1.08,
+      "peak": 32767,
+      "boundaryReview": false,
+      "seconds": 1.752,
+      "bytes": 14252,
+      "sha256": "48d1b335688056ac28fd679b91b0db8609d8780f476f16fa501b14a47181ada3",
+      "provider": "google-cloud-tts",
+      "voice": "Kore",
+      "model": "gemini-2.5-flash-tts",
+      "providerSourceSeconds": 4.211,
+      "trimmedTrailingSilenceSeconds": 2.856
+    },
+    {
+      "text": "ป้า",
+      "file": "11e25d774f3f2a390116f742.mp3",
+      "kinds": [
+        "reference"
+      ],
+      "lessons": [],
+      "sourceSeconds": 1.331,
+      "voicedStart": 0.33,
+      "voicedEnd": 1.05,
+      "peak": 32768,
+      "boundaryReview": false,
+      "seconds": 1.728,
+      "bytes": 14060,
+      "sha256": "33a1873527df98c48058624135830d93a744c22c137838f1b1dba9e462bfac50",
+      "provider": "google-cloud-tts",
+      "voice": "Kore",
+      "model": "gemini-2.5-flash-tts",
+      "providerSourceSeconds": 4.091,
+      "trimmedTrailingSilenceSeconds": 2.76
+    },
+    {
+      "text": "โต๊ะ",
+      "file": "dded3084763e19eff3ebb04b.mp3",
+      "kinds": [
+        "reference"
+      ],
+      "lessons": [],
+      "sourceSeconds": 2.571,
+      "voicedStart": 0.29,
+      "voicedEnd": 0.59,
+      "peak": 32768,
+      "boundaryReview": false,
+      "seconds": 2.976,
+      "bytes": 24044,
+      "sha256": "cda62b4a972deffa7d93e861a44184e16d0a4c244457ac7e344bca1ea028206b",
+      "provider": "google-cloud-tts",
+      "voice": "Kore",
+      "model": "gemini-2.5-flash-tts"
+    },
+    {
+      "text": "จ๋า",
+      "file": "869cbbbd7ef5c7e415406d39.mp3",
+      "kinds": [
+        "reference"
+      ],
+      "lessons": [],
+      "sourceSeconds": 1.371,
+      "voicedStart": 0.32,
+      "voicedEnd": 1.11,
+      "peak": 32768,
+      "boundaryReview": false,
+      "seconds": 1.776,
+      "bytes": 14444,
+      "sha256": "0f5bd1d651e417de1630d24160a1599110ef588510add0d8a127ff2740966daa",
+      "provider": "google-cloud-tts",
+      "voice": "Kore",
+      "model": "gemini-2.5-flash-tts"
+    },
+    {
+      "text": "ขา",
+      "file": "365b9e035b9b99942a9d19da.mp3",
+      "kinds": [
+        "reference"
+      ],
+      "lessons": [],
+      "sourceSeconds": 1.531,
+      "voicedStart": 0.24,
+      "voicedEnd": 1.12,
+      "peak": 32768,
+      "boundaryReview": false,
+      "seconds": 1.92,
+      "bytes": 15596,
+      "sha256": "f0bfd1e3c31e00ef85152c1780b809a9b2c8a9053fc24116744cf6be389a70d6",
+      "provider": "google-cloud-tts",
+      "voice": "Kore",
+      "model": "gemini-2.5-flash-tts"
+    },
+    {
+      "text": "เขา",
+      "file": "9462c11e665cc38461402d11.mp3",
+      "kinds": [
+        "reference"
+      ],
+      "lessons": [],
+      "sourceSeconds": 1.611,
+      "voicedStart": 0.32,
+      "voicedEnd": 1.03,
+      "peak": 32768,
+      "boundaryReview": false,
+      "seconds": 2.016,
+      "bytes": 16364,
+      "sha256": "db614386134328436b8776ad65162a5eae5af90a863615c65d2da5bc3ff70e7a",
+      "provider": "google-cloud-tts",
+      "voice": "Kore",
+      "model": "gemini-2.5-flash-tts"
+    },
+    {
+      "text": "ฝน",
+      "file": "6944a8aebeedd379938caba8.mp3",
+      "kinds": [
+        "reference"
+      ],
+      "lessons": [],
+      "sourceSeconds": 2.691,
+      "voicedStart": 0.27,
+      "voicedEnd": 1.11,
+      "peak": 32768,
+      "boundaryReview": false,
+      "seconds": 3.096,
+      "bytes": 25004,
+      "sha256": "57a06c046e86cb3de24815f11bca0314f1f8ef02830bf65d975ade359bd08f93",
+      "provider": "google-cloud-tts",
+      "voice": "Kore",
+      "model": "gemini-2.5-flash-tts"
+    },
+    {
       "text": "หาง",
       "file": "6b89dc34da9ace50b490fd77.mp3",
       "kinds": [
@@ -11173,6 +11499,881 @@
       "provider": "google-cloud-tts",
       "voice": "Kore",
       "model": "gemini-2.5-flash-tts"
+    },
+    {
+      "text": "ศึก",
+      "file": "ce25b229c9b1a477adf4b6e0.mp3",
+      "kinds": [
+        "reference"
+      ],
+      "lessons": [],
+      "sourceSeconds": 1.971,
+      "voicedStart": 0.28,
+      "voicedEnd": 0.67,
+      "peak": 32768,
+      "boundaryReview": false,
+      "seconds": 2.376,
+      "bytes": 19244,
+      "sha256": "0d0dbb52e58630616775e81d2748613671a4a865e6a7e5a01c1dc103ef888c55",
+      "provider": "google-cloud-tts",
+      "voice": "Kore",
+      "model": "gemini-2.5-flash-tts"
+    },
+    {
+      "text": "ถูก",
+      "file": "4e25ea9273935feb9a1efe55.mp3",
+      "kinds": [
+        "reference"
+      ],
+      "lessons": [],
+      "sourceSeconds": 5.171,
+      "voicedStart": 0.38,
+      "voicedEnd": 0.98,
+      "peak": 22656,
+      "boundaryReview": false,
+      "seconds": 5.568,
+      "bytes": 44780,
+      "sha256": "100f3381e35d42d07a6c002d118cfc105ad00cb071db3a7080a5f344b8c94161",
+      "provider": "google-cloud-tts",
+      "voice": "Kore",
+      "model": "gemini-2.5-flash-tts"
+    },
+    {
+      "text": "ข่า",
+      "file": "1d101c677d195fd414b7e45d.mp3",
+      "kinds": [
+        "reference"
+      ],
+      "lessons": [],
+      "sourceSeconds": 1.411,
+      "voicedStart": 0.35,
+      "voicedEnd": 1.13,
+      "peak": 32767,
+      "boundaryReview": false,
+      "seconds": 1.8,
+      "bytes": 14636,
+      "sha256": "2bede3c19f2a81dd2635bf80c231768badb98daceee0de84cb21100ae8b7e5dc",
+      "provider": "google-cloud-tts",
+      "voice": "Kore",
+      "model": "gemini-2.5-flash-tts",
+      "providerSourceSeconds": 8.251,
+      "trimmedTrailingSilenceSeconds": 6.84
+    },
+    {
+      "text": "ข้าว",
+      "file": "aae982b8f3b8a0dbf88cc84a.mp3",
+      "kinds": [
+        "reference"
+      ],
+      "lessons": [],
+      "sourceSeconds": 1.411,
+      "voicedStart": 0.32,
+      "voicedEnd": 1.16,
+      "peak": 32767,
+      "boundaryReview": false,
+      "seconds": 1.8,
+      "bytes": 14636,
+      "sha256": "a91f91810b83322304da7c142d8e081782a342a691a6541ae0488e34c1fe5074",
+      "provider": "google-cloud-tts",
+      "voice": "Kore",
+      "model": "gemini-2.5-flash-tts"
+    },
+    {
+      "text": "แพะ",
+      "file": "12257f6c057df991b085a53e.mp3",
+      "kinds": [
+        "reference"
+      ],
+      "lessons": [],
+      "sourceSeconds": 4.011,
+      "voicedStart": 0.25,
+      "voicedEnd": 0.68,
+      "peak": 32768,
+      "boundaryReview": false,
+      "seconds": 4.416,
+      "bytes": 35564,
+      "sha256": "be208303c4d45c7642ed5e1aa13663971bd670f2a7f46fcf7745aac8ce646948",
+      "provider": "google-cloud-tts",
+      "voice": "Kore",
+      "model": "gemini-2.5-flash-tts"
+    },
+    {
+      "text": "มา",
+      "file": "ff12adc58c6ed2c827a2b8e1.mp3",
+      "kinds": [
+        "reference"
+      ],
+      "lessons": [],
+      "sourceSeconds": 1.611,
+      "voicedStart": 0.23,
+      "voicedEnd": 1.18,
+      "peak": 32767,
+      "boundaryReview": false,
+      "seconds": 2.016,
+      "bytes": 16364,
+      "sha256": "21cc48b610b0b3a193921b5995403484851ca06d5bb1369cb1a0f00b533b76a6",
+      "provider": "google-cloud-tts",
+      "voice": "Kore",
+      "model": "gemini-2.5-flash-tts"
+    },
+    {
+      "text": "ทำ",
+      "file": "98c1fa68ad5fbd4c049f429d.mp3",
+      "kinds": [
+        "reference"
+      ],
+      "lessons": [],
+      "sourceSeconds": 2.291,
+      "voicedStart": 0.32,
+      "voicedEnd": 1.15,
+      "peak": 32768,
+      "boundaryReview": false,
+      "seconds": 2.688,
+      "bytes": 21740,
+      "sha256": "d5610dd3455c66284a44f97dc5bcf20c613b7ff2835a1c823ae1f172daec842c",
+      "provider": "google-cloud-tts",
+      "voice": "Kore",
+      "model": "gemini-2.5-flash-tts"
+    },
+    {
+      "text": "คุณ",
+      "file": "d8db811614e7b833c36fdc22.mp3",
+      "kinds": [
+        "reference"
+      ],
+      "lessons": [],
+      "sourceSeconds": 1.571,
+      "voicedStart": 0.38,
+      "voicedEnd": 1.13,
+      "peak": 22016,
+      "boundaryReview": false,
+      "seconds": 1.968,
+      "bytes": 15980,
+      "sha256": "1b8377afdfecd5bcbdd3e78cb1e42b0c792e42e28dc48c501309001497f7576d",
+      "provider": "google-cloud-tts",
+      "voice": "Kore",
+      "model": "gemini-2.5-flash-tts"
+    },
+    {
+      "text": "นก",
+      "file": "bb75b2dabaeaf46842205590.mp3",
+      "kinds": [
+        "reference"
+      ],
+      "lessons": [],
+      "sourceSeconds": 2.211,
+      "voicedStart": 0.27,
+      "voicedEnd": 0.84,
+      "peak": 32768,
+      "boundaryReview": false,
+      "seconds": 2.616,
+      "bytes": 21164,
+      "sha256": "0940a8cb7f7476cd1e671e8dacf2a8c40c1324a4b462ca72604dd4405644b9d4",
+      "provider": "google-cloud-tts",
+      "voice": "Kore",
+      "model": "gemini-2.5-flash-tts"
+    },
+    {
+      "text": "มาก",
+      "file": "c89fde045d4a9ba75b4007d0.mp3",
+      "kinds": [
+        "reference"
+      ],
+      "lessons": [],
+      "sourceSeconds": 1.515,
+      "voicedStart": 0.3,
+      "voicedEnd": 1.24,
+      "peak": 32768,
+      "boundaryReview": false,
+      "seconds": 1.92,
+      "bytes": 15596,
+      "sha256": "310c37e6f7f329442521729d6f03df9c30ab7ff1ef870e1270a84f0d9b901cbf",
+      "provider": "google-cloud-tts",
+      "voice": "Kore",
+      "model": "gemini-2.5-flash-tts",
+      "providerSourceSeconds": 5.931,
+      "trimmedTrailingSilenceSeconds": 4.416
+    },
+    {
+      "text": "พ่อ",
+      "file": "dae7a02f981d2490d2441be2.mp3",
+      "kinds": [
+        "reference"
+      ],
+      "lessons": [],
+      "sourceSeconds": 3.011,
+      "voicedStart": 0.28,
+      "voicedEnd": 1.02,
+      "peak": 32768,
+      "boundaryReview": false,
+      "seconds": 3.408,
+      "bytes": 27500,
+      "sha256": "45695522f4c688951b2ff15825323d0188cbdb9783a674bda3b574f622011233",
+      "provider": "google-cloud-tts",
+      "voice": "Kore",
+      "model": "gemini-2.5-flash-tts"
+    },
+    {
+      "text": "น้ำ",
+      "file": "2b0a69d5317d6800d322cbb1.mp3",
+      "kinds": [
+        "reference"
+      ],
+      "lessons": [],
+      "sourceSeconds": 1.531,
+      "voicedStart": 0.28,
+      "voicedEnd": 1.18,
+      "peak": 31648,
+      "boundaryReview": false,
+      "seconds": 1.92,
+      "bytes": 15596,
+      "sha256": "f0b7a467ae31022219f2740ab7cc7035ccb7448cdd6d4711b85f3131a192c1c0",
+      "provider": "google-cloud-tts",
+      "voice": "Kore",
+      "model": "gemini-2.5-flash-tts"
+    },
+    {
+      "text": "ปลา",
+      "file": "ef2d946268aeae71a669abea.mp3",
+      "kinds": [
+        "reference"
+      ],
+      "lessons": [],
+      "sourceSeconds": 1.331,
+      "voicedStart": 0.22,
+      "voicedEnd": 1.16,
+      "peak": 31040,
+      "boundaryReview": false,
+      "seconds": 1.728,
+      "bytes": 14060,
+      "sha256": "272dbad06ea861147c6a369fc8fee5d35f884c35db43e66cea2e1526649c578c",
+      "provider": "google-cloud-tts",
+      "voice": "Kore",
+      "model": "gemini-2.5-flash-tts"
+    },
+    {
+      "text": "อะ",
+      "file": "d99ee285489f4e001ef767f5.mp3",
+      "kinds": [
+        "vowel"
+      ],
+      "lessons": [],
+      "sourceSeconds": 0.691,
+      "voicedStart": 0.25,
+      "voicedEnd": 0.52,
+      "peak": 32768,
+      "boundaryReview": false,
+      "seconds": 1.08,
+      "bytes": 8876,
+      "sha256": "58e02848c24b81609ebde26fb1b4fabe1b238dd114617a534905a86786a082c8",
+      "provider": "google-cloud-tts",
+      "voice": "Kore",
+      "model": "gemini-2.5-flash-tts"
+    },
+    {
+      "text": "อา",
+      "file": "bd194a62bff6496f55592765.mp3",
+      "kinds": [
+        "vowel"
+      ],
+      "lessons": [],
+      "sourceSeconds": 2.091,
+      "voicedStart": 0.34,
+      "voicedEnd": 1.82,
+      "peak": 27648,
+      "boundaryReview": false,
+      "seconds": 2.496,
+      "bytes": 20204,
+      "sha256": "054448a23012c266de901b548bf8cb08c330a37cec3f9d8a97f68e22b3f6e4f0",
+      "provider": "google-cloud-tts",
+      "voice": "Kore",
+      "model": "gemini-2.5-flash-tts"
+    },
+    {
+      "text": "อิ",
+      "file": "0f45105ccbef7be3e1cb930f.mp3",
+      "kinds": [
+        "vowel"
+      ],
+      "lessons": [],
+      "sourceSeconds": 1.971,
+      "voicedStart": 0.47,
+      "voicedEnd": 0.78,
+      "peak": 19744,
+      "boundaryReview": false,
+      "seconds": 2.376,
+      "bytes": 19244,
+      "sha256": "e0ada773aabb371e84b84f3305041d6091142a6e5784d3f06f31e23a9213cad4",
+      "provider": "google-cloud-tts",
+      "voice": "Kore",
+      "model": "gemini-2.5-flash-tts"
+    },
+    {
+      "text": "อี",
+      "file": "5d50e40c0db9ce1daa11d3f5.mp3",
+      "kinds": [
+        "vowel"
+      ],
+      "lessons": [],
+      "sourceSeconds": 2.811,
+      "voicedStart": 0.26,
+      "voicedEnd": 0.99,
+      "peak": 32768,
+      "boundaryReview": false,
+      "seconds": 3.216,
+      "bytes": 25964,
+      "sha256": "20cccbca1aa5447645d1e703291c9102ac55436534e2449cb74fb897d424a905",
+      "provider": "google-cloud-tts",
+      "voice": "Kore",
+      "model": "gemini-2.5-flash-tts"
+    },
+    {
+      "text": "อึ",
+      "file": "8defb743f8f3a39597d07b9a.mp3",
+      "kinds": [
+        "vowel"
+      ],
+      "lessons": [],
+      "sourceSeconds": 1.531,
+      "voicedStart": 0.32,
+      "voicedEnd": 0.58,
+      "peak": 22272,
+      "boundaryReview": false,
+      "seconds": 1.92,
+      "bytes": 15596,
+      "sha256": "07dcc350453893e3c858b132785b56b5d70dd7d05cf10f72a90e7016c9a5ccba",
+      "provider": "google-cloud-tts",
+      "voice": "Kore",
+      "model": "gemini-2.5-flash-tts"
+    },
+    {
+      "text": "อือ",
+      "file": "26c622e77839c50878c1481d.mp3",
+      "kinds": [
+        "vowel"
+      ],
+      "lessons": [],
+      "sourceSeconds": 1.331,
+      "voicedStart": 0.37,
+      "voicedEnd": 1.05,
+      "peak": 26912,
+      "boundaryReview": false,
+      "seconds": 1.728,
+      "bytes": 14060,
+      "sha256": "5697922c9886635c4abd0eea700dfb0764271ea8e51b7f9f98c420441016e56f",
+      "provider": "google-cloud-tts",
+      "voice": "Kore",
+      "model": "gemini-2.5-flash-tts",
+      "providerSourceSeconds": 4.331,
+      "trimmedTrailingSilenceSeconds": 3
+    },
+    {
+      "text": "อุ",
+      "file": "550ad9cd7d3126393a16961b.mp3",
+      "kinds": [
+        "vowel"
+      ],
+      "lessons": [],
+      "sourceSeconds": 0.691,
+      "voicedStart": 0.38,
+      "voicedEnd": 0.67,
+      "peak": 27584,
+      "boundaryReview": false,
+      "seconds": 1.08,
+      "bytes": 8876,
+      "sha256": "dada945e2c5dd887acff1c3c6666351d9be3543577431426e9ec0e2d205763c1",
+      "provider": "google-cloud-tts",
+      "voice": "Kore",
+      "model": "gemini-2.5-flash-tts"
+    },
+    {
+      "text": "อู",
+      "file": "175499f844e0ff0416f1cb08.mp3",
+      "kinds": [
+        "vowel"
+      ],
+      "lessons": [],
+      "sourceSeconds": 1.563,
+      "voicedStart": 0.4,
+      "voicedEnd": 1.28,
+      "peak": 23296,
+      "boundaryReview": false,
+      "seconds": 1.968,
+      "bytes": 15980,
+      "sha256": "a39e43f94e3ae0a02cf5c1328e3072439f829468564c5d84c0bd5e1288dd481a",
+      "provider": "google-cloud-tts",
+      "voice": "Kore",
+      "model": "gemini-2.5-flash-tts",
+      "providerSourceSeconds": 3.171,
+      "trimmedTrailingSilenceSeconds": 1.608
+    },
+    {
+      "text": "เอะ",
+      "file": "23b8e70d7c21fa878ed56338.mp3",
+      "kinds": [
+        "vowel"
+      ],
+      "lessons": [],
+      "sourceSeconds": 2.891,
+      "voicedStart": 0.35,
+      "voicedEnd": 0.67,
+      "peak": 32768,
+      "boundaryReview": false,
+      "seconds": 3.288,
+      "bytes": 26540,
+      "sha256": "a3e79c4af940af987f0eb3b2fdb041dc9367b154caa50d13c83909d0e4bf58a3",
+      "provider": "google-cloud-tts",
+      "voice": "Kore",
+      "model": "gemini-2.5-flash-tts"
+    },
+    {
+      "text": "เอ",
+      "file": "44fe39111aa69896e864c8dc.mp3",
+      "kinds": [
+        "vowel"
+      ],
+      "lessons": [],
+      "sourceSeconds": 1.331,
+      "voicedStart": 0.4,
+      "voicedEnd": 1.16,
+      "peak": 32768,
+      "boundaryReview": false,
+      "seconds": 1.728,
+      "bytes": 14060,
+      "sha256": "f2fb09fdb4d7c7be7c2b64c49291ad385b30f2e8dc11eda8dae27d16176ca34c",
+      "provider": "google-cloud-tts",
+      "voice": "Kore",
+      "model": "gemini-2.5-flash-tts"
+    },
+    {
+      "text": "แอะ",
+      "file": "4572b5f74f35c6082556c45f.mp3",
+      "kinds": [
+        "vowel"
+      ],
+      "lessons": [],
+      "sourceSeconds": 6.251,
+      "voicedStart": 0.35,
+      "voicedEnd": 0.62,
+      "peak": 32768,
+      "boundaryReview": false,
+      "seconds": 6.648,
+      "bytes": 53420,
+      "sha256": "bf24d291b4afe74b700d73ee6d80b5f6f93db27fc75eb6c4ab9a77762ce2840f",
+      "provider": "google-cloud-tts",
+      "voice": "Kore",
+      "model": "gemini-2.5-flash-tts"
+    },
+    {
+      "text": "แอ",
+      "file": "97718392662c13ce27cc3651.mp3",
+      "kinds": [
+        "vowel"
+      ],
+      "lessons": [],
+      "sourceSeconds": 1.451,
+      "voicedStart": 0.32,
+      "voicedEnd": 1.23,
+      "peak": 32768,
+      "boundaryReview": false,
+      "seconds": 1.848,
+      "bytes": 15020,
+      "sha256": "9e3c02b32e197fe4f48c95d7668394aeb150b6dfb8ecb400c086c13325becbf6",
+      "provider": "google-cloud-tts",
+      "voice": "Kore",
+      "model": "gemini-2.5-flash-tts"
+    },
+    {
+      "text": "โอะ",
+      "file": "c1ae6163e9e236d4808c74b3.mp3",
+      "kinds": [
+        "vowel"
+      ],
+      "lessons": [],
+      "sourceSeconds": 4.851,
+      "voicedStart": 0.33,
+      "voicedEnd": 0.61,
+      "peak": 24640,
+      "boundaryReview": false,
+      "seconds": 5.256,
+      "bytes": 42284,
+      "sha256": "f52639a51a1ebd6fc2395d035f5121b361c3690b0850b0ac7742f31c38d82c0e",
+      "provider": "google-cloud-tts",
+      "voice": "Kore",
+      "model": "gemini-2.5-flash-tts"
+    },
+    {
+      "text": "โอ",
+      "file": "9222e457c826d7fff764ccef.mp3",
+      "kinds": [
+        "vowel"
+      ],
+      "lessons": [],
+      "sourceSeconds": 1.691,
+      "voicedStart": 0.37,
+      "voicedEnd": 1.33,
+      "peak": 32768,
+      "boundaryReview": false,
+      "seconds": 2.088,
+      "bytes": 16940,
+      "sha256": "177ebbeabea57055caf72381bf5a423e6d33438fb1cbb89d18504226dea8deb0",
+      "provider": "google-cloud-tts",
+      "voice": "Kore",
+      "model": "gemini-2.5-flash-tts"
+    },
+    {
+      "text": "เอาะ",
+      "file": "de2aa76a62f85289adde903f.mp3",
+      "kinds": [
+        "vowel"
+      ],
+      "lessons": [],
+      "sourceSeconds": 1.811,
+      "voicedStart": 0.34,
+      "voicedEnd": 0.62,
+      "peak": 32768,
+      "boundaryReview": false,
+      "seconds": 2.208,
+      "bytes": 17900,
+      "sha256": "669207503dfb92bb9dcf7d377fbfcd49659c6df35a334fb91bf2c933d8d42196",
+      "provider": "google-cloud-tts",
+      "voice": "Kore",
+      "model": "gemini-2.5-flash-tts"
+    },
+    {
+      "text": "ออ",
+      "file": "40c607ead57e011ac8c46fb1.mp3",
+      "kinds": [
+        "vowel"
+      ],
+      "lessons": [],
+      "sourceSeconds": 1.291,
+      "voicedStart": 0.37,
+      "voicedEnd": 1.11,
+      "peak": 32768,
+      "boundaryReview": false,
+      "seconds": 1.68,
+      "bytes": 13676,
+      "sha256": "29e9430b76c2f75c6d1c6ae812b7b5c3b0c7e206aea656a462f4c97783bc035c",
+      "provider": "google-cloud-tts",
+      "voice": "Kore",
+      "model": "gemini-2.5-flash-tts"
+    },
+    {
+      "text": "เออะ",
+      "file": "412a4fc4227bea9360b84e94.mp3",
+      "kinds": [
+        "vowel"
+      ],
+      "lessons": [],
+      "sourceSeconds": 0.955,
+      "voicedStart": 0.31,
+      "voicedEnd": 0.66,
+      "peak": 32767,
+      "boundaryReview": false,
+      "seconds": 1.344,
+      "bytes": 10988,
+      "sha256": "3e77d60017d7e5f50f417840523fc0880078b405a37cc2f7811e0cb64550324a",
+      "provider": "google-cloud-tts",
+      "voice": "Kore",
+      "model": "gemini-2.5-flash-tts",
+      "providerSourceSeconds": 3.931,
+      "trimmedTrailingSilenceSeconds": 2.976
+    },
+    {
+      "text": "เออ",
+      "file": "fa9bc6a2c9b6bf687a7a99ea.mp3",
+      "kinds": [
+        "vowel"
+      ],
+      "lessons": [],
+      "sourceSeconds": 1.531,
+      "voicedStart": 0.3,
+      "voicedEnd": 1.03,
+      "peak": 32768,
+      "boundaryReview": false,
+      "seconds": 1.92,
+      "bytes": 15596,
+      "sha256": "c4f38a658e903d941be806e126458082e925b7a6281d0e0822feb1ea56b79331",
+      "provider": "google-cloud-tts",
+      "voice": "Kore",
+      "model": "gemini-2.5-flash-tts"
+    },
+    {
+      "text": "เอียะ",
+      "file": "394db9f1e6b3f6b5d02053ca.mp3",
+      "kinds": [
+        "vowel"
+      ],
+      "lessons": [],
+      "sourceSeconds": 3.731,
+      "voicedStart": 0.39,
+      "voicedEnd": 2.79,
+      "peak": 32768,
+      "boundaryReview": false,
+      "seconds": 4.128,
+      "bytes": 33260,
+      "sha256": "3750fb2328c3a5d8b5944bf9557e378c4d21a2b79da548a89e85bf1018ceaec6",
+      "provider": "google-cloud-tts",
+      "voice": "Kore",
+      "model": "gemini-2.5-flash-tts"
+    },
+    {
+      "text": "เอีย",
+      "file": "79188e767c06096ab3ef9f09.mp3",
+      "kinds": [
+        "vowel"
+      ],
+      "lessons": [],
+      "sourceSeconds": 1.251,
+      "voicedStart": 0.34,
+      "voicedEnd": 1.09,
+      "peak": 32767,
+      "boundaryReview": false,
+      "seconds": 1.656,
+      "bytes": 13484,
+      "sha256": "b6e6cf1764af7041ec28af85aa56dfa24b57332c1e0e986164fd5f444197e89c",
+      "provider": "google-cloud-tts",
+      "voice": "Kore",
+      "model": "gemini-2.5-flash-tts"
+    },
+    {
+      "text": "เอือะ",
+      "file": "6f658b2054121a56ea39fd88.mp3",
+      "kinds": [
+        "vowel"
+      ],
+      "lessons": [],
+      "sourceSeconds": 1.155,
+      "voicedStart": 0.33,
+      "voicedEnd": 0.88,
+      "peak": 32768,
+      "boundaryReview": false,
+      "seconds": 1.56,
+      "bytes": 12716,
+      "sha256": "b10d6ae24490381857d1ae90d65f5ee7fd80a1a0efa8bdd6fa14445e6255fc83",
+      "provider": "google-cloud-tts",
+      "voice": "Kore",
+      "model": "gemini-2.5-flash-tts",
+      "providerSourceSeconds": 4.971,
+      "trimmedTrailingSilenceSeconds": 3.816
+    },
+    {
+      "text": "เอือ",
+      "file": "0242d0d262cac950ddeba6e9.mp3",
+      "kinds": [
+        "vowel"
+      ],
+      "lessons": [],
+      "sourceSeconds": 1.403,
+      "voicedStart": 0.39,
+      "voicedEnd": 1.13,
+      "peak": 32768,
+      "boundaryReview": false,
+      "seconds": 1.8,
+      "bytes": 14636,
+      "sha256": "2daf625819b8682fc98b884b657eaba0c32f9477f6162ad5d3fa87192e143706",
+      "provider": "google-cloud-tts",
+      "voice": "Kore",
+      "model": "gemini-2.5-flash-tts",
+      "providerSourceSeconds": 3.131,
+      "trimmedTrailingSilenceSeconds": 1.728
+    },
+    {
+      "text": "อัวะ",
+      "file": "cca2d061a33b55627452cdde.mp3",
+      "kinds": [
+        "vowel"
+      ],
+      "lessons": [],
+      "sourceSeconds": 1.131,
+      "voicedStart": 0.42,
+      "voicedEnd": 0.78,
+      "peak": 32768,
+      "boundaryReview": false,
+      "seconds": 1.536,
+      "bytes": 12524,
+      "sha256": "5177951c3e071bb56c432547a5569d22651c67bb1b3fff2701ab02425e121d47",
+      "provider": "google-cloud-tts",
+      "voice": "Kore",
+      "model": "gemini-2.5-flash-tts"
+    },
+    {
+      "text": "อัว",
+      "file": "86fe036b3d76790a4b7fba63.mp3",
+      "kinds": [
+        "vowel"
+      ],
+      "lessons": [],
+      "sourceSeconds": 2.171,
+      "voicedStart": 0.38,
+      "voicedEnd": 0.93,
+      "peak": 32767,
+      "boundaryReview": false,
+      "seconds": 2.568,
+      "bytes": 20780,
+      "sha256": "101161432a1bdbc5180111b5d9272495e60408cb58f4b18fc0564fab6cf4a041",
+      "provider": "google-cloud-tts",
+      "voice": "Kore",
+      "model": "gemini-2.5-flash-tts"
+    },
+    {
+      "text": "อํา",
+      "file": "cb9fbdcc34d68867d479238f.mp3",
+      "kinds": [
+        "vowel"
+      ],
+      "lessons": [],
+      "sourceSeconds": 1.387,
+      "voicedStart": 0.39,
+      "voicedEnd": 1.09,
+      "peak": 32768,
+      "boundaryReview": false,
+      "seconds": 1.776,
+      "bytes": 14444,
+      "sha256": "97db95e78678554008acd78bd637f57d58d706d287ebc1f2908c4ccc7a13930c",
+      "provider": "google-cloud-tts",
+      "voice": "Kore",
+      "model": "gemini-2.5-flash-tts",
+      "providerSourceSeconds": 5.251,
+      "trimmedTrailingSilenceSeconds": 3.864
+    },
+    {
+      "text": "ไอ",
+      "file": "a4384696a65d930d22611d0e.mp3",
+      "kinds": [
+        "vowel"
+      ],
+      "lessons": [],
+      "sourceSeconds": 2.811,
+      "voicedStart": 0.41,
+      "voicedEnd": 1.51,
+      "peak": 32512,
+      "boundaryReview": false,
+      "seconds": 3.216,
+      "bytes": 25964,
+      "sha256": "4bf938b68d72293a57c0a9b551a88abece097609ad983b4c8a11e566705a4a2e",
+      "provider": "google-cloud-tts",
+      "voice": "Kore",
+      "model": "gemini-2.5-flash-tts"
+    },
+    {
+      "text": "ใอ",
+      "file": "af3305dae0d407d7024a9e30.mp3",
+      "kinds": [
+        "vowel"
+      ],
+      "lessons": [],
+      "sourceSeconds": 1.459,
+      "voicedStart": 0.41,
+      "voicedEnd": 1.16,
+      "peak": 32768,
+      "boundaryReview": false,
+      "seconds": 1.848,
+      "bytes": 15020,
+      "sha256": "bda88ce5544f2c155cf4ef7daf97f472427710f1675792920cc80241eadfd6d4",
+      "provider": "google-cloud-tts",
+      "voice": "Kore",
+      "model": "gemini-2.5-flash-tts",
+      "providerSourceSeconds": 4.651,
+      "trimmedTrailingSilenceSeconds": 3.192
+    },
+    {
+      "text": "เอา",
+      "file": "15bcd448442b261917ab1d28.mp3",
+      "kinds": [
+        "vowel"
+      ],
+      "lessons": [],
+      "sourceSeconds": 2.291,
+      "voicedStart": 0.44,
+      "voicedEnd": 1.16,
+      "peak": 32768,
+      "boundaryReview": false,
+      "seconds": 2.688,
+      "bytes": 21740,
+      "sha256": "cad835500356f142d12a74932e2d80728e27e03913bab9f03ed8c193b95f010e",
+      "provider": "google-cloud-tts",
+      "voice": "Kore",
+      "model": "gemini-2.5-flash-tts"
+    },
+    {
+      "text": "ฤ",
+      "file": "08ce5b7c8b59075eca5586e6.mp3",
+      "kinds": [
+        "vowel"
+      ],
+      "lessons": [],
+      "sourceSeconds": 1.051,
+      "voicedStart": 0.29,
+      "voicedEnd": 0.74,
+      "peak": 32768,
+      "boundaryReview": false,
+      "seconds": 1.44,
+      "bytes": 11756,
+      "sha256": "64e69a367774626b1bad9dc974362e55cbef0e8e21999f19c79e6fa5c0c9c2b6",
+      "provider": "google-cloud-tts",
+      "voice": "Kore",
+      "model": "gemini-2.5-flash-tts"
+    },
+    {
+      "text": "ฤา",
+      "file": "97e05d66e98ed0e55e56610c.mp3",
+      "kinds": [
+        "vowel"
+      ],
+      "lessons": [],
+      "sourceSeconds": 1.411,
+      "voicedStart": 0.27,
+      "voicedEnd": 1.12,
+      "peak": 32767,
+      "boundaryReview": false,
+      "seconds": 1.8,
+      "bytes": 14636,
+      "sha256": "2e38f62b1e56a2c6e4907686a504ac6a9a48e62ce94f57a42cfd6b0e452c118f",
+      "provider": "google-cloud-tts",
+      "voice": "Kore",
+      "model": "gemini-2.5-flash-tts"
+    },
+    {
+      "text": "ฦ",
+      "file": "b43d6386db0b5d7f830a4433.mp3",
+      "kinds": [
+        "vowel"
+      ],
+      "lessons": [],
+      "sourceSeconds": 2.731,
+      "voicedStart": 0.28,
+      "voicedEnd": 1.17,
+      "peak": 32768,
+      "boundaryReview": false,
+      "seconds": 3.12,
+      "bytes": 25196,
+      "sha256": "68b21a26979535ba33111b8c3035fa6d888ac5445af225c0b4ab946a03cfb6b6",
+      "provider": "google-cloud-tts",
+      "voice": "Kore",
+      "model": "gemini-2.5-flash-tts"
+    },
+    {
+      "text": "ฦา",
+      "file": "91c32beba115c968eb59f311.mp3",
+      "kinds": [
+        "vowel"
+      ],
+      "lessons": [],
+      "sourceSeconds": 1.523,
+      "voicedStart": 0.26,
+      "voicedEnd": 1.24,
+      "peak": 32768,
+      "boundaryReview": false,
+      "seconds": 1.92,
+      "bytes": 15596,
+      "sha256": "8861be395692d6ff160092a884d01072a98c72dcb32ce58147bbf8066603d148",
+      "provider": "google-cloud-tts",
+      "voice": "Kore",
+      "model": "gemini-2.5-flash-tts",
+      "providerSourceSeconds": 3.131,
+      "trimmedTrailingSilenceSeconds": 1.608
     }
   ]
 }

@@ -1,6 +1,6 @@
 import { letterAudioFile, resolveLetterAudio } from '../data/letterAudio.js'
 import { recordedAudio } from '../data/recordedAudio.js'
-import { googleAudioFile } from '../data/googleAudio.js'
+import { googleAudioFile, referenceAudioFile } from '../data/googleAudio.js'
 // 音频引擎
 // 真人教材 MP3 与已有 WAV 优先；其余课程音频为本地 Google MP3。
 
@@ -88,6 +88,16 @@ export const audio = {
     if (!text) return
     this.stop()
     const file=googleAudioFile(text)
+    if (!file) { onUnavailable(); return }
+    this._playLetterFile(file,onUnavailable)
+  },
+
+  // Reference examples must use the verified independent Google MP3.
+  // No WAV, native-word or browser TTS substitution here.
+  speakReference(text, onUnavailable=()=>{}) {
+    if (!text) return
+    this.stop()
+    const file=referenceAudioFile(text)
     if (!file) { onUnavailable(); return }
     this._playLetterFile(file,onUnavailable)
   },

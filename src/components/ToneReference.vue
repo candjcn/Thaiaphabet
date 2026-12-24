@@ -24,7 +24,7 @@
       <p class="text-xs text-slate-500">这里沿用教学图中的“清尾、浊尾”记忆叫法；它们分别对应活尾音、死尾音，不是语音学中清音与浊音的定义。特殊元音本身带有活尾音。</p>
     </div>
 
-    <p class="text-sm text-slate-600">点击例词试听。原有录音优先，新增例词采用 Google 语音独立合成。</p>
+    <p class="text-sm text-slate-600">点击例词试听，全部使用 Google 独立合成音频。</p>
     <div v-if="audioNotice" role="status" class="rounded-lg bg-amber-50 p-3 text-sm text-amber-800">{{audioNotice}}</div>
     <div class="grid grid-cols-1 lg:grid-cols-3 gap-3 items-stretch">
       <article v-for="group in spellingRuleGroups" :key="group.cls" class="rounded-2xl overflow-hidden border border-gray-200 bg-white">
@@ -100,7 +100,7 @@ const finalGroups = [
 ]
 function play(text){
   audioNotice.value=''
-  audio.speakPractice(text,()=>{audioNotice.value='此词音频暂时无法播放，请重试。'})
+  audio.speakReference(text,()=>{audioNotice.value='Google 音频暂时无法播放，请重试。'})
 }
 </script>
 <style scoped>

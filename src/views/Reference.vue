@@ -6,12 +6,12 @@
     <nav class="grid grid-cols-3 gap-2" aria-label="速查分类">
       <button v-for="t in tabs" :key="t.id" :aria-pressed="tab===t.id" @click="selectTab(t.id)" class="rounded-xl py-3 font-bold border" :class="tab===t.id?'bg-(--color-primary) border-(--color-primary) text-white':'bg-white border-gray-200'">{{t.label}}</button>
     </nav>
+    <p v-if="audioNotice" role="status" class="text-amber-800 text-sm">{{audioNotice}}</p>
     <template v-if="tab==='consonants'">
       <p class="text-sm text-slate-600">44 个字母，包含 2 个现代泰语已废用的字母（ฃ、ฅ）。点击字母听完整名称，也可以分开听字母和例词。真人录音来自 <a class="underline" href="https://www.fsi-language-courses.org/thai/courses/dli-thai-solt-course/" target="_blank" rel="noopener">DLI 泰语课程</a>；暂无独立原声的项目标为 Google 合成。</p>
       <div class="flex flex-wrap gap-2">
         <button v-for="f in filters" :key="f.id" :aria-pressed="filter===f.id" @click="filter=f.id" class="border rounded-lg px-3 py-2 text-sm" :class="filter===f.id?'bg-purple-100 border-purple-400':'bg-white border-gray-200'">{{f.label}}</button>
       </div>
-      <p v-if="audioNotice" role="status" class="text-amber-800 text-sm">{{audioNotice}}</p>
       <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-6 gap-2">
         <div v-for="c in filtered" :key="c.char" class="bg-white border border-gray-200 rounded-xl p-2 text-center min-w-0">
           <button class="w-full flex flex-col items-center gap-1 hover:bg-slate-50 rounded-lg py-2" @click="playLetter(c,'full')">
@@ -30,26 +30,26 @@
       </div>
     </template>
     <template v-else-if="tab==='vowels'">
-      <p class="text-sm text-slate-600">以 อ 作为辅音占位示例。各元音在带尾音时可能改变书写形式。</p>
+      <p class="text-sm text-slate-600">以 อ 作为辅音占位示例。各元音在带尾音时可能改变书写形式。点击试听 Google 独立合成音频。</p>
       <div class="rounded-2xl bg-white border border-gray-200 overflow-hidden">
         <table class="w-full text-center"><thead class="bg-slate-50 text-sm"><tr><th class="p-3">短元音</th><th class="p-3">长元音</th><th class="p-3">音质（IPA）</th></tr></thead>
         <tbody><tr v-for="([s,l,si,li],i) in vowelPairs" :key="s" class="border-t border-gray-100">
-          <td class="p-2"><button class="thai text-3xl px-2 py-2 rounded-lg hover:bg-purple-50" @click="audio.speakThai(s)">{{s}}</button></td>
-          <td class="p-2"><button class="thai text-3xl px-2 py-2 rounded-lg hover:bg-purple-50" @click="audio.speakThai(l)">{{l}}</button></td>
+          <td class="p-2"><button class="thai text-3xl px-2 py-2 rounded-lg hover:bg-purple-50" @click="playReference(s)">{{s}}</button></td>
+          <td class="p-2"><button class="thai text-3xl px-2 py-2 rounded-lg hover:bg-purple-50" @click="playReference(l)">{{l}}</button></td>
           <td class="text-sm text-slate-600">/{{si}}/ · /{{li}}/<span v-if="i>=9" class="block text-xs">复合元音</span></td>
         </tr></tbody></table>
       </div>
       <h2 class="text-lg font-bold">其他常见及历史元音形式</h2>
       <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
-        <button v-for="([v,p]) in extraVowels" :key="v" class="flex flex-col items-center bg-white rounded-xl border border-gray-200 p-4 hover:bg-purple-50" @click="audio.speakThai(v)"><span class="thai text-4xl">{{v}}</span><span class="text-sm mt-2 text-slate-600">{{p}}</span></button>
+        <button v-for="([v,p]) in extraVowels" :key="v" class="flex flex-col items-center bg-white rounded-xl border border-gray-200 p-4 hover:bg-purple-50" @click="playReference(v)"><span class="thai text-4xl">{{v}}</span><span class="text-sm mt-2 text-slate-600">{{p}}</span></button>
       </div>
       <p class="text-xs text-slate-500">传统教材中的元音形式计数与现代语音学的元音音位计数不同；此表按教学常见书写形式分组。</p>
     </template>
     <template v-else>
       <div class="grid grid-cols-2 sm:grid-cols-5 gap-2">
-        <button v-for="t in tones" :key="t.syllable" class="bg-white rounded-xl border border-gray-200 p-4 hover:bg-purple-50 flex flex-col items-center gap-1" @click="audio.speakThai(t.syllable)"><span class="thai text-4xl">{{t.syllable}}</span><b>{{t.tone}}</b><span class="thai text-sm text-slate-500">{{t.toneNameThai}}</span></button>
+        <button v-for="t in tones" :key="t.syllable" class="bg-white rounded-xl border border-gray-200 p-4 hover:bg-purple-50 flex flex-col items-center gap-1" @click="playReference(t.syllable)"><span class="thai text-4xl">{{t.syllable}}</span><b>{{t.tone}}</b><span class="thai text-sm text-slate-500">{{t.toneNameThai}}</span></button>
       </div>
-      <p class="text-xs text-slate-500">原有声调录音保留；缺少录音的示例采用 Google 语音独立合成。</p>
+      <p class="text-xs text-slate-500">五个声调示例均使用 Google 独立合成音频。</p>
       <ToneReference />
       <div class="bg-white border border-gray-200 rounded-2xl p-4">
         <h2 class="font-bold text-lg mb-3">声调快速对照表</h2>
@@ -73,11 +73,12 @@ const tabs=[{id:'consonants',label:'44 个辅音'},{id:'vowels',label:'元音'},
 const filters=[{id:'all',label:'全部 44'},{id:'mid',label:'中辅音 9'},{id:'high',label:'高辅音 11'},{id:'low',label:'低辅音 24'}]
 const audioNotice=ref('')
 function playLetter(c,mode){audioNotice.value='';audio.speakLetter(c.char,mode,()=>{audioNotice.value='字母音频暂时无法播放，请重试。'})}
+function playReference(text){audioNotice.value='';audio.speakReference(text,()=>{audioNotice.value='Google 音频暂时无法播放，请重试。'})}
 const route=useRoute(),router=useRouter()
 const validTab=()=>tabs.some(t=>t.id===route.query.tab)?route.query.tab:'consonants'
 const tab=ref(validTab()),filter=ref('all')
 function selectTab(id){
-  audio.stop();tab.value=id
+  audio.stop();audioNotice.value='';tab.value=id
   router.replace({query:{...route.query,tab:id}})
 }
 watch(()=>route.query.tab,()=>{tab.value=validTab();audio.stop()})

@@ -79,3 +79,31 @@ test('all displayed sentences in all 19 lessons have independent Google audio an
     globalThis.Audio=oldAudio
   }
 })
+
+test('all reference-page tone, rule and vowel examples use Google audio, even when a legacy recording exists',async()=>{
+  const {lessons}=await import('../src/data/lessons.js')
+  const {vowelPairs,extraVowels}=await import('../src/data/reference.js')
+  const {spellingRuleGroups,leadingExamples}=await import('../src/data/toneReference.js')
+  const {referenceAudioFile}=await import('../src/data/googleAudio.js')
+  const {audio}=await import('../src/engine/audio.js')
+  const visible=[...lessons.find(l=>l.id==='L16').toneExamples.map(t=>t.syllable),...spellingRuleGroups.flatMap(g=>[...g.unmarked,...g.marked].map(x=>x.example?.thai).filter(Boolean)),...leadingExamples.map(x=>x.thai),...vowelPairs.flatMap(p=>p.slice(0,2)),...extraVowels.map(v=>v[0])]
+  const oldWindow=globalThis.window,oldAudio=globalThis.Audio,played=[]
+  let unavailable=0,deviceSpeech=0
+  globalThis.window={speechSynthesis:{cancel(){},speak(){deviceSpeech++}}}
+  globalThis.Audio=class{constructor(src){this.src=src}play(){played.push(this.src);return Promise.resolve()}pause(){}}
+  try{
+    assert.equal(visible.length,69)
+    for(const text of visible){
+      const file=referenceAudioFile(text)
+      assert.ok(file,'Missing Google reference sample: '+text)
+      assert.match(file,/^google-tts\//)
+      audio.speakReference(text,()=>unavailable++)
+      assert.equal(played.at(-1),'/audio/'+file,'Wrong source: '+text)
+    }
+    assert.equal(played.length,69)
+    assert.equal(unavailable,0)
+    audio.speakReference('unknown',()=>unavailable++)
+    assert.equal(unavailable,1)
+    assert.equal(deviceSpeech,0)
+  }finally{audio.stop();globalThis.window=oldWindow;globalThis.Audio=oldAudio}
+})
