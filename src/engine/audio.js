@@ -26,7 +26,7 @@ const VOWEL_MAP = {
   'แ-ะ': 'แอะ', 'โ-ะ': 'โอะ', 'เ-าะ': 'เอาะ', 'เ-อะ': 'เออะ',
 }
 
-const BASE = import.meta.env.BASE_URL || '/'
+const BASE = import.meta.env?.BASE_URL || '/'
 
 function getLocalAudioUrl(filename) {
   return `${BASE}audio/${encodeURIComponent(filename)}.wav`
@@ -82,7 +82,17 @@ export const audio = {
     a.play().catch(()=>{if(currentAudio===a)onUnavailable()})
   },
 
-  // Expanded curriculum: native audio and existing WAVs first, then Google MP3.
+  // Every complete course sentence uses the verified Google MP3.
+  // Never silently fall back to legacy WAV or browser speech for this action.
+  speakSentence(text, onUnavailable=()=>{}) {
+    if (!text) return
+    this.stop()
+    const file=googleAudioFile(text)
+    if (!file) { onUnavailable(); return }
+    this._playLetterFile(file,onUnavailable)
+  },
+
+  // Individual words retain the existing native/WAV/Google priority.
   speakPractice(text, onUnavailable = () => {}) {
     if (!text) return
     this.stop()

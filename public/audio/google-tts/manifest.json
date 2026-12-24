@@ -460,6 +460,27 @@
       "model": "gemini-2.5-flash-tts"
     },
     {
+      "text": "ตามา",
+      "file": "48cbcbe692c4e5eb941fb2d9.mp3",
+      "kinds": [
+        "sentence"
+      ],
+      "lessons": [
+        "L1"
+      ],
+      "sourceSeconds": 1.851,
+      "voicedStart": 0.35,
+      "voicedEnd": 1.66,
+      "peak": 32768,
+      "boundaryReview": false,
+      "seconds": 2.256,
+      "bytes": 18284,
+      "sha256": "bf7e4d88f1f449c41c7e6bb9891dc30b52a76339566db7c0a26c4381acda51cb",
+      "provider": "google-cloud-tts",
+      "voice": "Kore",
+      "model": "gemini-2.5-flash-tts"
+    },
+    {
       "text": "ไม่",
       "file": "fddce7b85dc187283d00df80.mp3",
       "kinds": [
@@ -830,6 +851,48 @@
       "seconds": 1.656,
       "bytes": 13484,
       "sha256": "c338ca21427eb6d34ae0a5c90970d1653f73d79184f8f7973c8f74fc8a1c842a",
+      "provider": "google-cloud-tts",
+      "voice": "Kore",
+      "model": "gemini-2.5-flash-tts"
+    },
+    {
+      "text": "ตาดูปู",
+      "file": "caec4e73b1264b2f1e183261.mp3",
+      "kinds": [
+        "sentence"
+      ],
+      "lessons": [
+        "L2"
+      ],
+      "sourceSeconds": 3.371,
+      "voicedStart": 0.36,
+      "voicedEnd": 3.23,
+      "peak": 32768,
+      "boundaryReview": false,
+      "seconds": 3.768,
+      "bytes": 30380,
+      "sha256": "ccf0f91a40cc1daac205e37dc5dd89cbf67392d98d76aa0b4709130c8852fbdb",
+      "provider": "google-cloud-tts",
+      "voice": "Kore",
+      "model": "gemini-2.5-flash-tts"
+    },
+    {
+      "text": "ตาดี",
+      "file": "72898e4f9787e4cce36bf293.mp3",
+      "kinds": [
+        "sentence"
+      ],
+      "lessons": [
+        "L2"
+      ],
+      "sourceSeconds": 2.611,
+      "voicedStart": 0.32,
+      "voicedEnd": 1.45,
+      "peak": 32768,
+      "boundaryReview": false,
+      "seconds": 3,
+      "bytes": 24236,
+      "sha256": "e67f69d2fee4b780fa85f79c8facd33537d78d5c6896d2f3d2be28e70db8cd2a",
       "provider": "google-cloud-tts",
       "voice": "Kore",
       "model": "gemini-2.5-flash-tts"
@@ -1298,6 +1361,27 @@
       "seconds": 1.728,
       "bytes": 14060,
       "sha256": "53b7aff73913caacc1636594db368a902329f19b14fc4aabbd06f72598163ce1",
+      "provider": "google-cloud-tts",
+      "voice": "Kore",
+      "model": "gemini-2.5-flash-tts"
+    },
+    {
+      "text": "ตาหาปู",
+      "file": "3e8c4df270aee24a075e97f9.mp3",
+      "kinds": [
+        "sentence"
+      ],
+      "lessons": [
+        "L3"
+      ],
+      "sourceSeconds": 4.531,
+      "voicedStart": 0.35,
+      "voicedEnd": 2.51,
+      "peak": 32768,
+      "boundaryReview": false,
+      "seconds": 4.92,
+      "bytes": 39596,
+      "sha256": "a12059185ce5a061d4c845dffb9866672c248ca08ffe1b02ef002a84a453b281",
       "provider": "google-cloud-tts",
       "voice": "Kore",
       "model": "gemini-2.5-flash-tts"
@@ -1775,6 +1859,27 @@
       "seconds": 1.656,
       "bytes": 13484,
       "sha256": "d8e4fec97062d6ce034a2345d4cdbb7b84ff9fe530da63e47588f87913738fe7",
+      "provider": "google-cloud-tts",
+      "voice": "Kore",
+      "model": "gemini-2.5-flash-tts"
+    },
+    {
+      "text": "ปู่ดูไก่",
+      "file": "fc1cdbffec364da8a8687259.mp3",
+      "kinds": [
+        "sentence"
+      ],
+      "lessons": [
+        "L4"
+      ],
+      "sourceSeconds": 3.571,
+      "voicedStart": 0.35,
+      "voicedEnd": 2.35,
+      "peak": 32768,
+      "boundaryReview": false,
+      "seconds": 3.96,
+      "bytes": 31916,
+      "sha256": "074e41040b90174a762c7a43f961f7279f51650bf366fa897572b90b916f473d",
       "provider": "google-cloud-tts",
       "voice": "Kore",
       "model": "gemini-2.5-flash-tts"
@@ -2411,6 +2516,27 @@
       "model": "gemini-2.5-flash-tts"
     },
     {
+      "text": "แม่มา",
+      "file": "2b10eb2d6dd80fbce2a9d946.mp3",
+      "kinds": [
+        "sentence"
+      ],
+      "lessons": [
+        "L5"
+      ],
+      "sourceSeconds": 2.451,
+      "voicedStart": 0.3,
+      "voicedEnd": 2.31,
+      "peak": 32767,
+      "boundaryReview": false,
+      "seconds": 2.856,
+      "bytes": 23084,
+      "sha256": "85f435093b3f1cb27a4867f73f94db4fcf79bec543953c1f13885db5dbce5031",
+      "provider": "google-cloud-tts",
+      "voice": "Kore",
+      "model": "gemini-2.5-flash-tts"
+    },
+    {
       "text": "บอกมานะ",
       "file": "c7a13d223767c58cfdf1c89a.mp3",
       "kinds": [
@@ -2967,6 +3093,48 @@
       "seconds": 1.656,
       "bytes": 13484,
       "sha256": "749d75ffd2a4ef3147f2896a357d8ef3371d03a9c93e1273c160a876d6b75a87",
+      "provider": "google-cloud-tts",
+      "voice": "Kore",
+      "model": "gemini-2.5-flash-tts"
+    },
+    {
+      "text": "ตาโต",
+      "file": "4367e80080e4a5c913576cc2.mp3",
+      "kinds": [
+        "sentence"
+      ],
+      "lessons": [
+        "L6"
+      ],
+      "sourceSeconds": 1.651,
+      "voicedStart": 0.3,
+      "voicedEnd": 1.41,
+      "peak": 32768,
+      "boundaryReview": false,
+      "seconds": 2.04,
+      "bytes": 16556,
+      "sha256": "c0df656b71b0ffd0c748e72a073e04e7378a20ef0be3b548051a9072128ec9c2",
+      "provider": "google-cloud-tts",
+      "voice": "Kore",
+      "model": "gemini-2.5-flash-tts"
+    },
+    {
+      "text": "ปู่มียา",
+      "file": "6bf43bc61cd0d763cbb51973.mp3",
+      "kinds": [
+        "sentence"
+      ],
+      "lessons": [
+        "L6"
+      ],
+      "sourceSeconds": 2.531,
+      "voicedStart": 0.32,
+      "voicedEnd": 2.35,
+      "peak": 32768,
+      "boundaryReview": false,
+      "seconds": 2.928,
+      "bytes": 23660,
+      "sha256": "3e1abcf829b322b835082fe5a2e001685760c12fe6cc2ca117e7918a96dd455d",
       "provider": "google-cloud-tts",
       "voice": "Kore",
       "model": "gemini-2.5-flash-tts"
@@ -3535,6 +3703,48 @@
       "seconds": 1.56,
       "bytes": 12716,
       "sha256": "9ca860f0708e8806ed995dadd9ffcb697293ce32af0abd3cc88f5d94fc36f3a1",
+      "provider": "google-cloud-tts",
+      "voice": "Kore",
+      "model": "gemini-2.5-flash-tts"
+    },
+    {
+      "text": "พ่อมา",
+      "file": "3203e0b139414a9bfecd5882.mp3",
+      "kinds": [
+        "sentence"
+      ],
+      "lessons": [
+        "L7"
+      ],
+      "sourceSeconds": 2.291,
+      "voicedStart": 0.29,
+      "voicedEnd": 2.04,
+      "peak": 32768,
+      "boundaryReview": false,
+      "seconds": 2.688,
+      "bytes": 21740,
+      "sha256": "1a33fde9b728fbd7c2525956d0798f34c7efaf5c0efcee20921fd87aa5c49100",
+      "provider": "google-cloud-tts",
+      "voice": "Kore",
+      "model": "gemini-2.5-flash-tts"
+    },
+    {
+      "text": "เขาดูงู",
+      "file": "ec576afd7a7b37eb5818b382.mp3",
+      "kinds": [
+        "sentence"
+      ],
+      "lessons": [
+        "L7"
+      ],
+      "sourceSeconds": 3.011,
+      "voicedStart": 0.25,
+      "voicedEnd": 2.83,
+      "peak": 32768,
+      "boundaryReview": false,
+      "seconds": 3.408,
+      "bytes": 27500,
+      "sha256": "26736b834e2a7515b8c6c33a8b457ff3c16c992c21f221f6fbe10ba5152de0c5",
       "provider": "google-cloud-tts",
       "voice": "Kore",
       "model": "gemini-2.5-flash-tts"
@@ -4265,6 +4475,48 @@
       "model": "gemini-2.5-flash-tts"
     },
     {
+      "text": "แม่ซื้อยา",
+      "file": "a6ce8c7c4064dd58e7f741e4.mp3",
+      "kinds": [
+        "sentence"
+      ],
+      "lessons": [
+        "L8"
+      ],
+      "sourceSeconds": 3.531,
+      "voicedStart": 0.27,
+      "voicedEnd": 3.24,
+      "peak": 32768,
+      "boundaryReview": false,
+      "seconds": 3.936,
+      "bytes": 31724,
+      "sha256": "c64ae92b8f2c84185fcf897fe08022f0323f427de957b248fc7219ea53095d81",
+      "provider": "google-cloud-tts",
+      "voice": "Kore",
+      "model": "gemini-2.5-flash-tts"
+    },
+    {
+      "text": "น้ามาหาแม่",
+      "file": "827df895878712b8d0b83a31.mp3",
+      "kinds": [
+        "sentence"
+      ],
+      "lessons": [
+        "L8"
+      ],
+      "sourceSeconds": 6.571,
+      "voicedStart": 0.3,
+      "voicedEnd": 4.05,
+      "peak": 32768,
+      "boundaryReview": false,
+      "seconds": 6.96,
+      "bytes": 55916,
+      "sha256": "dbaafb4326cdff240de7cf4038abf5a4e57b5e7fa2626aaa3ae0740419fdd3da",
+      "provider": "google-cloud-tts",
+      "voice": "Kore",
+      "model": "gemini-2.5-flash-tts"
+    },
+    {
       "text": "ซื้อข้าวไหม",
       "file": "062a7e974e315b6af40e75fb.mp3",
       "kinds": [
@@ -4747,6 +4999,27 @@
       "seconds": 2.016,
       "bytes": 16364,
       "sha256": "cc51e52534f3c2b33e9e5b30acbe6f6e76659a7dfc04b8afdb46e2df8102f6fb",
+      "provider": "google-cloud-tts",
+      "voice": "Kore",
+      "model": "gemini-2.5-flash-tts"
+    },
+    {
+      "text": "เขาคือพ่อ",
+      "file": "e5aa621689fe9851906d2346.mp3",
+      "kinds": [
+        "sentence"
+      ],
+      "lessons": [
+        "L9"
+      ],
+      "sourceSeconds": 5.531,
+      "voicedStart": 0.29,
+      "voicedEnd": 2.7,
+      "peak": 32767,
+      "boundaryReview": false,
+      "seconds": 5.928,
+      "bytes": 47660,
+      "sha256": "d5fb3d4487e377167906112f0dc26d33b4b80ed5e883ffb4f873075571c19e41",
       "provider": "google-cloud-tts",
       "voice": "Kore",
       "model": "gemini-2.5-flash-tts"
@@ -5322,6 +5595,27 @@
       "seconds": 1.68,
       "bytes": 13676,
       "sha256": "afb5fe1a4019fcdcb3cc71d64dd5d5d81ebb9882eb2363b39a03e97e07063f78",
+      "provider": "google-cloud-tts",
+      "voice": "Kore",
+      "model": "gemini-2.5-flash-tts"
+    },
+    {
+      "text": "ฝนตก",
+      "file": "f202f75440100a61041a79ab.mp3",
+      "kinds": [
+        "sentence"
+      ],
+      "lessons": [
+        "L10"
+      ],
+      "sourceSeconds": 5.211,
+      "voicedStart": 0.28,
+      "voicedEnd": 1.19,
+      "peak": 32767,
+      "boundaryReview": false,
+      "seconds": 5.616,
+      "bytes": 45164,
+      "sha256": "e59e381b96e855bf4e1e5a24f472697c8f559b180a35b4ccd082917364c379a7",
       "provider": "google-cloud-tts",
       "voice": "Kore",
       "model": "gemini-2.5-flash-tts"
@@ -5907,6 +6201,27 @@
       "seconds": 1.776,
       "bytes": 14444,
       "sha256": "29d09c02214f0dec649fe799bff0f6771eb7f418980e641dd0594e9fe4646866",
+      "provider": "google-cloud-tts",
+      "voice": "Kore",
+      "model": "gemini-2.5-flash-tts"
+    },
+    {
+      "text": "คุณมีโต๊ะ",
+      "file": "b2da91bce1c38192fb86e2de.mp3",
+      "kinds": [
+        "sentence"
+      ],
+      "lessons": [
+        "L11"
+      ],
+      "sourceSeconds": 3.051,
+      "voicedStart": 0.3,
+      "voicedEnd": 2.79,
+      "peak": 31168,
+      "boundaryReview": false,
+      "seconds": 3.456,
+      "bytes": 27884,
+      "sha256": "e8ca699765bb95f73744ab44b940f0203b609e6fd3fd078fd19bb122684faace",
       "provider": "google-cloud-tts",
       "voice": "Kore",
       "model": "gemini-2.5-flash-tts"
@@ -6499,6 +6814,48 @@
       "seconds": 1.536,
       "bytes": 12524,
       "sha256": "5a1bbefe9f3589c37967784300663d49e5c48a6852fa4f2152926ff5df251477",
+      "provider": "google-cloud-tts",
+      "voice": "Kore",
+      "model": "gemini-2.5-flash-tts"
+    },
+    {
+      "text": "ดูแพะ",
+      "file": "7c37320c3f0ff78046c36bfd.mp3",
+      "kinds": [
+        "sentence"
+      ],
+      "lessons": [
+        "L12"
+      ],
+      "sourceSeconds": 3.291,
+      "voicedStart": 0.27,
+      "voicedEnd": 1.41,
+      "peak": 29408,
+      "boundaryReview": false,
+      "seconds": 3.696,
+      "bytes": 29804,
+      "sha256": "7d6e4e60825a9b74b73634931a7d84c12dec5b5db056cbcee5e801587cee8548",
+      "provider": "google-cloud-tts",
+      "voice": "Kore",
+      "model": "gemini-2.5-flash-tts"
+    },
+    {
+      "text": "เขามาจากเกาะ",
+      "file": "759d1f3f9b5cba5f88f2e815.mp3",
+      "kinds": [
+        "sentence"
+      ],
+      "lessons": [
+        "L12"
+      ],
+      "sourceSeconds": 3.611,
+      "voicedStart": 0.28,
+      "voicedEnd": 3.44,
+      "peak": 30976,
+      "boundaryReview": false,
+      "seconds": 4.008,
+      "bytes": 32300,
+      "sha256": "31b21c3ae02b1d342784363ad87453511ee3a9b4a947d235373cb69932497603",
       "provider": "google-cloud-tts",
       "voice": "Kore",
       "model": "gemini-2.5-flash-tts"
@@ -7225,6 +7582,27 @@
       "model": "gemini-2.5-flash-tts"
     },
     {
+      "text": "ดูศาลา",
+      "file": "a1573b0e38b38aed13455704.mp3",
+      "kinds": [
+        "sentence"
+      ],
+      "lessons": [
+        "L13"
+      ],
+      "sourceSeconds": 2.251,
+      "voicedStart": 0.33,
+      "voicedEnd": 2.16,
+      "peak": 29376,
+      "boundaryReview": false,
+      "seconds": 2.64,
+      "bytes": 21356,
+      "sha256": "670df48f4bb9d99518398c118c5b06e43dafa43d535bc06a388a261734b9758b",
+      "provider": "google-cloud-tts",
+      "voice": "Kore",
+      "model": "gemini-2.5-flash-tts"
+    },
+    {
       "text": "คิดยังไง",
       "file": "8b875d6ca5c630288d03c283.mp3",
       "kinds": [
@@ -7939,6 +8317,48 @@
       "model": "gemini-2.5-flash-tts"
     },
     {
+      "text": "มีกฎ",
+      "file": "347b62d107c5c67eac8dc1eb.mp3",
+      "kinds": [
+        "sentence"
+      ],
+      "lessons": [
+        "L14"
+      ],
+      "sourceSeconds": 2.811,
+      "voicedStart": 0.27,
+      "voicedEnd": 1.16,
+      "peak": 25472,
+      "boundaryReview": false,
+      "seconds": 3.216,
+      "bytes": 25964,
+      "sha256": "8672d6939f241c7aa507173bc7c78160f8874f2073a994424cca0f2b2d46ff2d",
+      "provider": "google-cloud-tts",
+      "voice": "Kore",
+      "model": "gemini-2.5-flash-tts"
+    },
+    {
+      "text": "ดูจุดนี้",
+      "file": "3e7475ed1811914c269436fb.mp3",
+      "kinds": [
+        "sentence"
+      ],
+      "lessons": [
+        "L14"
+      ],
+      "sourceSeconds": 1.971,
+      "voicedStart": 0.25,
+      "voicedEnd": 1.78,
+      "peak": 23456,
+      "boundaryReview": false,
+      "seconds": 2.376,
+      "bytes": 19244,
+      "sha256": "492b91e3c824ff10170f1818748664017db54f95df424a3cbc46607d685bf95c",
+      "provider": "google-cloud-tts",
+      "voice": "Kore",
+      "model": "gemini-2.5-flash-tts"
+    },
+    {
       "text": "คุยกันหน่อย",
       "file": "3c68430950e119cc1ed56399.mp3",
       "kinds": [
@@ -8631,6 +9051,27 @@
       "model": "gemini-2.5-flash-tts"
     },
     {
+      "text": "เขาฮา",
+      "file": "6f30e98d716c31a3b2082ab7.mp3",
+      "kinds": [
+        "sentence"
+      ],
+      "lessons": [
+        "L15"
+      ],
+      "sourceSeconds": 3.651,
+      "voicedStart": 0.29,
+      "voicedEnd": 1.71,
+      "peak": 32768,
+      "boundaryReview": false,
+      "seconds": 4.056,
+      "bytes": 32684,
+      "sha256": "ef12cbaaa2dcf60b6298ced8e189f183d6b0ade6837a437cc3b0f8a2be3cd8e4",
+      "provider": "google-cloud-tts",
+      "voice": "Kore",
+      "model": "gemini-2.5-flash-tts"
+    },
+    {
       "text": "ฮัลโหลได้ยินไหม",
       "file": "a37a3f17c98663f873d1cb3a.mp3",
       "kinds": [
@@ -9059,6 +9500,48 @@
       "model": "gemini-2.5-flash-tts"
     },
     {
+      "text": "มีน้ำ",
+      "file": "04c0606c244113aa0768a9e4.mp3",
+      "kinds": [
+        "sentence"
+      ],
+      "lessons": [
+        "L16"
+      ],
+      "sourceSeconds": 3.771,
+      "voicedStart": 0.32,
+      "voicedEnd": 1.65,
+      "peak": 29440,
+      "boundaryReview": false,
+      "seconds": 4.176,
+      "bytes": 33644,
+      "sha256": "2d1381d43d5c0915506c84b12f2b3a2a4cc1bf7018fb8fc83bc8fb17d7bf5587",
+      "provider": "google-cloud-tts",
+      "voice": "Kore",
+      "model": "gemini-2.5-flash-tts"
+    },
+    {
+      "text": "ซื้อข้าว",
+      "file": "e87cee0dfcc40fb0316587ce.mp3",
+      "kinds": [
+        "sentence"
+      ],
+      "lessons": [
+        "L16"
+      ],
+      "sourceSeconds": 3.611,
+      "voicedStart": 0.24,
+      "voicedEnd": 1.63,
+      "peak": 32768,
+      "boundaryReview": false,
+      "seconds": 4.008,
+      "bytes": 32300,
+      "sha256": "42b82684187910486e34a93eb70c6f874482b5441fe198d9ae0c8edbe26fa5a9",
+      "provider": "google-cloud-tts",
+      "voice": "Kore",
+      "model": "gemini-2.5-flash-tts"
+    },
+    {
       "text": "ป้าไปไหน",
       "file": "b757580583692e47b0ad0216.mp3",
       "kinds": [
@@ -9396,6 +9879,48 @@
       "seconds": 1.536,
       "bytes": 12524,
       "sha256": "a510581b64f395289872c98738d4cb26a99b3fd9a3de260963827c1ad54c0655",
+      "provider": "google-cloud-tts",
+      "voice": "Kore",
+      "model": "gemini-2.5-flash-tts"
+    },
+    {
+      "text": "ป้ามา",
+      "file": "9e015e927d79c085bb92a310.mp3",
+      "kinds": [
+        "sentence"
+      ],
+      "lessons": [
+        "L17"
+      ],
+      "sourceSeconds": 2.491,
+      "voicedStart": 0.39,
+      "voicedEnd": 2.41,
+      "peak": 32768,
+      "boundaryReview": false,
+      "seconds": 2.88,
+      "bytes": 23276,
+      "sha256": "4f62b3c0f9737fe327991b4461fe8dbf946f9e7e415d73447d4055ff80136c7d",
+      "provider": "google-cloud-tts",
+      "voice": "Kore",
+      "model": "gemini-2.5-flash-tts"
+    },
+    {
+      "text": "ดูโต๊ะ",
+      "file": "2c4d8ea98a7de1f7f61fb232.mp3",
+      "kinds": [
+        "sentence"
+      ],
+      "lessons": [
+        "L17"
+      ],
+      "sourceSeconds": 3.531,
+      "voicedStart": 0.23,
+      "voicedEnd": 1.34,
+      "peak": 25600,
+      "boundaryReview": false,
+      "seconds": 3.936,
+      "bytes": 31724,
+      "sha256": "56d84b19994e0aa037365495a2ba19d52109c3c8223edc76784ca1cf0ced030d",
       "provider": "google-cloud-tts",
       "voice": "Kore",
       "model": "gemini-2.5-flash-tts"
@@ -9761,6 +10286,27 @@
       "seconds": 1.488,
       "bytes": 12140,
       "sha256": "b01fcfcf77b7615345bb6d5643769fe49f090d0ea1434b9a77146205181f88a0",
+      "provider": "google-cloud-tts",
+      "voice": "Kore",
+      "model": "gemini-2.5-flash-tts"
+    },
+    {
+      "text": "ซื้อข่า",
+      "file": "45f35dbddbb1511097476c0f.mp3",
+      "kinds": [
+        "sentence"
+      ],
+      "lessons": [
+        "L18"
+      ],
+      "sourceSeconds": 4.691,
+      "voicedStart": 0.26,
+      "voicedEnd": 1.52,
+      "peak": 32767,
+      "boundaryReview": false,
+      "seconds": 5.088,
+      "bytes": 40940,
+      "sha256": "0e985518f260f03409ac8918e5f04c51c15a149e8cc3e68d087904adb4820403",
       "provider": "google-cloud-tts",
       "voice": "Kore",
       "model": "gemini-2.5-flash-tts"
@@ -10164,6 +10710,48 @@
       "seconds": 1.488,
       "bytes": 12140,
       "sha256": "b4df541fcbe619d90c10b9fb363f6cd69b318dc8e5d180f981db34a74f06f3b3",
+      "provider": "google-cloud-tts",
+      "voice": "Kore",
+      "model": "gemini-2.5-flash-tts"
+    },
+    {
+      "text": "ดูนก",
+      "file": "81a36d79ad16bbb4e704fec4.mp3",
+      "kinds": [
+        "sentence"
+      ],
+      "lessons": [
+        "L19"
+      ],
+      "sourceSeconds": 2.291,
+      "voicedStart": 0.26,
+      "voicedEnd": 1.58,
+      "peak": 32768,
+      "boundaryReview": false,
+      "seconds": 2.688,
+      "bytes": 21740,
+      "sha256": "fba864753c8d7fe6f27ceb4eafd1bca3e50e224dccb4f95dde9193dd7408bd9d",
+      "provider": "google-cloud-tts",
+      "voice": "Kore",
+      "model": "gemini-2.5-flash-tts"
+    },
+    {
+      "text": "ซื้อผักมาก",
+      "file": "066ffa827439753b154c774e.mp3",
+      "kinds": [
+        "sentence"
+      ],
+      "lessons": [
+        "L19"
+      ],
+      "sourceSeconds": 4.771,
+      "voicedStart": 0.27,
+      "voicedEnd": 2.42,
+      "peak": 32768,
+      "boundaryReview": false,
+      "seconds": 5.16,
+      "bytes": 41516,
+      "sha256": "5ac76fea1f7e9527c2eea74b3d54de7fd73e589fced7acf341857dc1c6e2a011",
       "provider": "google-cloud-tts",
       "voice": "Kore",
       "model": "gemini-2.5-flash-tts"

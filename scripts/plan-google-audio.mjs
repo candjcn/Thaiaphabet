@@ -29,7 +29,7 @@ for(const l of lessons){
   }
   for(const w of [...l.words,...l.practiceWords])add(w.thai,'word',l.id)
   for(const s of [...l.sentences,...l.practiceSentences]){
-    add(s.thai,'sentence',l.id)
+    add(s.thai,'sentence',l.id,l.practiceSentences.some(p=>norm(p.thai)===norm(s.thai))) // Every displayed practice sentence must have Google audio.
     for(const w of s.words)add(w,'sentence-word',l.id)
   }
   for(const ex of ruleLessons[l.id].examples)add(ex.thai,'rule',l.id)

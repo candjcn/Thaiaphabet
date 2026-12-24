@@ -46,3 +46,36 @@ test('Google upload never replaces verified native recordings',()=>{
   for (const c of consonants)for(const mode of ['full','letter','word'])
     if(hasNativeLetterAudio(c.char,mode))assert.match(letterAudioFile(c.char,mode),/^native-letters\//)
 })
+
+test('all displayed sentences in all 19 lessons have independent Google audio and use it on playback',async()=>{
+  const {lessons}=await import('../src/data/lessons.js')
+  const {audio}=await import('../src/engine/audio.js')
+  const oldWindow=globalThis.window, oldAudio=globalThis.Audio
+  const played=[]
+  let unavailable=0,deviceSpeech=0
+  globalThis.window={speechSynthesis:{cancel(){},speak(){deviceSpeech++}}}
+  globalThis.Audio=class {constructor(src){this.src=src}play(){played.push(this.src);return Promise.resolve()}pause(){}}
+  try {
+    const all=lessons.flatMap(l=>l.practiceSentences.map(s=>({lesson:l.id,text:s.thai})))
+    assert.equal(all.length,180)
+    const inventoryFiles=new Set(inventory.items.map(x=>x.file))
+    for(const {lesson,text} of all){
+      const path=googleAudioFile(text)
+      assert.ok(path,lesson+' missing Google audio: '+text)
+      assert.ok(inventoryFiles.has(path.slice('google-tts/'.length)),text)
+      audio.speakSentence(text,()=>unavailable++)
+      assert.equal(played.at(-1),'/audio/'+path,lesson+' wrong playback source: '+text)
+    }
+    assert.equal(played.length,180)
+    assert.equal(unavailable,0)
+    assert.equal(deviceSpeech,0)
+    audio.speakSentence('unknown sample not in inventory',()=>unavailable++)
+    assert.equal(unavailable,1)
+    assert.equal(played.length,180)
+    assert.equal(deviceSpeech,0)
+  }finally{
+    audio.stop()
+    globalThis.window=oldWindow
+    globalThis.Audio=oldAudio
+  }
+})

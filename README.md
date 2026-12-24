@@ -22,7 +22,7 @@ Vue 3 + Vite + Tailwind CSS。课程数据在 `src/data/lessons.js`，音频在 
 
 ## 部署
 
-向 main 推送会触发 GitHub Actions 的 GitHub Pages 构建和部署；Vite base 为 `/Thaiaphabet/`。课程包含 15 个字母与拼读课、4 个声调课。教学参考：泰国法政大学 ThaiARC (https://www.thaiarc.tu.ac.th/thai/thindex.htm)。现有 WAV 的音质和逐条发音仍需人工校听。未找到既有录音的课程内容优先使用本地 Google 合成 MP3；设备 TTS 仅用于清单之外的文字。
+向 main 推送会触发 GitHub Actions 的 GitHub Pages 构建和部署；Vite base 为 `/Thaiaphabet/`。课程包含 15 个字母与拼读课、4 个声调课。教学参考：泰国法政大学 ThaiARC (https://www.thaiarc.tu.ac.th/thai/thindex.htm)。现有 WAV 的音质和逐条发音仍需人工校听。全部课程整句统一使用本地 Google MP3；单词和字母仍保留已有录音优先策略。整句音频不回退到旧 WAV 或设备 TTS。
 
 ## 字母书写引导
 
