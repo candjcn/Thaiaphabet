@@ -35,7 +35,7 @@
         <div v-if="lesson.consonants.length">
           <p v-if="audioNotice" role="status" class="text-amber-800 bg-amber-50 rounded-lg p-3 mb-3">{{audioNotice}}</p>
           <h2 class="font-bold text-lg mb-3">辅音</h2>
-          <p class="text-xs text-slate-500 mb-3">真人录音优先；暂无独立原声的项目标为合成。来源：<a class="underline" href="https://www.fsi-language-courses.org/thai/courses/dli-thai-solt-course/" target="_blank" rel="noopener">DLI 泰语课程</a>。</p>
+          <p class="text-xs text-slate-500 mb-3">真人录音优先；暂无独立原声的项目标为 Google 合成。来源：<a class="underline" href="https://www.fsi-language-courses.org/thai/courses/dli-thai-solt-course/" target="_blank" rel="noopener">DLI 泰语课程</a>。</p>
           <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">
             <div v-for="c in lesson.consonants" :key="c.char" class="letter-card" :class="{'active':active===c.char}">
               <button class="w-full flex flex-col items-center gap-1 rounded-lg hover:bg-purple-50" @click="speakLetter(c,'full')">

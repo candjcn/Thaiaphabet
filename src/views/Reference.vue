@@ -7,7 +7,7 @@
       <button v-for="t in tabs" :key="t.id" :aria-pressed="tab===t.id" @click="selectTab(t.id)" class="rounded-xl py-3 font-bold border" :class="tab===t.id?'bg-(--color-primary) border-(--color-primary) text-white':'bg-white border-gray-200'">{{t.label}}</button>
     </nav>
     <template v-if="tab==='consonants'">
-      <p class="text-sm text-slate-600">44 个字母，包含 2 个现代泰语已废用的字母（ฃ、ฅ）。点击字母听完整名称，也可以分开听字母和例词。真人录音来自 <a class="underline" href="https://www.fsi-language-courses.org/thai/courses/dli-thai-solt-course/" target="_blank" rel="noopener">DLI 泰语课程</a>；暂无独立原声的项目标为合成。</p>
+      <p class="text-sm text-slate-600">44 个字母，包含 2 个现代泰语已废用的字母（ฃ、ฅ）。点击字母听完整名称，也可以分开听字母和例词。真人录音来自 <a class="underline" href="https://www.fsi-language-courses.org/thai/courses/dli-thai-solt-course/" target="_blank" rel="noopener">DLI 泰语课程</a>；暂无独立原声的项目标为 Google 合成。</p>
       <div class="flex flex-wrap gap-2">
         <button v-for="f in filters" :key="f.id" :aria-pressed="filter===f.id" @click="filter=f.id" class="border rounded-lg px-3 py-2 text-sm" :class="filter===f.id?'bg-purple-100 border-purple-400':'bg-white border-gray-200'">{{f.label}}</button>
       </div>
@@ -49,7 +49,7 @@
       <div class="grid grid-cols-2 sm:grid-cols-5 gap-2">
         <button v-for="t in tones" :key="t.syllable" class="bg-white rounded-xl border border-gray-200 p-4 hover:bg-purple-50 flex flex-col items-center gap-1" @click="audio.speakThai(t.syllable)"><span class="thai text-4xl">{{t.syllable}}</span><b>{{t.tone}}</b><span class="thai text-sm text-slate-500">{{t.toneNameThai}}</span></button>
       </div>
-      <p class="text-xs text-slate-500">กา 暂无独立录音，使用设备语音；其余示例使用现有录音。</p>
+      <p class="text-xs text-slate-500">原有声调录音保留；缺少录音的示例采用 Google 语音独立合成。</p>
       <ToneReference />
       <div class="bg-white border border-gray-200 rounded-2xl p-4">
         <h2 class="font-bold text-lg mb-3">声调快速对照表</h2>

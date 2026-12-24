@@ -42,7 +42,7 @@
         <button class="primary" @click="revealed=true; speak(word.thai)">播放完整词句</button>
         <button class="control" @click="revealed=!revealed">{{revealed?'隐藏结果':'显示结果'}}</button>
       </div>
-      <p class="text-xs text-slate-500 mt-4">按书写顺序拆解；完整读音请听发音。原有录音优先，新增词句使用设备泰语语音。</p>
+      <p class="text-xs text-slate-500 mt-4">按书写顺序拆解；完整读音请听发音。原有录音优先，新增词句采用 Google 语音独立合成。</p>
     </div>
     <p v-if="audioMessage" role="status" class="text-sm text-amber-800 bg-amber-50 rounded-xl p-3">{{audioMessage}}</p>
     <div v-if="sentences.length" class="space-y-3">
@@ -77,7 +77,7 @@ const counts=computed(()=>({
 }))
 function category(w){return w.preview?'老师带读':w.stage==='review'?'累积复习':'本课重点'}
 function select(i){if(i<0||i>=words.value.length)return;wordIndex.value=i;revealed.value=false;audioMessage.value='';audio.stop()}
-function speak(text,sentence=''){audioMessage.value='';lastSentence.value=sentence;audio.speakPractice(text,()=>{audioMessage.value='当前设备没有可用的泰语发音，请在系统中安装泰语语音或由老师带读。'})}
+function speak(text,sentence=''){audioMessage.value='';lastSentence.value=sentence;audio.speakPractice(text,()=>{audioMessage.value='音频暂时无法播放，请重试或由老师带读。'})}
 watch(()=>props.lesson.id,()=>select(0))
 onUnmounted(()=>audio.stop())
 </script>

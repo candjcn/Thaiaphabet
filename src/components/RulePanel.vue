@@ -58,7 +58,7 @@ const marks=['่','้','๊','๋']
 const notice=ref('')
 function play(thai){
   notice.value=''
-  audio.speakPractice(thai,()=>{notice.value='该例词暂时无法播放：设备没有可用的泰语语音，请由老师带读。'})
+  audio.speakPractice(thai,()=>{notice.value='该例词音频暂时无法播放，请重试或由老师带读。'})
 }
 watch(()=>props.lesson.id,()=>{notice.value='';audio.stop()})
 onUnmounted(()=>audio.stop())

@@ -1,7 +1,8 @@
 import { letterAudioFile, resolveLetterAudio } from '../data/letterAudio.js'
 import { recordedAudio } from '../data/recordedAudio.js'
+import { googleAudioFile } from '../data/googleAudio.js'
 // 音频引擎
-// 辅音名称采用本地 MP3，其他已有录音为 WAV。
+// 真人教材 MP3 与已有 WAV 优先；其余课程音频为本地 Google MP3。
 
 let currentAudio = null
 const normalizedRecording = new Map([...recordedAudio].map(name=>[name.replace(/\s+/g,''),name]))
@@ -51,9 +52,16 @@ export const audio = {
     this.stop()
 
     const letterFile = resolveLetterAudio(text)
-    if (letterFile) { this._playLetterFile(letterFile); return }
     const localName = getLocalAudioName(text)
-    const a = new Audio(getLocalAudioUrl(localName))
+    const recording = recordedAudio.has(localName) ? localName : normalizedRecording.get(localName.replace(/\s+/g,''))
+    // Preserve the selected letter pronunciation for single consonants and
+    // full names, but keep existing WAVs for ordinary example words.
+    if (letterFile && (letterFile.startsWith('native-letters/') || !recording || text.length===1)) {
+      this._playLetterFile(letterFile); return
+    }
+    const generated = !recording && googleAudioFile(localName)
+    if (generated) { this._playLetterFile(generated); return }
+    const a = new Audio(getLocalAudioUrl(recording || localName))
     currentAudio = a
     a.play().catch(() => {
       // 本地文件不存在时回退到浏览器 TTS
@@ -74,13 +82,15 @@ export const audio = {
     a.play().catch(()=>{if(currentAudio===a)onUnavailable()})
   },
 
-  // Expanded curriculum: only use known recordings, otherwise a verified Thai device voice.
+  // Expanded curriculum: native audio and existing WAVs first, then Google MP3.
   speakPractice(text, onUnavailable = () => {}) {
     if (!text) return
     this.stop()
     const file = resolveLetterAudio(text)
-    if (file?.endsWith('-word.mp3')) { this._playLetterFile(file,onUnavailable); return }
     const recording = recordedAudio.has(text) ? text : normalizedRecording.get(text.replace(/\s+/g,''))
+    if (file?.startsWith('native-letters/') || (!recording && (file?.endsWith('-word.mp3') || file?.startsWith('google-tts/')))) {
+      this._playLetterFile(file,onUnavailable); return
+    }
     const fallback = () => {
       const synth = window.speechSynthesis
       const voice = synth?.getVoices().find(v => /^th(?:[-_]|$)/i.test(v.lang))
@@ -92,7 +102,11 @@ export const audio = {
       utterance.onerror = event => { if (!['canceled','interrupted'].includes(event.error)) onUnavailable() }
       synth.speak(utterance)
     }
-    if (!recording) { fallback(); return }
+    if (!recording) {
+      const generated = googleAudioFile(text)
+      if (generated) { this._playLetterFile(generated,onUnavailable); return }
+      fallback(); return
+    }
     const a = new Audio(getLocalAudioUrl(recording))
     currentAudio = a
     a.play().catch(() => { if (currentAudio === a) fallback() })
@@ -114,7 +128,11 @@ export const audio = {
     const localName = getLocalAudioName(text)
     const a = new Audio()
     a.preload = 'auto'
-    a.src = resolveLetterAudio(text) ? BASE+'audio/'+resolveLetterAudio(text) : getLocalAudioUrl(localName)
+    const recording = recordedAudio.has(localName) ? localName : normalizedRecording.get(localName.replace(/\s+/g,''))
+    const letterFile = resolveLetterAudio(text)
+    const file = letterFile && (letterFile.startsWith('native-letters/') || !recording || text.length===1)
+      ? letterFile : (!recording && googleAudioFile(localName))
+    a.src = file ? BASE+'audio/'+file : getLocalAudioUrl(recording || localName)
   },
 
   // 播放音效

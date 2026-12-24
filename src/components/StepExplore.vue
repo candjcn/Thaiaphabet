@@ -71,7 +71,7 @@
       </div>
     </div>
 
-    <p v-if="!hasToneExamples && lesson.consonants.length" class="text-xs text-slate-500 text-center">真人录音来源：<a class="underline" href="https://www.fsi-language-courses.org/thai/courses/dli-thai-solt-course/" target="_blank" rel="noopener">DLI 泰语课程</a>；暂无独立原声的项目标为合成。</p>
+    <p v-if="!hasToneExamples && lesson.consonants.length" class="text-xs text-slate-500 text-center">真人录音来源：<a class="underline" href="https://www.fsi-language-courses.org/thai/courses/dli-thai-solt-course/" target="_blank" rel="noopener">DLI 泰语课程</a>；暂无独立原声的项目标为 Google 合成。</p>
     <p v-if="audioNotice" role="status" class="text-amber-800 text-sm">{{audioNotice}}</p>
     <div v-if="lesson.toneMarks?.length" class="rounded-xl bg-white border border-gray-200 p-4 text-center">
       <h3 class="font-bold mb-2">本课声调符号</h3>

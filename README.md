@@ -22,7 +22,7 @@ Vue 3 + Vite + Tailwind CSS。课程数据在 `src/data/lessons.js`，音频在 
 
 ## 部署
 
-向 main 推送会触发 GitHub Actions 的 GitHub Pages 构建和部署；Vite base 为 `/Thaiaphabet/`。课程包含 15 个字母与拼读课、4 个声调课。教学参考：泰国法政大学 ThaiARC (https://www.thaiarc.tu.ac.th/thai/thindex.htm)。现有 WAV 的音质和逐条发音仍需人工校听。当前 4 个独立词（กา、ตก、จาก、นี้）未找到 WAV，保留设备 TTS 回退。
+向 main 推送会触发 GitHub Actions 的 GitHub Pages 构建和部署；Vite base 为 `/Thaiaphabet/`。课程包含 15 个字母与拼读课、4 个声调课。教学参考：泰国法政大学 ThaiARC (https://www.thaiarc.tu.ac.th/thai/thindex.htm)。现有 WAV 的音质和逐条发音仍需人工校听。未找到既有录音的课程内容优先使用本地 Google 合成 MP3；设备 TTS 仅用于清单之外的文字。
 
 ## 字母书写引导
 
@@ -38,14 +38,25 @@ Vue 3 + Vite + Tailwind CSS。课程数据在 `src/data/lessons.js`，音频在 
 
 ## 辅音名称发音与拼读规则
 
-44 个辅音各有三种独立的 MP3：完整名称、单独字母名称音和单独例词。文件位于 `public/audio/letters/`，由 [PyThaiNLP MakHamTTS Paradee 泰语语音模型](https://huggingface.co/pythainlp/MakHamTTS/tree/428227e/paradee_thai)（Apache-2.0）基于明确的音素与声调序列生成，并保留音首音尾静音；不是裁剪旧音频，也不是第三方真人录音。音素来源清单为 `scripts/letter-pronunciation.json`，生成脚本为 `scripts/generate-letter-audio.py`（需匹配的 ONNX 模型、词汇配置、numpy、onnxruntime 与 ffmpeg 或 imageio-ffmpeg）。生成清单记录音素、时长和 SHA-256。已作文件完整性及映射检查，尚需泰语母语者逐一校听，尤其是同音字母和多音节例词。原有单词/句子录音仍可使用，新例词优先使用本地录音，否则调用设备泰语语音。
+历史备用录音库包含 44 个辅音，每个辅音各有三种独立的 MP3：完整名称、单独字母名称音和单独例词。文件位于 `public/audio/letters/`，由 [PyThaiNLP MakHamTTS Paradee 泰语语音模型](https://huggingface.co/pythainlp/MakHamTTS/tree/428227e/paradee_thai)（Apache-2.0）基于明确的音素与声调序列生成，并保留音首音尾静音；不是裁剪旧音频，也不是第三方真人录音。音素来源清单为 `scripts/letter-pronunciation.json`，生成脚本为 `scripts/generate-letter-audio.py`（需匹配的 ONNX 模型、词汇配置、numpy、onnxruntime 与 ffmpeg 或 imageio-ffmpeg）。生成清单记录音素、时长和 SHA-256。已作文件完整性及映射检查，尚需泰语母语者逐一校听，尤其是同音字母和多音节例词。原有单词/句子录音仍可使用；缺少真人录音的例词优先使用 Google 合成 MP3。
 
 课程中新增 19 个拼读规则环节，按已识认的字符和规则循序渐进安排 146 个实例；前 18 课每课新增 6 道规则题，最后一课提供规则总表、28 个实例、32 道综合规则题（另有原有词义与声调题）。规则以标准泰语基本拼读为主，特殊词需查词典；教学依据参考 ThaiARC。原有 452 项拼读材料、180 句口语与笔顺轨迹保留。
 
 ### 真人教材录音（优先）
 
-完整名称优先使用 [DLI Thai SOLT](https://www.fsi-language-courses.org/thai/courses/dli-thai-solt-course/) Module 1 Lesson 1 Homework Activity 1 的原始教学录音（归档标记课程为公有领域），覆盖 42 个现用辅音；17 个有明确低能量边界的名称另提取字母音及例词音，其余独立音和两个弃用字母仍使用原有合成 MP3，界面逐项标明。源文件为 `Thai Hw Audio/01 Track 1.wma`，SHA-256 为 `7f28cef5874519579c898b17e799480be92ac447524dea82151e58d9afc16eb9`。原声仅按时间段提取并转换为 MP3，孤立音加静音边界，不修改音高、语速。依据教材顺序、自动语音识别及波形低能量间隔检查；尚未进行母语者逐字听审。可复现提取脚本：`scripts/extract-native-letter-audio.py`，时间段见 `scripts/native-letter-spans.json`，完整性见 `public/audio/native-letters/manifest.json`。未找到 ThaiARC 的公开转载许可，因此不复制该站音频。
+完整名称优先使用 [DLI Thai SOLT](https://www.fsi-language-courses.org/thai/courses/dli-thai-solt-course/) Module 1 Lesson 1 Homework Activity 1 的原始教学录音（归档标记课程为公有领域），覆盖 42 个现用辅音；17 个有明确低能量边界的名称另提取字母音及例词音，其余独立音和两个弃用字母使用 Google 合成 MP3，界面逐项标明。源文件为 `Thai Hw Audio/01 Track 1.wma`，SHA-256 为 `7f28cef5874519579c898b17e799480be92ac447524dea82151e58d9afc16eb9`。原声仅按时间段提取并转换为 MP3，孤立音加静音边界，不修改音高、语速。依据教材顺序、自动语音识别及波形低能量间隔检查；尚未进行母语者逐字听审。可复现提取脚本：`scripts/extract-native-letter-audio.py`，时间段见 `scripts/native-letter-spans.json`，完整性见 `public/audio/native-letters/manifest.json`。未找到 ThaiARC 的公开转载许可，因此不复制该站音频。
 
 声调速查页（`/#/reference?tab=tones`）补充按中、高、低辅音分组的 21 种无声调符号公式和 8 种常规有符号公式、29 个可试听的例词。与课程共用声调计算逻辑，另外列出五个活尾音和三个死尾音、常见引导及真复辅音。术语清尾/浊尾仅对应用户教学图的记忆法，不等同于语音学清/浊音。
 
 Azure 语音试听：`/azure-tts-preview.html` 比较 ReelSpeak 的 Azure Premwadee 与 Achara 女声，共 28 个独立样本；与现有录音及 DLI 完整名称对照。试听不改变正式课程的音频选择；MP3 来源、时长与 SHA-256 见 `public/audio/azure-preview/manifest.json`。
+
+### Google Cloud TTS 批量替换
+
+授课者试听选择了 ReelSpeak 的 Google Cloud Gemini 2.5 Flash TTS / Kore 女声（自然、稍慢）。使用以下流程生成独立音频，保留 DLI 真人录音和已有 WAV 文件：
+
+1. `node scripts/plan-google-audio.mjs > inventory.json` 按当前 19 课内容生成去重清单。
+2. 在具有 ReelSpeak backend、Google Cloud 凭据和 ffmpeg/ffprobe 的受授权环境中执行 `python scripts/generate-google-audio.py inventory.json output/google-audio --backend /path/to/reelspeak/backend`。可用 `--limit 3` 先试运行。脚本使用 ReelSpeak 的现有 Google Cloud provider 和固定音色；每条单独请求，不从长音频切分。
+3. 将生成的 MP3 与同名 JSON 校验回执传入站点工作目录，执行 `node scripts/finalize-google-audio.mjs output/google-audio`。缺少任何文件、SHA-256 不匹配、有效发声时长明显异常或音频边界疑似有声都会拒绝激活。
+4. 校听容易读错的声调、短长元音、独立字母和多音节单词，运行 `node --test tests/*.test.mjs` 和 `npm run build` 后才部署。
+
+生成的 MP3 和审计清单位于 `public/audio/google-tts/`；每条音频都保留原始 Google 返回的全部 PCM，并额外添加音首约 120ms、音尾约 220ms 静音。技术检测能发现部分时长异常和疑似截断，不能替代母语者的逐条发音验收。此实现不在网页中存放 Google 凭据，不给学生发起实时合成请求。
